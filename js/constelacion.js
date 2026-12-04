@@ -18,19 +18,73 @@
     const STORAGE_KEY = 'eva_dges_visited_nodes';
     const NODE_ORDER = ['diseno', 'situaciones', 'rol_docente', 'evaluacion', 'comunicacion', 'ia_eva'];
 
-    // Geometría de la órbita elíptica dentro del viewBox 760 x 395
-    const CENTER_X = 380;
-    const CENTER_Y = 192;
-    const ORBIT_RX = 278;
-    const ORBIT_RY = 126;
-    const ORBIT_TILT = -0.10; // Inclinación sutil en radianes (~ -5.7°)
+    // Geometrías adaptativas de la constelación (escritorio horizontal vs. celular vertical)
+    const DESKTOP_LAYOUT = {
+        viewBox: '0 0 760 400',
+        cx: 380,
+        cy: 192,
+        orbitRx: 278,
+        orbitRy: 126,
+        orbitTilt: -0.10,
+        orbitTiltDeg: -5.7,
+        glowRx: 310,
+        glowRy: 145,
+        iaRx: 168,
+        iaRy: 80,
+        iaTilt: -0.18,
+        iaTiltDeg: -10.3,
+        iaArcOffset: 28,
+        iaCircleR: 22,
+        iaLabelY: 34,
+        coreRect: { x: 274, y: 146, width: 212, height: 92, rx: 22 },
+        coreText: { x: 380, y: 172, fontSize: 14.5, dy: 19, lines: ['Enseñanza y aprendizaje', 'en entornos virtuales', 'de aprendizaje'] },
+        speed: 0.00014,
+        wobbleAmp: 3.5,
+        labelFontSize: 12.5
+    };
+
+    const MOBILE_LAYOUT = {
+        viewBox: '0 0 390 480',
+        cx: 195,
+        cy: 232,
+        orbitRx: 132,
+        orbitRy: 166,
+        orbitTilt: -0.05,
+        orbitTiltDeg: -2.9,
+        glowRx: 168,
+        glowRy: 196,
+        iaRx: 88,
+        iaRy: 92,
+        iaTilt: -0.10,
+        iaTiltDeg: -5.7,
+        iaArcOffset: 16,
+        iaCircleR: 19,
+        iaLabelY: 31,
+        coreRect: { x: 133, y: 202, width: 124, height: 60, rx: 16 },
+        coreText: { x: 195, y: 220, fontSize: 10.8, dy: 14, lines: ['Enseñanza y', 'aprendizaje en', 'entornos virtuales'] },
+        speed: 0.00010,
+        wobbleAmp: 2.2,
+        labelFontSize: 11.8
+    };
+
+    // Etiquetas en 2 líneas para evitar recortes laterales en pantallas angostas
+    const MOBILE_LABELS = {
+        diseno: ['Diseño de', 'entorno'],
+        situaciones: ['Situaciones de', 'aprendizaje'],
+        rol_docente: ['Rol docente', 'en línea'],
+        evaluacion: ['Evaluación'],
+        comunicacion: ['Comunicación'],
+        ia_eva: ['IA en entornos', 'virtuales']
+    };
+
+    let isMobileLayout = false;
+    let activeLayout = DESKTOP_LAYOUT;
 
     // Estado de la animación orbital
     let baseAngle = -Math.PI * 0.78; // Posición inicial equilibrada (Diseño arriba-izq)
     let iaAngle = 0.55;
     let pulsePhase = 0;
-    let currentSpeed = 0.00014; // rad/ms (~45 segundos por vuelta completa, sereno y elegante)
-    const TARGET_SPEED = 0.00014;
+    let currentSpeed = DESKTOP_LAYOUT.speed;
     let lastTimestamp = null;
 
     let userPaused = false;
@@ -39,7 +93,14 @@
     let visitedSet = loadVisitedNodes();
 
     // Referencias cacheadas al DOM SVG
+    let svgEl = null;
+    let orbitGlowEl = null;
+    let orbitOuterEl = null;
+    let orbitInnerEl = null;
+    let coreRectEl = null;
+    let coreTextEl = null;
     const nodeGroups = {};
+    const nodeDefaultLabels = {};
     const radialEdges = {};
     const ringEdges = [];
     let iaNodeGroup = null;
@@ -109,20 +170,101 @@
         const cosT = Math.cos(tilt);
         const sinT = Math.sin(tilt);
         return {
-            x: CENTER_X + (x0 * cosT - y0 * sinT),
-            y: CENTER_Y + (x0 * sinT + y0 * cosT)
+            x: activeLayout.cx + (x0 * cosT - y0 * sinT),
+            y: activeLayout.cy + (x0 * sinT + y0 * cosT)
         };
+    }
+
+    function applyResponsiveSvgLayout() {
+        if (!svgEl) return;
+        const mobileNow = window.matchMedia('(max-width: 639px)').matches;
+        isMobileLayout = mobileNow;
+        activeLayout = mobileNow ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
+        const L = activeLayout;
+
+        svgEl.setAttribute('viewBox', L.viewBox);
+
+        if (orbitGlowEl) {
+            orbitGlowEl.setAttribute('cx', L.cx);
+            orbitGlowEl.setAttribute('cy', L.cy);
+            orbitGlowEl.setAttribute('rx', L.glowRx);
+            orbitGlowEl.setAttribute('ry', L.glowRy);
+        }
+        if (orbitOuterEl) {
+            orbitOuterEl.setAttribute('cx', L.cx);
+            orbitOuterEl.setAttribute('cy', L.cy);
+            orbitOuterEl.setAttribute('rx', L.orbitRx);
+            orbitOuterEl.setAttribute('ry', L.orbitRy);
+            orbitOuterEl.setAttribute('transform', `rotate(${L.orbitTiltDeg} ${L.cx} ${L.cy})`);
+        }
+        if (orbitInnerEl) {
+            orbitInnerEl.setAttribute('cx', L.cx);
+            orbitInnerEl.setAttribute('cy', L.cy);
+            orbitInnerEl.setAttribute('rx', L.iaRx);
+            orbitInnerEl.setAttribute('ry', L.iaRy);
+            orbitInnerEl.setAttribute('transform', `rotate(${L.iaTiltDeg} ${L.cx} ${L.cy})`);
+        }
+        if (coreRectEl) {
+            coreRectEl.setAttribute('x', L.coreRect.x);
+            coreRectEl.setAttribute('y', L.coreRect.y);
+            coreRectEl.setAttribute('width', L.coreRect.width);
+            coreRectEl.setAttribute('height', L.coreRect.height);
+            coreRectEl.setAttribute('rx', L.coreRect.rx);
+        }
+        if (coreTextEl) {
+            coreTextEl.setAttribute('x', L.coreText.x);
+            coreTextEl.setAttribute('y', L.coreText.y);
+            coreTextEl.setAttribute('font-size', L.coreText.fontSize);
+            coreTextEl.innerHTML = L.coreText.lines.map((line, idx) =>
+                idx === 0
+                    ? `<tspan x="${L.coreText.x}">${line}</tspan>`
+                    : `<tspan x="${L.coreText.x}" dy="${L.coreText.dy}">${line}</tspan>`
+            ).join('');
+        }
+
+        // Ajustar tamaño del satélite IA en móviles
+        if (iaNodeGroup) {
+            const iaCircle = iaNodeGroup.querySelector('.node-circle');
+            const iaText = iaNodeGroup.querySelector('text');
+            if (iaCircle) iaCircle.setAttribute('r', L.iaCircleR);
+            if (iaText) iaText.setAttribute('y', L.iaLabelY);
+        }
+
+        // Etiquetas en 2 líneas en celulares para evitar recortes laterales
+        NODE_ORDER.forEach(id => {
+            const g = nodeGroups[id];
+            if (!g) return;
+            const labelEl = g.querySelector('.node-label');
+            if (!labelEl) return;
+            labelEl.setAttribute('font-size', L.labelFontSize);
+
+            if (mobileNow && MOBILE_LABELS[id]) {
+                const lines = MOBILE_LABELS[id];
+                labelEl.setAttribute('y', '43');
+                labelEl.innerHTML = lines.map((line, idx) =>
+                    idx === 0
+                        ? `<tspan x="0">${line}</tspan>`
+                        : `<tspan x="0" dy="13.5">${line}</tspan>`
+                ).join('');
+            } else {
+                labelEl.setAttribute('y', '45');
+                labelEl.textContent = nodeDefaultLabels[id] || labelEl.textContent;
+            }
+        });
+
+        updatePositions();
     }
 
     function updatePositions() {
         const count = NODE_ORDER.length;
+        const L = activeLayout;
 
         // 1. Posicionar los 6 nodos en órbita elíptica con ligera flotación orgánica
         for (let i = 0; i < count; i++) {
             const id = NODE_ORDER[i];
             const theta = baseAngle + (i * (Math.PI * 2)) / count;
-            const wobble = Math.sin(pulsePhase * 1.4 + i * 1.1) * 3.5;
-            const pt = computeEllipsePoint(theta, ORBIT_RX + wobble, ORBIT_RY + wobble * 0.6, ORBIT_TILT);
+            const wobble = Math.sin(pulsePhase * 1.4 + i * 1.1) * L.wobbleAmp;
+            const pt = computeEllipsePoint(theta, L.orbitRx + wobble, L.orbitRy + wobble * 0.6, L.orbitTilt);
             nodeCoords[id] = pt;
 
             const g = nodeGroups[id];
@@ -132,8 +274,8 @@
 
             const spoke = radialEdges[id];
             if (spoke) {
-                spoke.setAttribute('x1', CENTER_X);
-                spoke.setAttribute('y1', CENTER_Y);
+                spoke.setAttribute('x1', L.cx);
+                spoke.setAttribute('y1', L.cy);
                 spoke.setAttribute('x2', pt.x.toFixed(2));
                 spoke.setAttribute('y2', pt.y.toFixed(2));
             }
@@ -152,7 +294,7 @@
         }
 
         // 3. Posicionar el satélite "Puente con IA" en una contra-órbita interior sutil
-        const iaPt = computeEllipsePoint(iaAngle, 168, 80, -0.18);
+        const iaPt = computeEllipsePoint(iaAngle, L.iaRx, L.iaRy, L.iaTilt);
         if (iaNodeGroup) {
             iaNodeGroup.setAttribute('transform', `translate(${iaPt.x.toFixed(2)} ${iaPt.y.toFixed(2)})`);
         }
@@ -161,7 +303,7 @@
         if (iaArcPath && nodeCoords.ia_eva) {
             const src = nodeCoords.ia_eva;
             const ctrlX = (src.x + iaPt.x) / 2;
-            const ctrlY = (src.y + iaPt.y) / 2 + 28;
+            const ctrlY = (src.y + iaPt.y) / 2 + L.iaArcOffset;
             iaArcPath.setAttribute(
                 'd',
                 `M ${src.x.toFixed(1)} ${src.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${iaPt.x.toFixed(1)} ${iaPt.y.toFixed(1)}`
@@ -175,8 +317,8 @@
             orbitPulseB.style.opacity = showPulses ? '0.75' : '0';
 
             if (showPulses) {
-                const pA = computeEllipsePoint(pulsePhase * 0.9, ORBIT_RX, ORBIT_RY, ORBIT_TILT);
-                const pB = computeEllipsePoint(pulsePhase * 0.9 + Math.PI, ORBIT_RX, ORBIT_RY, ORBIT_TILT);
+                const pA = computeEllipsePoint(pulsePhase * 0.9, L.orbitRx, L.orbitRy, L.orbitTilt);
+                const pB = computeEllipsePoint(pulsePhase * 0.9 + Math.PI, L.orbitRx, L.orbitRy, L.orbitTilt);
                 orbitPulseA.setAttribute('cx', pA.x.toFixed(2));
                 orbitPulseA.setAttribute('cy', pA.y.toFixed(2));
                 orbitPulseB.setAttribute('cx', pB.x.toFixed(2));
@@ -288,6 +430,7 @@
     }
 
     function highlightNode(nodeId) {
+        if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
         hoveredNodeId = nodeId;
         applyEdgeStyles();
     }
@@ -302,8 +445,9 @@
         const dt = Math.min(50, timestamp - lastTimestamp);
         lastTimestamp = timestamp;
 
+        const targetSpeed = activeLayout.speed;
         const shouldMove = !userPaused && !isMotionReduced() && !hoveredNodeId && !pointerInsideSvg;
-        const goalSpeed = shouldMove ? TARGET_SPEED : 0;
+        const goalSpeed = shouldMove ? targetSpeed : 0;
 
         // Interpolación exponencial suave para frenar y arrancar sin saltos bruscos
         currentSpeed += (goalSpeed - currentSpeed) * 0.08;
@@ -315,7 +459,7 @@
             updatePositions();
         } else if (!isMotionReduced() && !userPaused) {
             // Mantener los pulsos sutiles incluso al inspeccionar con el cursor
-            pulsePhase += TARGET_SPEED * 2.2 * dt;
+            pulsePhase += targetSpeed * 2.2 * dt;
             updatePositions();
         }
 
@@ -325,10 +469,22 @@
     function initConstellation() {
         const svg = document.getElementById('constellationSvg');
         if (!svg) return;
+        svgEl = svg;
 
-        // Cachear nodos y aristas
+        orbitGlowEl = document.getElementById('orbitGlowEllipse');
+        orbitOuterEl = document.getElementById('orbitOuterEllipse');
+        orbitInnerEl = document.getElementById('orbitInnerEllipse');
+        coreRectEl = document.getElementById('constellationCoreRect');
+        coreTextEl = document.getElementById('constellationCoreText');
+
+        // Cachear nodos, etiquetas originales y aristas
         NODE_ORDER.forEach(id => {
-            nodeGroups[id] = svg.querySelector(`.constellation-node[data-id="${id}"]`);
+            const group = svg.querySelector(`.constellation-node[data-id="${id}"]`);
+            nodeGroups[id] = group;
+            if (group) {
+                const labelEl = group.querySelector('.node-label');
+                if (labelEl) nodeDefaultLabels[id] = labelEl.textContent.trim();
+            }
             radialEdges[id] = svg.querySelector(`.constellation-edge[data-node="${id}"]`);
         });
 
@@ -342,13 +498,27 @@
         orbitPulseA = document.getElementById('orbitPulseA');
         orbitPulseB = document.getElementById('orbitPulseB');
 
-        // Pausar suavemente al entrar el puntero o enfocar un nodo con el teclado
-        svg.addEventListener('mouseenter', () => { pointerInsideSvg = true; });
-        svg.addEventListener('mouseleave', () => { pointerInsideSvg = false; });
+        // Pausar suavemente al entrar el puntero (solo mouse/stylus, sin trabar en táctil) o enfocar por teclado
+        svg.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'touch') pointerInsideSvg = true;
+        });
+        svg.addEventListener('pointerleave', () => {
+            pointerInsideSvg = false;
+            hoveredNodeId = null;
+            applyEdgeStyles();
+        });
         svg.addEventListener('focusin', () => { pointerInsideSvg = true; });
         svg.addEventListener('focusout', () => { pointerInsideSvg = false; });
 
-        updatePositions();
+        const mq = window.matchMedia('(max-width: 639px)');
+        const onViewportChange = () => applyResponsiveSvgLayout();
+        if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', onViewportChange);
+        } else if (typeof mq.addListener === 'function') {
+            mq.addListener(onViewportChange);
+        }
+
+        applyResponsiveSvgLayout();
         applyVisitedVisuals();
         updateProgressUI();
         updateOrbitToggleUI();

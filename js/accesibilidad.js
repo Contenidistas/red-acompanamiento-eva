@@ -179,8 +179,8 @@ function updateQuickSpeechBtn() {
     const btn = document.getElementById('btnQuickSpeech');
     if (!btn) return;
     btn.innerHTML = isSpeaking
-        ? '<i class="fa-solid fa-stop text-edytic-orange"></i><span>Detener lectura</span>'
-        : '<i class="fa-solid fa-volume-high text-edytic-blue"></i><span>Escuchar resumen</span>';
+        ? '<i class="fa-solid fa-stop text-edytic-orange"></i><span>Detener<span class="hidden sm:inline"> lectura</span></span>'
+        : '<i class="fa-solid fa-volume-high text-edytic-blue"></i><span>Escuchar<span class="hidden sm:inline"> resumen</span></span>';
 }
 
 function initKeyboardAndFocusManagement() {

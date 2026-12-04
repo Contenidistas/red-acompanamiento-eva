@@ -131,6 +131,7 @@ h1, h2, h3, h4, .font-node {
 .constellation-node:focus-visible .constellation-node-inner {
     transform: scale(1.1);
 }
+.constellation-node:focus,
 .constellation-node:focus-visible {
     outline: none !important;
 }
@@ -222,6 +223,17 @@ h1, h2, h3, h4, .font-node {
 .custom-scroll::-webkit-scrollbar-track { background: #EAF3FA; border-radius: 999px; }
 .custom-scroll::-webkit-scrollbar-thumb { background: #94B8D7; border-radius: 999px; }
 .custom-scroll::-webkit-scrollbar-thumb:hover { background: #005DA8; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Suavizar interacciones táctiles en móviles */
+button, a, .constellation-node {
+    -webkit-tap-highlight-color: rgba(0, 93, 168, 0.14);
+}
+.constellation-node {
+    touch-action: manipulation;
+}
 
 /* ============================================================================
    PERFILES Y MODOS DE ACCESIBILIDAD
@@ -341,17 +353,50 @@ body.a11y-high-contrast #constellationSvg g[stroke] {
     stroke: #FFFF00;
 }
 
-/* Adaptación en pantallas pequeñas */
-@media (max-width: 640px) {
+/* Adaptación en pantallas pequeñas (celulares) */
+@media (max-width: 639px) {
     #constellationSvg {
-        min-width: 540px;
-        max-width: none;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        display: block;
         height: auto;
     }
     .constellation-scroll-wrapper {
-        overflow-x: auto;
+        overflow: hidden;
     }
     .institutional-logo {
-        max-width: 115px;
+        width: auto;
+        height: 32px;
+        max-width: 118px;
+        object-fit: contain;
+    }
+    .reading-paragraph {
+        font-size: 0.95rem;
+        line-height: 1.68;
+    }
+    .reading-details {
+        padding: 10px 13px;
+    }
+    .reference-item {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+    #btnFloatingA11y {
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        right: 1rem;
+    }
+    #assistantIntroCard {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* Evitar estados hover pegados en dispositivos táctiles */
+@media (hover: none) {
+    .constellation-node:hover .constellation-node-inner {
+        transform: none;
+    }
+    .constellation-node:active .constellation-node-inner {
+        transform: scale(1.07);
     }
 }

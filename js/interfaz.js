@@ -125,15 +125,15 @@ function setProfile(profile, save = true) {
     const sitio = window.EVA_CONFIG?.sitio || {};
 
     if (window.currentProfile === 'docente') {
-        btnDoc.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition shadow-sm bg-white text-edytic-deep';
-        btnEst.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition text-white/90 hover:bg-white/15';
+        btnDoc.className = 'flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-display font-bold transition shadow-sm bg-white text-edytic-deep';
+        btnEst.className = 'flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-display font-bold transition text-white/90 hover:bg-white/15';
         btnDoc.setAttribute('aria-pressed', 'true');
         btnEst.setAttribute('aria-pressed', 'false');
         subtitle.textContent = sitio.subtituloDocente || '';
         label.textContent = 'Docente';
     } else {
-        btnEst.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition shadow-sm bg-white text-edytic-deep';
-        btnDoc.className = 'flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition text-white/90 hover:bg-white/15';
+        btnEst.className = 'flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-display font-bold transition shadow-sm bg-white text-edytic-deep';
+        btnDoc.className = 'flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-display font-bold transition text-white/90 hover:bg-white/15';
         btnEst.setAttribute('aria-pressed', 'true');
         btnDoc.setAttribute('aria-pressed', 'false');
         subtitle.textContent = sitio.subtituloEstudiante || '';
@@ -161,7 +161,7 @@ function renderModulesGrid() {
         return `
             <article
                 onmouseenter="highlightNode('${escapeHtml(mod.id)}')" onmouseleave="clearNodeHighlight()"
-                class="group ${visited ? 'bg-gradient-to-br from-white to-edytic-softOrange/55 border-edytic-orange/60' : 'bg-white/95 border-edytic-blue/15'} backdrop-blur-sm rounded-3xl border hover:border-edytic-orange p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden hc-card">
+                class="group ${visited ? 'bg-gradient-to-br from-white to-edytic-softOrange/55 border-edytic-orange/60' : 'bg-white/95 border-edytic-blue/15'} backdrop-blur-sm rounded-2xl sm:rounded-3xl border hover:border-edytic-orange p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden hc-card">
 
                 <div class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-25 group-hover:opacity-60 transition" aria-hidden="true">
                     <svg viewBox="0 0 100 65" fill="none">
@@ -172,12 +172,12 @@ function renderModulesGrid() {
                 </div>
 
                 <div>
-                    <div class="flex items-center gap-2 mb-3.5">
-                        <div class="w-10 h-10 rounded-full ${visited ? 'bg-edytic-orange text-edytic-deep' : 'bg-edytic-blue group-hover:bg-edytic-orange text-white'} font-display font-bold text-sm flex items-center justify-center shadow-sm transition shrink-0">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ${visited ? 'bg-edytic-orange text-edytic-deep' : 'bg-edytic-blue group-hover:bg-edytic-orange text-white'} font-display font-bold text-sm flex items-center justify-center shadow-sm transition shrink-0">
                             ${escapeHtml(mod.numero)}
                         </div>
-                        <span class="w-6 h-0.5 ${visited ? 'bg-edytic-orange/70' : 'bg-edytic-blue/25 group-hover:bg-edytic-orange'} transition" aria-hidden="true"></span>
-                        <div class="w-9 h-9 rounded-full ${visited ? 'bg-edytic-softOrange text-edytic-orangeDark' : 'bg-edytic-softBlue group-hover:bg-edytic-softOrange text-edytic-blue group-hover:text-edytic-orange'} flex items-center justify-center text-sm transition shrink-0">
+                        <span class="w-4 sm:w-6 h-0.5 ${visited ? 'bg-edytic-orange/70' : 'bg-edytic-blue/25 group-hover:bg-edytic-orange'} transition shrink-0" aria-hidden="true"></span>
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full ${visited ? 'bg-edytic-softOrange text-edytic-orangeDark' : 'bg-edytic-softBlue group-hover:bg-edytic-softOrange text-edytic-blue group-hover:text-edytic-orange'} flex items-center justify-center text-sm transition shrink-0">
                             <i class="${escapeHtml(mod.icono)}"></i>
                         </div>
                         <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
@@ -196,28 +196,28 @@ function renderModulesGrid() {
                         </div>
                     </div>
 
-                    <h3 class="font-display text-lg font-bold text-edytic-deep group-hover:text-edytic-blue transition leading-snug">
+                    <h3 class="font-display text-base sm:text-lg font-bold text-edytic-deep group-hover:text-edytic-blue transition leading-snug">
                         ${escapeHtml(mod.titulo)}
                     </h3>
 
-                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-medium">
+                    <p class="text-[13px] sm:text-sm text-slate-600 mt-2 leading-relaxed font-medium">
                         ${escapeHtml(resumen)}
                     </p>
 
-                    <div class="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-edytic-blue bg-edytic-softBlue/80 px-3 py-1 rounded-full">
-                        <i class="fa-solid fa-link text-edytic-orange text-[10px]"></i>
+                    <div class="mt-3 inline-flex items-start sm:items-center gap-1.5 text-[11px] font-semibold text-edytic-blue bg-edytic-softBlue/80 px-3 py-1.5 rounded-xl sm:rounded-full leading-snug">
+                        <i class="fa-solid fa-link text-edytic-orange text-[10px] mt-0.5 sm:mt-0 shrink-0"></i>
                         <span>Conectado con: ${escapeHtml(conexionesTxt)}</span>
                     </div>
                 </div>
 
-                <div class="mt-5 pt-3.5 border-t border-edytic-blue/10 flex items-center justify-between gap-2">
+                <div class="mt-4 sm:mt-5 pt-3 border-t border-edytic-blue/10 flex flex-wrap items-center justify-between gap-2">
                     <button type="button" onclick="openModuleModal('${escapeHtml(mod.id)}', 'clean')"
-                        class="text-xs font-display font-bold text-edytic-blue hover:text-edytic-deep hover:underline transition">
-                        <i class="fa-solid fa-feather mr-1"></i> Síntesis
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-edytic-softBlue/70 hover:bg-edytic-softBlue text-xs font-display font-bold text-edytic-blue hover:text-edytic-deep transition">
+                        <i class="fa-solid fa-feather"></i> Síntesis
                     </button>
                     <button type="button" onclick="openModuleModal('${escapeHtml(mod.id)}', 'deep')"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-edytic-softOrange hover:bg-edytic-orange text-edytic-orangeDark hover:text-white font-display font-bold text-xs transition shadow-sm">
-                        <span>Ampliar para profundizar</span>
+                        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-edytic-softOrange hover:bg-edytic-orange text-edytic-orangeDark hover:text-white font-display font-bold text-xs transition shadow-sm flex-1 sm:flex-none">
+                        <span>Ampliar<span class="hidden min-[380px]:inline"> para profundizar</span></span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </button>
                 </div>
@@ -234,6 +234,9 @@ function openModuleModal(moduleId, depth = 'clean', initialTab = 'teoria') {
     window.activeModuleDepth = depth;
     window.activeDeepTab = initialTab;
 
+    if (typeof window.clearNodeHighlight === 'function') {
+        window.clearNodeHighlight();
+    }
     if (typeof window.markNodeVisited === 'function') {
         window.markNodeVisited(moduleId);
     }
@@ -280,23 +283,24 @@ function renderModuleModalContent() {
     const isIA = isDeep && window.activeDeepTab === 'ia';
 
     document.getElementById('modalNodeBreadcrumb').innerHTML = `
-        <button type="button" onclick="closeModuleModal()" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-edytic-blue transition">
-            <span class="w-2.5 h-2.5 rounded-full border-2 border-edytic-blue bg-white"></span>
+        <button type="button" onclick="closeModuleModal()" class="inline-flex items-center gap-1 sm:gap-1.5 text-slate-500 hover:text-edytic-blue transition">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border-2 border-edytic-blue bg-white shrink-0"></span>
             <span>Inicio</span>
         </button>
-        <span class="text-edytic-blue/35">──</span>
-        <button type="button" onclick="switchModuleDepth('clean')" class="inline-flex items-center gap-1.5 ${!isDeep ? 'text-edytic-deep font-bold' : 'text-edytic-blue hover:underline'}">
-            <span class="w-2.5 h-2.5 rounded-full ${!isDeep ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : 'bg-edytic-blue'}"></span>
-            <span>${escapeHtml(mod.titulo)}</span>
+        <i class="fa-solid fa-chevron-right text-[9px] text-edytic-blue/40" aria-hidden="true"></i>
+        <button type="button" onclick="switchModuleDepth('clean')" class="inline-flex items-center gap-1 sm:gap-1.5 ${!isDeep ? 'text-edytic-deep font-bold' : 'text-edytic-blue hover:underline'}">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 ${!isDeep ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : 'bg-edytic-blue'}"></span>
+            <span class="sm:hidden">Síntesis</span>
+            <span class="hidden sm:inline">${escapeHtml(mod.titulo)}</span>
         </button>
-        <span class="text-edytic-blue/35">──</span>
-        <button type="button" onclick="switchModuleDepth('deep')" class="inline-flex items-center gap-1.5 ${isDeep && !isIA ? 'text-edytic-deep font-bold' : 'text-slate-500 hover:text-edytic-blue'}">
-            <span class="w-2.5 h-2.5 rounded-full ${isDeep && !isIA ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : (isDeep ? 'bg-edytic-blue' : 'border-2 border-slate-300 bg-white')}"></span>
+        <i class="fa-solid fa-chevron-right text-[9px] text-edytic-blue/40" aria-hidden="true"></i>
+        <button type="button" onclick="switchModuleDepth('deep')" class="inline-flex items-center gap-1 sm:gap-1.5 ${isDeep && !isIA ? 'text-edytic-deep font-bold' : 'text-slate-500 hover:text-edytic-blue'}">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 ${isDeep && !isIA ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : (isDeep ? 'bg-edytic-blue' : 'border-2 border-slate-300 bg-white')}"></span>
             <span>Profundización</span>
         </button>
-        <span class="text-edytic-blue/35">──</span>
-        <button type="button" onclick="switchDeepTab('ia')" class="inline-flex items-center gap-1.5 ${isIA ? 'text-edytic-orangeDark font-bold' : 'text-slate-500 hover:text-edytic-orange'}">
-            <span class="w-2.5 h-2.5 rounded-full ${isIA ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : 'border-2 border-edytic-orange/60 bg-white'}"></span>
+        <i class="fa-solid fa-chevron-right text-[9px] text-edytic-blue/40" aria-hidden="true"></i>
+        <button type="button" onclick="switchDeepTab('ia')" class="inline-flex items-center gap-1 sm:gap-1.5 ${isIA ? 'text-edytic-orangeDark font-bold' : 'text-slate-500 hover:text-edytic-orange'}">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 ${isIA ? 'bg-edytic-orange ring-2 ring-edytic-orange/30' : 'border-2 border-edytic-orange/60 bg-white'}"></span>
             <span>Eje IA</span>
         </button>
     `;
@@ -306,7 +310,7 @@ function renderModuleModalContent() {
     if (!isDeep) {
         const content = mod.limpia[window.currentProfile];
         body.innerHTML = `
-            <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-5">
+            <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-4 sm:p-5">
                 <div class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-wider text-edytic-blue mb-2">
                     <span class="w-2 h-2 rounded-full bg-edytic-orange"></span>
                     Síntesis • ${window.currentProfile === 'docente' ? 'Enfoque Docente' : 'Enfoque Estudiante'}
@@ -472,16 +476,16 @@ function renderModuleModalContent() {
     }
 
     body.innerHTML = `
-        <div class="flex flex-wrap gap-2 border-b border-edytic-blue/15 pb-3" role="tablist">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 border-b border-edytic-blue/15 pb-3" role="tablist">
             ${tabs.map(t => `
                 <button type="button" role="tab" aria-selected="${window.activeDeepTab === t.id}"
                     onclick="switchDeepTab('${t.id}')"
-                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition flex items-center gap-1.5 ${
+                    class="px-2.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-display font-bold transition flex items-center justify-center gap-1.5 text-center leading-tight ${
                         window.activeDeepTab === t.id
                             ? (t.id === 'ia' ? 'bg-edytic-orange text-white shadow-sm' : 'bg-edytic-blue text-white shadow-sm')
                             : 'bg-edytic-surface text-edytic-deep hover:bg-edytic-softBlue'
                     }">
-                    <i class="${t.icon}"></i>
+                    <i class="${t.icon} shrink-0"></i>
                     <span>${escapeHtml(t.label)}</span>
                 </button>
             `).join('')}
@@ -489,13 +493,13 @@ function renderModuleModalContent() {
 
         <div>${tabPanelHtml}</div>
 
-        <div class="pt-3 flex flex-wrap justify-between items-center gap-2 border-t border-edytic-blue/15">
+        <div class="pt-3 flex flex-col sm:flex-row sm:flex-wrap justify-between items-start sm:items-center gap-2.5 sm:gap-2 border-t border-edytic-blue/15">
             <button type="button" onclick="switchModuleDepth('clean')"
-                class="text-xs sm:text-sm font-display font-bold text-edytic-blue hover:text-edytic-deep flex items-center gap-1.5 transition">
+                class="text-xs sm:text-sm font-display font-bold text-edytic-blue hover:text-edytic-deep flex items-center gap-1.5 py-1 transition">
                 <i class="fa-solid fa-arrow-left"></i> Volver a la síntesis
             </button>
             <button type="button" onclick="consultFolderInAssistant('${escapeHtml(mod.id)}')"
-                class="text-xs sm:text-sm font-display font-bold text-edytic-orangeDark hover:underline flex items-center gap-1.5">
+                class="text-xs sm:text-sm font-display font-bold text-edytic-orangeDark hover:underline flex items-center gap-1.5 py-1">
                 <i class="fa-solid fa-robot"></i> Preguntar al Asistente sobre este nodo
             </button>
         </div>
@@ -507,15 +511,20 @@ function renderModuleModalContent() {
     }
 }
 
+function isCoarsePointer() {
+    return Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+}
+
 function consultFolderInAssistant(folderId) {
     closeModuleModal();
     const select = document.getElementById('ragFolderSelect');
     if (select) select.value = folderId;
-    document.getElementById('sec-asistente')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const isMobile = window.innerWidth < 1024;
+    document.getElementById('sec-asistente')?.scrollIntoView({ behavior: 'smooth', block: isMobile ? 'start' : 'center' });
     const input = document.getElementById('chatInput');
     if (input) {
-        input.focus();
         input.placeholder = `Consultar sobre /carpeta_${folderId}/...`;
+        if (!isCoarsePointer()) input.focus();
     }
 }
 
@@ -589,10 +598,11 @@ function highlightAssistantPanel() {
 
 function focusAssistantFromIntro() {
     closeAssistantIntroCard();
-    document.getElementById('sec-asistente')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const isMobile = window.innerWidth < 1024;
+    document.getElementById('sec-asistente')?.scrollIntoView({ behavior: 'smooth', block: isMobile ? 'start' : 'center' });
     highlightAssistantPanel();
     const input = document.getElementById('chatInput');
-    if (input) {
+    if (input && !isCoarsePointer()) {
         setTimeout(() => input.focus(), 350);
     }
 }
@@ -607,7 +617,9 @@ function openContextoModal() { toggleModal('contextoModal', true); }
 function closeContextoModal() { toggleModal('contextoModal', false); }
 function openGlosarioModal() {
     toggleModal('glosarioModal', true);
-    document.getElementById('glosarioSearch')?.focus();
+    if (!isCoarsePointer()) {
+        document.getElementById('glosarioSearch')?.focus();
+    }
 }
 function closeGlosarioModal() { toggleModal('glosarioModal', false); }
 

@@ -128,7 +128,7 @@
         if (suggestions && Array.isArray(cfg.consultasSugeridas)) {
             suggestions.innerHTML = cfg.consultasSugeridas.map(item => `
                 <button type="button" data-question="${escapeHtml(item.pregunta)}"
-                    class="assistant-suggestion-btn text-[11px] bg-edytic-softBlue hover:bg-edytic-softOrange hover:text-edytic-orangeDark text-edytic-deep px-2.5 py-1 rounded-full transition font-semibold">
+                    class="assistant-suggestion-btn text-xs sm:text-[11px] bg-edytic-softBlue hover:bg-edytic-softOrange hover:text-edytic-orangeDark text-edytic-deep px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full transition font-semibold">
                     ${escapeHtml(item.etiqueta)}
                 </button>
             `).join('');

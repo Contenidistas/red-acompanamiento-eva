@@ -12,7 +12,10 @@
     const mousePos = { x: null, y: null };
 
     function createNetworkNodes(w, h) {
-        const count = Math.min(48, Math.max(22, Math.floor((w * h) / 28000)));
+        const isSmall = w < 640;
+        const count = isSmall
+            ? Math.min(18, Math.max(12, Math.floor((w * h) / 36000)))
+            : Math.min(48, Math.max(22, Math.floor((w * h) / 28000)));
         networkNodes = [];
         for (let i = 0; i < count; i++) {
             const isOrange = i % 4 === 0;
