@@ -97,31 +97,8 @@ function setText(id, value) {
 }
 
 /* ----------------------------------------------------------------------------
-   2. CONSTELACIÓN SVG INTERACTIVA
------------------------------------------------------------------------------ */
-function highlightNode(nodeId) {
-    document.querySelectorAll('.constellation-edge').forEach(edge => {
-        const isDirect = edge.dataset.node === nodeId || (edge.dataset.pair && edge.dataset.pair.includes(nodeId));
-        if (isDirect) {
-            edge.setAttribute('stroke', '#FF9027');
-            edge.setAttribute('stroke-opacity', '0.95');
-            edge.setAttribute('stroke-width', '3');
-        } else {
-            edge.setAttribute('stroke-opacity', '0.12');
-        }
-    });
-}
-
-function clearNodeHighlight() {
-    document.querySelectorAll('.constellation-edge').forEach(edge => {
-        edge.setAttribute('stroke', '#005DA8');
-        edge.setAttribute('stroke-opacity', '0.25');
-        edge.setAttribute('stroke-width', '1.7');
-    });
-}
-
-/* ----------------------------------------------------------------------------
-   3. PERFIL DOCENTE / ESTUDIANTE Y GRILLA DE NODOS
+   2. PERFIL DOCENTE / ESTUDIANTE Y GRILLA DE NODOS
+   (Nota: la constelación orbital y highlightNode viven en js/constelacion.js)
 ----------------------------------------------------------------------------- */
 function setProfile(profile, save = true) {
     window.currentProfile = profile === 'estudiante' ? 'estudiante' : 'docente';
@@ -171,11 +148,12 @@ function renderModulesGrid() {
     grid.innerHTML = modules.map(mod => {
         const resumen = window.currentProfile === 'docente' ? mod.resumenDocente : mod.resumenEstudiante;
         const conexionesTxt = (mod.conexiones || []).join(' · ');
+        const visited = typeof window.isNodeVisited === 'function' && window.isNodeVisited(mod.id);
 
         return `
             <article
                 onmouseenter="highlightNode('${escapeHtml(mod.id)}')" onmouseleave="clearNodeHighlight()"
-                class="group bg-white/95 backdrop-blur-sm rounded-3xl border border-edytic-blue/15 hover:border-edytic-orange p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden hc-card">
+                class="group ${visited ? 'bg-gradient-to-br from-white to-edytic-softOrange/55 border-edytic-orange/60' : 'bg-white/95 border-edytic-blue/15'} backdrop-blur-sm rounded-3xl border hover:border-edytic-orange p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden hc-card">
 
                 <div class="absolute top-0 right-0 w-24 h-16 pointer-events-none opacity-25 group-hover:opacity-60 transition" aria-hidden="true">
                     <svg viewBox="0 0 100 65" fill="none">
@@ -187,20 +165,27 @@ function renderModulesGrid() {
 
                 <div>
                     <div class="flex items-center gap-2 mb-3.5">
-                        <div class="w-10 h-10 rounded-full bg-edytic-blue group-hover:bg-edytic-orange text-white font-display font-bold text-sm flex items-center justify-center shadow-sm transition shrink-0">
+                        <div class="w-10 h-10 rounded-full ${visited ? 'bg-edytic-orange text-edytic-deep' : 'bg-edytic-blue group-hover:bg-edytic-orange text-white'} font-display font-bold text-sm flex items-center justify-center shadow-sm transition shrink-0">
                             ${escapeHtml(mod.numero)}
                         </div>
-                        <span class="w-6 h-0.5 bg-edytic-blue/25 group-hover:bg-edytic-orange transition" aria-hidden="true"></span>
-                        <div class="w-9 h-9 rounded-full bg-edytic-softBlue group-hover:bg-edytic-softOrange text-edytic-blue group-hover:text-edytic-orange flex items-center justify-center text-sm transition shrink-0">
+                        <span class="w-6 h-0.5 ${visited ? 'bg-edytic-orange/70' : 'bg-edytic-blue/25 group-hover:bg-edytic-orange'} transition" aria-hidden="true"></span>
+                        <div class="w-9 h-9 rounded-full ${visited ? 'bg-edytic-softOrange text-edytic-orangeDark' : 'bg-edytic-softBlue group-hover:bg-edytic-softOrange text-edytic-blue group-hover:text-edytic-orange'} flex items-center justify-center text-sm transition shrink-0">
                             <i class="${escapeHtml(mod.icono)}"></i>
                         </div>
-                        <span class="ml-auto text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                            mod.estado === 'Borrador'
-                                ? 'bg-slate-100 text-slate-600'
-                                : 'bg-edytic-softOrange text-edytic-orangeDark'
-                        }">
-                            ${escapeHtml(mod.estado || 'Borrador')}
-                        </span>
+                        <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+                            ${visited ? `
+                                <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-edytic-blue text-white">
+                                    <i class="fa-solid fa-check text-[9px]"></i> Visitado
+                                </span>
+                            ` : ''}
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                                mod.estado === 'Borrador'
+                                    ? 'bg-slate-100 text-slate-600'
+                                    : 'bg-edytic-softOrange text-edytic-orangeDark'
+                            }">
+                                ${escapeHtml(mod.estado || 'Borrador')}
+                            </span>
+                        </div>
                     </div>
 
                     <h3 class="font-display text-lg font-bold text-edytic-deep group-hover:text-edytic-blue transition leading-snug">
@@ -240,6 +225,10 @@ function openModuleModal(moduleId, depth = 'clean', initialTab = 'teoria') {
     window.activeModuleId = moduleId;
     window.activeModuleDepth = depth;
     window.activeDeepTab = initialTab;
+
+    if (typeof window.markNodeVisited === 'function') {
+        window.markNodeVisited(moduleId);
+    }
 
     const modal = document.getElementById('moduleModal');
     modal.classList.remove('hidden');
@@ -814,8 +803,6 @@ function initFeedbackStars() {
 // Exponer funciones globales utilizadas por los eventos de index.html
 window.escapeHtml = escapeHtml;
 window.applySiteConfig = applySiteConfig;
-window.highlightNode = highlightNode;
-window.clearNodeHighlight = clearNodeHighlight;
 window.setProfile = setProfile;
 window.toggleProfileFromModal = toggleProfileFromModal;
 window.renderModulesGrid = renderModulesGrid;

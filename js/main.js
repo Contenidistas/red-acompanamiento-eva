@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initAssistant();
     initGlosarioSearch();
     initVideoProgressClick();
+    initConstellation();
     initKeyboardAndFocusManagement();
 });
 

@@ -118,25 +118,73 @@ h1, h2, h3, h4, .font-node {
     outline-color: #CC8747 !important;
 }
 
-/* Constelación SVG interactiva */
+/* Constelación SVG dinámica (órbita + estado visitado en paleta EDyTIC) */
 .constellation-node {
     cursor: pointer;
+}
+.constellation-node-inner {
     transition: transform 0.25s ease;
     transform-box: fill-box;
     transform-origin: center;
 }
-.constellation-node:hover {
-    transform: scale(1.08);
+.constellation-node:hover .constellation-node-inner,
+.constellation-node:focus-visible .constellation-node-inner {
+    transform: scale(1.1);
 }
 .constellation-node:focus-visible {
     outline: none !important;
 }
-.constellation-node:focus-visible > circle:first-of-type {
+.constellation-node:focus-visible .node-circle {
     stroke: #F25A38;
-    stroke-width: 5;
+    stroke-width: 4.5;
 }
 .constellation-edge {
     transition: stroke 0.25s ease, stroke-width 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+/* Halo y estilos de nodo visitado (paleta oficial: naranja suave, ocre y azul EDyTIC) */
+.node-visited-halo {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.35s ease;
+}
+.node-visited-check {
+    opacity: 0;
+    transform: scale(0.5);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+@keyframes visitedAura {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50% { transform: scale(1.12); opacity: 0.18; }
+}
+.constellation-node.is-visited .node-circle {
+    fill: #FFF4EA;
+    stroke: #FF9027;
+    stroke-width: 3.1;
+}
+.constellation-node.is-visited .node-icon {
+    stroke: #A34B00;
+}
+.constellation-node.is-visited .node-label {
+    fill: #A34B00;
+    font-weight: 700;
+}
+.constellation-node.is-visited .node-visited-halo {
+    opacity: 0.42;
+    animation: visitedAura 3.4s ease-in-out infinite;
+}
+.constellation-node.is-visited .node-visited-check {
+    opacity: 1;
+    transform: scale(1);
+}
+.constellation-node.is-visited .node-num-bg {
+    fill: #CC8747;
+}
+.constellation-node.is-visited .node-num-text {
+    fill: #FFFFFF;
 }
 
 /* Indicador de escritura del asistente */
@@ -258,6 +306,7 @@ body.a11y-high-contrast textarea {
 }
 body.a11y-high-contrast svg text {
     fill: #FFFF00 !important;
+    stroke: #000000 !important;
 }
 body.a11y-high-contrast .reading-details,
 body.a11y-high-contrast .reference-item {

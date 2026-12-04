@@ -112,6 +112,10 @@ function applyA11yState() {
                 : 'py-2.5 rounded-xl border border-edytic-blue/25 text-slate-600 font-display font-bold transition';
         }
     });
+
+    if (typeof window.syncConstellationMotion === 'function') {
+        window.syncConstellationMotion();
+    }
 }
 
 function updateA11yBadge(id, isOn) {
