@@ -21,6 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initVideoProgressClick();
     initConstellation();
     initKeyboardAndFocusManagement();
+
+    // Presentación automática en cada carga o recarga (siempre cerrable)
+    if (window.EVA_INTRO?.abrirAutomaticamente !== false) {
+        openIntroModal(window.EVA_INTRO?.reproducirAlAbrir !== false, true);
+    } else if (window.EVA_INTRO?.presentarAsistenteAlCerrar !== false) {
+        showAssistantIntroCard();
+    }
 });
 
 window.addEventListener('load', () => {

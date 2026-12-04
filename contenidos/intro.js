@@ -11,11 +11,25 @@
    ============================================================================ */
 
 window.EVA_INTRO = {
+    // [EDITABLE] Comportamiento automático al iniciar o recargar la página
+    abrirAutomaticamente: true,        // true = muestra el video introductorio en cada carga/recarga
+    reproducirAlAbrir: true,           // true = comienza a reproducirse automáticamente al abrirse
+    presentarAsistenteAlCerrar: true,  // true = presenta la tarjeta cerrable del Asistente al cerrar la intro
+
     etiquetaSuperior: 'Bienvenida a la Red • presentación interactiva de 1 minuto',
     tituloModal: '¿Por qué existe este espacio?',
     subtituloInicial: 'Seleccionar Reproducir para conocer en 1 minuto cómo esta red acompaña a docentes y estudiantes en los entornos virtuales de DGES.',
-    notaPie: 'Esta presentación puede volver a abrirse en cualquier momento desde el botón INTRO.',
+    notaPie: 'Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón INTRO.',
     textoBotonCierre: 'Explorar la red',
+
+    // [EDITABLE] Tarjeta automática y cerrable de presentación del Asistente
+    presentacionAsistente: {
+        etiqueta: 'Asistente de la Red EVA',
+        titulo: '¿Necesitás orientación rápida?',
+        descripcion: 'El Asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.',
+        botonConsultar: 'Ir al Asistente',
+        botonCerrar: 'Cerrar'
+    },
 
     capitulos: [
         {

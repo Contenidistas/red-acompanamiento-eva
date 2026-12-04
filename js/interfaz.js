@@ -81,13 +81,21 @@ function applySiteConfig() {
         }
     }
 
-    // Textos iniciales de la ventana Intro desde contenidos/intro.js
+    // Textos iniciales de la ventana Intro y presentación del Asistente desde contenidos/intro.js
     const intro = window.EVA_INTRO;
     if (intro) {
         setText('introModalEyebrow', intro.etiquetaSuperior);
         setText('introModalTitle', intro.tituloModal);
         setText('introModalFootNote', intro.notaPie);
         setText('introModalCloseLabel', intro.textoBotonCierre);
+
+        if (intro.presentacionAsistente) {
+            setText('assistantIntroEyebrow', intro.presentacionAsistente.etiqueta);
+            setText('assistantIntroTitle', intro.presentacionAsistente.titulo);
+            setText('assistantIntroDesc', intro.presentacionAsistente.descripcion);
+            setText('assistantIntroActionBtn', intro.presentacionAsistente.botonConsultar);
+            setText('assistantIntroCloseBtn', intro.presentacionAsistente.botonCerrar);
+        }
     }
 }
 
@@ -522,13 +530,76 @@ function toggleModal(id, show) {
     syncBodyScrollLock();
 }
 
-function openIntroModal() {
+let introOpenedOnStartup = false;
+let assistantSpotlightTimer = null;
+
+function openIntroModal(autoPlay = false, isStartup = false) {
+    introOpenedOnStartup = Boolean(isStartup);
     toggleModal('introModal', true);
-    updateVideoUI();
+    if (autoPlay) {
+        videoSeconds = 0;
+        updateVideoUI();
+        if (!window.a11yState?.reduceMotion) {
+            playIntroVideo();
+        }
+    } else {
+        updateVideoUI();
+    }
 }
-function closeIntroModal() {
+
+function closeIntroModal(skipAssistantIntro = false) {
+    const modal = document.getElementById('introModal');
+    const wasOpen = modal && !modal.classList.contains('hidden');
     pauseIntroVideo();
     toggleModal('introModal', false);
+
+    if (
+        wasOpen &&
+        introOpenedOnStartup &&
+        !skipAssistantIntro &&
+        window.EVA_INTRO?.presentarAsistenteAlCerrar !== false
+    ) {
+        introOpenedOnStartup = false;
+        showAssistantIntroCard();
+    } else if (wasOpen) {
+        introOpenedOnStartup = false;
+    }
+}
+
+function showAssistantIntroCard() {
+    const card = document.getElementById('assistantIntroCard');
+    if (card) card.classList.remove('hidden');
+    highlightAssistantPanel();
+}
+
+function closeAssistantIntroCard() {
+    const card = document.getElementById('assistantIntroCard');
+    if (card) card.classList.add('hidden');
+}
+
+function highlightAssistantPanel() {
+    const panel = document.querySelector('#sec-asistente > div');
+    if (!panel) return;
+    panel.classList.add('assistant-spotlight');
+    clearTimeout(assistantSpotlightTimer);
+    assistantSpotlightTimer = setTimeout(() => {
+        panel.classList.remove('assistant-spotlight');
+    }, 5500);
+}
+
+function focusAssistantFromIntro() {
+    closeAssistantIntroCard();
+    document.getElementById('sec-asistente')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    highlightAssistantPanel();
+    const input = document.getElementById('chatInput');
+    if (input) {
+        setTimeout(() => input.focus(), 350);
+    }
+}
+
+function goToAssistantFromIntro() {
+    closeIntroModal(true);
+    focusAssistantFromIntro();
 }
 function openIAModal() { toggleModal('iaModal', true); }
 function closeIAModal() { toggleModal('iaModal', false); }
@@ -813,6 +884,10 @@ window.switchDeepTab = switchDeepTab;
 window.consultFolderInAssistant = consultFolderInAssistant;
 window.openIntroModal = openIntroModal;
 window.closeIntroModal = closeIntroModal;
+window.showAssistantIntroCard = showAssistantIntroCard;
+window.closeAssistantIntroCard = closeAssistantIntroCard;
+window.focusAssistantFromIntro = focusAssistantFromIntro;
+window.goToAssistantFromIntro = goToAssistantFromIntro;
 window.toggleIntroVideo = toggleIntroVideo;
 window.resetIntroVideo = resetIntroVideo;
 window.initVideoProgressClick = initVideoProgressClick;

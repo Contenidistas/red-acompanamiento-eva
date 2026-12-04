@@ -203,6 +203,20 @@ h1, h2, h3, h4, .font-node {
 .typing-dot:nth-child(2) { animation-delay: 0.2s; }
 .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
+/* Animación de entrada y destaque visual de la presentación del Asistente */
+@keyframes assistantCardIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.assistant-intro-enter {
+    animation: assistantCardIn 0.35s ease-out both;
+}
+.assistant-spotlight {
+    box-shadow: 0 0 0 4px rgba(255, 144, 39, 0.45), 0 12px 28px rgba(0, 93, 168, 0.16) !important;
+    border-color: #FF9027 !important;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
 /* Barra de desplazamiento limpia */
 .custom-scroll::-webkit-scrollbar { width: 6px; }
 .custom-scroll::-webkit-scrollbar-track { background: #EAF3FA; border-radius: 999px; }

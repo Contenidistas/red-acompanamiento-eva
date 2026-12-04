@@ -197,7 +197,12 @@ function initKeyboardAndFocusManagement() {
     // Cerrar cualquier diálogo, panel o menú con la tecla Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            if (typeof closeIntroModal === 'function') closeIntroModal();
+            const introOpen = !document.getElementById('introModal')?.classList.contains('hidden');
+            if (introOpen && typeof closeIntroModal === 'function') {
+                closeIntroModal();
+                return;
+            }
+            if (typeof closeAssistantIntroCard === 'function') closeAssistantIntroCard();
             if (typeof closeModuleModal === 'function') closeModuleModal();
             if (typeof closeIAModal === 'function') closeIAModal();
             if (typeof closeContextoModal === 'function') closeContextoModal();

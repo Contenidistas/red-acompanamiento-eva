@@ -671,6 +671,43 @@
         </footer>
     </div>
 
+    <!-- Tarjeta flotante cerrable de presentación del Asistente (editable en contenidos/intro.js) -->
+    <div id="assistantIntroCard" role="region" aria-live="polite" aria-label="Presentación del Asistente"
+        class="hidden fixed bottom-24 right-5 z-40 w-[calc(100vw-2.5rem)] max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-edytic-orange/60 overflow-hidden hc-modal assistant-intro-enter">
+        <div class="bg-gradient-to-r from-edytic-deep to-edytic-blue px-4 py-3 text-white flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-edytic-orange text-edytic-deep flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-sm"></i>
+                </span>
+                <span id="assistantIntroEyebrow" class="font-display font-bold text-xs uppercase tracking-wider">Asistente de la Red EVA</span>
+            </div>
+            <button type="button" onclick="closeAssistantIntroCard()"
+                class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition"
+                aria-label="Cerrar presentación del Asistente">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+        <div class="p-4 space-y-3">
+            <div>
+                <h3 id="assistantIntroTitle" class="font-display font-bold text-edytic-deep text-sm">¿Necesitás orientación rápida?</h3>
+                <p id="assistantIntroDesc" class="text-xs text-slate-600 mt-1 leading-relaxed font-medium">
+                    El Asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeAssistantIntroCard()"
+                    class="px-3.5 py-2 rounded-full bg-edytic-surface hover:bg-edytic-softBlue text-slate-600 font-display font-bold text-xs transition">
+                    <span id="assistantIntroCloseBtn">Cerrar</span>
+                </button>
+                <button type="button" onclick="focusAssistantFromIntro()"
+                    class="px-4 py-2 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white font-display font-bold text-xs shadow-sm transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-comments"></i>
+                    <span id="assistantIntroActionBtn">Ir al Asistente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Botón flotante de Accesibilidad -->
     <button type="button" onclick="openA11yPanel()"
         class="fixed bottom-5 right-5 z-40 w-14 h-14 p-3.5 rounded-full bg-edytic-deep hover:bg-edytic-orange text-white shadow-xl border-2 border-white flex items-center justify-center transition transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-edytic-orange"
@@ -754,12 +791,18 @@
 
                 <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p id="introModalFootNote" class="text-xs text-slate-600 font-medium">
-                        Esta presentación puede volver a abrirse en cualquier momento desde el botón INTRO.
+                        Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón INTRO.
                     </p>
-                    <button type="button" onclick="closeIntroModal()"
-                        class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-intro-pink hover:bg-intro-magenta text-white font-display font-bold text-sm shadow-sm transition">
-                        <span id="introModalCloseLabel">Explorar la red</span> <i class="fa-solid fa-arrow-right ml-1"></i>
-                    </button>
+                    <div class="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
+                        <button type="button" onclick="goToAssistantFromIntro()"
+                            class="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-edytic-softBlue hover:bg-edytic-blue text-edytic-deep hover:text-white font-display font-bold text-xs sm:text-sm transition border border-edytic-blue/20">
+                            <i class="fa-solid fa-robot mr-1"></i> Ir al Asistente
+                        </button>
+                        <button type="button" onclick="closeIntroModal()"
+                            class="flex-1 sm:flex-none px-6 py-2.5 rounded-full bg-intro-pink hover:bg-intro-magenta text-white font-display font-bold text-xs sm:text-sm shadow-sm transition">
+                            <span id="introModalCloseLabel">Explorar la red</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
