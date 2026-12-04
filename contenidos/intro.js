@@ -1,0 +1,58 @@
+/* ============================================================================
+   ARCHIVO EDITABLE: contenidos/intro.js
+   ============================================================================
+   DÓNDE SE VE EN PANTALLA:
+     - Ventana emergente "INTRO (1 min)" que se abre desde el botón coral de
+       la portada o desde el menú superior.
+
+   CÓMO EDITAR:
+     - Cada capítulo cubre un tramo de 15 segundos (de 0 a 60).
+     - Podés editar badge, title y subtitle sin tocar nada de programación.
+   ============================================================================ */
+
+window.EVA_INTRO = {
+    etiquetaSuperior: 'Bienvenida a la Red • presentación interactiva de 1 minuto',
+    tituloModal: '¿Por qué existe este espacio?',
+    subtituloInicial: 'Seleccionar Reproducir para conocer en 1 minuto cómo esta red acompaña a docentes y estudiantes en los entornos virtuales de DGES.',
+    notaPie: 'Esta presentación puede volver a abrirse en cualquier momento desde el botón INTRO.',
+    textoBotonCierre: 'Explorar la red',
+
+    capitulos: [
+        {
+            start: 0,
+            end: 15,
+            badge: 'Capítulo 1 de 4',
+            icon: 'fa-solid fa-circle-nodes',
+            bg: 'from-[#723A25] via-[#003E6B] to-[#005DA8]',
+            title: 'Una Red para la Educación a Distancia',
+            subtitle: '00:00 - Este espacio de EDyTIC y ANEP-DGES nace para conectar saberes, recursos y acompañamiento en los entornos virtuales de aprendizaje.'
+        },
+        {
+            start: 15,
+            end: 30,
+            badge: 'Capítulo 2 de 4',
+            icon: 'fa-solid fa-users-between-lines',
+            bg: 'from-[#003E6B] via-[#005DA8] to-[#7A1B4D]',
+            title: 'Elegir el perfil: Docente o Estudiante',
+            subtitle: '00:15 - Seleccionar el perfil en la barra superior. Los 6 nodos temáticos adaptan sus orientaciones a los desafíos en AAL, Semipresencial o cursos en línea.'
+        },
+        {
+            start: 30,
+            end: 45,
+            badge: 'Capítulo 3 de 4',
+            icon: 'fa-solid fa-diagram-project',
+            bg: 'from-[#7A1B4D] via-[#003E6B] to-[#B5540B]',
+            title: 'Síntesis, profundización y Nodo IA',
+            subtitle: '00:30 - Cada tema ofrece una síntesis limpia y una profundización con teoría, propuestas de diseño, el puente transversal con IA y bibliografía.'
+        },
+        {
+            start: 45,
+            end: 60,
+            badge: 'Capítulo 4 de 4',
+            icon: 'fa-solid fa-robot',
+            bg: 'from-[#003E6B] via-[#8F1D58] to-[#005DA8]',
+            title: 'Asistente bibliográfico y Accesibilidad',
+            subtitle: '00:45 - Se incluye un asistente preparado para consultar carpetas en Google Drive y perfiles de accesibilidad para navegar a medida.'
+        }
+    ]
+};

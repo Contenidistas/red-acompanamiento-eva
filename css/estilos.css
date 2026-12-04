@@ -1,0 +1,294 @@
+/* ============================================================================
+   ARCHIVO: css/estilos.css
+   ============================================================================
+   PROPÓSITO:
+     Estilos visuales globales, identidad institucional EDyTIC - DGES,
+     modos de accesibilidad (Alto Contraste, Lectura Amigable, escala de texto)
+     e interacciones del mapa de constelación SVG.
+
+   NOTA PARA ADMINISTRADORES:
+     No requiere edición para cambiar textos, títulos ni contenidos.
+   ============================================================================ */
+
+:root {
+    --edytic-blue: #005DA8;
+    --edytic-deep: #003E6B;
+    --edytic-orange: #FF9027;
+    --edytic-orange-dark: #A34B00;
+    --edytic-ochre: #CC8747;
+    --edytic-coral: #F25A38;
+    --edytic-surface: #F5F8FB;
+}
+
+/* Escalado tipográfico accesible (A-, A, A+, A++) */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+html.text-scale-sm { font-size: 14.5px; }
+html.text-scale-lg { font-size: 18px; }
+html.text-scale-xl { font-size: 20px; }
+
+body {
+    background-color: var(--edytic-surface);
+    color: #1E293B;
+    font-family: 'Inter', Arial, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-node {
+    font-family: 'Comfortaa', sans-serif;
+}
+
+/* Logotipo institucional */
+.institutional-logo {
+    width: clamp(110px, 19vw, 235px);
+    height: auto;
+    display: block;
+}
+
+/* Lienzo (Canvas) de red animada en el fondo */
+#networkBgCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    transition: opacity 0.3s ease;
+}
+
+/* Contraste institucional reforzado (Beta 2) */
+.bg-edytic-orange.text-white,
+.bg-edytic-orange .text-white {
+    color: #003E6B !important;
+}
+.text-edytic-orange {
+    color: #A34B00;
+}
+.bg-edytic-orange:hover {
+    color: #FFFFFF !important;
+}
+
+/* Lectura académica, desplegables y referencias */
+.reading-paragraph {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: #334155;
+    max-width: 78ch;
+}
+
+.reading-details {
+    background: #FFFFFF;
+    border: 1px solid #E5D1BD;
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+.reading-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #003E6B;
+    padding: 4px 0;
+}
+.reading-details p {
+    margin-top: 10px;
+}
+
+.reference-item {
+    background: #FFFFFF;
+    border: 1px solid #CBDBE8;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+.reference-item a {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+/* Enfoque accesible visible por teclado */
+:focus-visible {
+    outline: 3px solid #005DA8 !important;
+    outline-offset: 3px;
+}
+[role="dialog"] :focus-visible {
+    outline-color: #CC8747 !important;
+}
+
+/* Constelación SVG interactiva */
+.constellation-node {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.constellation-node:hover {
+    transform: scale(1.08);
+}
+.constellation-node:focus-visible {
+    outline: none !important;
+}
+.constellation-node:focus-visible > circle:first-of-type {
+    stroke: #F25A38;
+    stroke-width: 5;
+}
+.constellation-edge {
+    transition: stroke 0.25s ease, stroke-width 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+/* Indicador de escritura del asistente */
+@keyframes dotPulse {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+    40% { opacity: 1; transform: scale(1.1); }
+}
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #005DA8;
+    display: inline-block;
+    animation: dotPulse 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Barra de desplazamiento limpia */
+.custom-scroll::-webkit-scrollbar { width: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: #EAF3FA; border-radius: 999px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #94B8D7; border-radius: 999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #005DA8; }
+
+/* ============================================================================
+   PERFILES Y MODOS DE ACCESIBILIDAD
+   ============================================================================ */
+
+/* Reducir animaciones */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Lectura Amigable (Dislexia / TDAH) */
+body.a11y-readable,
+body.a11y-readable h1,
+body.a11y-readable h2,
+body.a11y-readable h3,
+body.a11y-readable h4,
+body.a11y-readable .font-node {
+    font-family: 'Lexend', sans-serif !important;
+    letter-spacing: 0.04em !important;
+    word-spacing: 0.14em !important;
+    line-height: 1.85 !important;
+}
+body.a11y-readable {
+    background-color: #FAF8F5 !important;
+}
+body.a11y-readable a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    background-color: rgba(255, 144, 39, 0.16);
+    padding: 0 3px;
+    border-radius: 4px;
+}
+
+/* Alto Contraste */
+body.a11y-high-contrast {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+body.a11y-high-contrast #networkBgCanvas {
+    opacity: 0 !important;
+}
+body.a11y-high-contrast header,
+body.a11y-high-contrast footer,
+body.a11y-high-contrast section,
+body.a11y-high-contrast aside,
+body.a11y-high-contrast .hc-card,
+body.a11y-high-contrast .hc-modal {
+    background: #0A0A0A !important;
+    color: #FFFFFF !important;
+    border-color: #FFFF00 !important;
+    box-shadow: none !important;
+}
+body.a11y-high-contrast h1,
+body.a11y-high-contrast h2,
+body.a11y-high-contrast h3,
+body.a11y-high-contrast h4,
+body.a11y-high-contrast a,
+body.a11y-high-contrast .hc-accent {
+    color: #FFFF00 !important;
+}
+body.a11y-high-contrast p,
+body.a11y-high-contrast span,
+body.a11y-high-contrast li,
+body.a11y-high-contrast label {
+    color: #FFFFFF !important;
+}
+body.a11y-high-contrast button {
+    background-color: #111111 !important;
+    color: #FFFF00 !important;
+    border: 2px solid #FFFF00 !important;
+}
+body.a11y-high-contrast button:hover {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+body.a11y-high-contrast input,
+body.a11y-high-contrast select,
+body.a11y-high-contrast textarea {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+    border: 2px solid #FFFF00 !important;
+}
+body.a11y-high-contrast svg text {
+    fill: #FFFF00 !important;
+}
+body.a11y-high-contrast .reading-details,
+body.a11y-high-contrast .reference-item {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #FFFF00;
+}
+body.a11y-high-contrast .reading-details summary,
+body.a11y-high-contrast .reference-item a {
+    color: #FFFF00 !important;
+}
+body.a11y-high-contrast #constellationSvg circle,
+body.a11y-high-contrast #constellationSvg rect {
+    fill: #000000;
+    stroke: #FFFF00;
+}
+body.a11y-high-contrast #constellationSvg g[stroke] {
+    stroke: #FFFF00;
+}
+
+/* Adaptación en pantallas pequeñas */
+@media (max-width: 640px) {
+    #constellationSvg {
+        min-width: 540px;
+        max-width: none;
+        height: auto;
+    }
+    .constellation-scroll-wrapper {
+        overflow-x: auto;
+    }
+    .institutional-logo {
+        max-width: 115px;
+    }
+}

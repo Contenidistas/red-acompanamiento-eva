@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+
+<!-- =========================================================================
+     BLOQUE 01: CONFIGURACIÓN GENERAL DEL DOCUMENTO Y LIBRERÍAS
+     =========================================================================
+     GUÍA PARA ADMINISTRADORES SIN CONOCIMIENTOS DE PROGRAMACIÓN:
+       - Para modificar textos, títulos, nodos, glosario, contexto, intro o
+         la conexión con Google Drive, editá los archivos dentro de la carpeta
+         "contenidos/" (ver GUIA_EDICION.md).
+       - En este archivo index.html podés ajustar etiquetas fijas de botones,
+         del menú o del mapa SVG buscando las marcas: [EDITABLE]
+========================================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- [EDITABLE] Título inicial de la pestaña (también configurable en contenidos/configuracion.js) -->
+    <title>Red de Acompañamiento EVA | EDyTIC - DGES | Beta 2</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome CDN (iconografía) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: Comfortaa (títulos), Inter (cuerpo), Lexend (lectura amigable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Lexend:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- =====================================================================
+         BLOQUE 02: PALETA DE COLORES INSTITUCIONALES Y TIPOGRAFÍAS
+         [EDITABLE] Códigos hexadecimales oficiales de EDyTIC - DGES.
+    ====================================================================== -->
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Comfortaa', 'sans-serif'],
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                        readable: ['Lexend', 'sans-serif']
+                    },
+                    colors: {
+                        edytic: {
+                            blue: '#005DA8',
+                            deep: '#003E6B',
+                            softBlue: '#EAF3FA',
+                            orange: '#FF9027',
+                            ochre: '#CC8747',
+                            coral: '#F25A38',
+                            orangeDark: '#A34B00',
+                            softOrange: '#FFF4EA',
+                            surface: '#F5F8FB'
+                        },
+                        intro: {
+                            pink: '#F25A38',
+                            magenta: '#A93620',
+                            soft: '#FFF1EC'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Estilos visuales y modos de accesibilidad consolidados -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-edytic-orange/20 selection:text-edytic-deep">
+
+    <!-- Lienzo animado de fondo (controlado por js/fondo-red.js) -->
+    <canvas id="networkBgCanvas" aria-hidden="true"></canvas>
+
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- =================================================================
+             BLOQUE 03: ENCABEZADO INSTITUCIONAL Y MENÚ DESPLEGABLE
+             ESPACIO EN PANTALLA: Barra superior blanca fija.
+             - Los textos de ANEP-DGES y la ruta del logo se editan en
+               contenidos/configuracion.js.
+             - [EDITABLE] Las opciones del menú rápido se pueden renombrar o
+               reordenar en <nav id="quickNavMenu">.
+        ================================================================== -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-edytic-blue/15 sticky top-0 z-40 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-[4.5rem] sm:h-20 py-2.5 gap-3">
+
+                    <!-- Identificadores Institucionales (ANEP - DGES + Logotipo EDyTIC) -->
+                    <div class="flex items-center gap-3 sm:gap-5">
+                        <div class="flex items-center gap-2.5 pr-3 sm:pr-5 border-r border-edytic-blue/15">
+                            <div class="w-10 h-10 rounded-xl bg-edytic-deep text-white flex items-center justify-center font-display font-bold text-xs tracking-wide shadow-sm">
+                                ANEP
+                            </div>
+                            <div class="leading-tight">
+                                <span id="headerSigla" class="block font-display text-xs font-bold tracking-wider text-edytic-deep uppercase">ANEP - DGES</span>
+                                <span id="headerSubtitulo" class="hidden md:block text-[11px] font-medium text-slate-500">Dirección General de Educación Secundaria</span>
+                            </div>
+                        </div>
+
+                        <!-- Logotipo oficial EDyTIC (archivo en assets/img/logo-edytic.jpg) -->
+                        <a href="#top" class="flex items-center gap-2 group focus:outline-none" aria-label="EDyTIC - Inicio">
+                            <img id="headerLogoImg" class="institutional-logo" src="assets/img/logo-edytic.jpg" alt="EDyTIC - Educación a Distancia y Entornos Virtuales">
+                        </a>
+                    </div>
+
+                    <!-- Botones derechos de cabecera -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button id="btnOpenA11yHeader" type="button" onclick="openA11yPanel()"
+                            class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-edytic-softOrange hover:bg-edytic-orange/20 text-edytic-deep border border-edytic-orange/40 font-semibold text-xs sm:text-sm transition focus:outline-none focus:ring-2 focus:ring-edytic-orange"
+                            aria-label="Abrir perfiles de accesibilidad">
+                            <i class="fa-solid fa-universal-access text-edytic-orange text-base"></i>
+                            <span class="hidden sm:inline">Accesibilidad</span>
+                        </button>
+
+                        <button id="btnToggleMenu" type="button"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-edytic-blue hover:bg-edytic-deep text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition focus:outline-none focus:ring-2 focus:ring-edytic-orange"
+                            aria-expanded="false" aria-controls="quickNavMenu">
+                            <i class="fa-solid fa-bars"></i>
+                            <span>MENÚ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [EDITABLE] Menú desplegable de navegación rápida -->
+            <nav id="quickNavMenu" class="hidden bg-white border-t border-edytic-blue/15 shadow-lg hc-card" aria-label="Navegación principal">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs sm:text-sm">
+                        <a href="#sec-red-modulos" class="nav-link-item flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-edytic-softBlue text-edytic-deep font-semibold transition">
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue"></span> Red de Módulos
+                        </a>
+                        <a href="#sec-asistente" class="nav-link-item flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-edytic-softBlue text-edytic-deep font-semibold transition">
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange"></span> Asistente de consulta
+                        </a>
+                        <button type="button" onclick="openContextoModal(); closeQuickMenu();" class="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-edytic-softBlue text-edytic-deep font-semibold transition text-left">
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue"></span> Contexto DGES
+                        </button>
+                        <button type="button" onclick="openGlosarioModal(); closeQuickMenu();" class="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-edytic-softBlue text-edytic-deep font-semibold transition text-left">
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue"></span> Términos y Conceptos
+                        </button>
+                        <button type="button" onclick="openIAModal(); closeQuickMenu();" class="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-edytic-softOrange text-edytic-orangeDark font-bold transition text-left">
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange"></span> Puente transversal con IA
+                        </button>
+                        <button type="button" onclick="openIntroModal(); closeQuickMenu();" class="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-intro-soft text-intro-magenta font-bold transition text-left">
+                            <span class="w-2.5 h-2.5 rounded-full bg-intro-pink"></span> Introducción (1 min)
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- =================================================================
+             BLOQUE 04: PORTADA PRINCIPAL (HERO), SELECTOR DE PERFIL Y BOTONES
+             ESPACIO EN PANTALLA: Franja azul institucional debajo del header.
+             - Los textos de etiqueta, título y subtítulos por perfil se
+               editan en contenidos/configuracion.js.
+        ================================================================== -->
+        <section id="top" class="bg-gradient-to-br from-edytic-deep via-edytic-blue to-[#0069B4] text-white relative overflow-hidden">
+            <svg class="absolute right-0 top-0 h-full w-1/2 opacity-15 pointer-events-none" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="60" y1="45" x2="180" y2="95" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="180" y1="95" x2="310" y2="45" stroke="#FF9027" stroke-width="2"/>
+                <line x1="180" y1="95" x2="265" y2="175" stroke="#FFFFFF" stroke-width="1.5"/>
+                <line x1="310" y1="45" x2="385" y2="125" stroke="#FFFFFF" stroke-width="1.5"/>
+                <line x1="265" y1="175" x2="385" y2="125" stroke="#FF9027" stroke-width="1.8"/>
+                <circle cx="60" cy="45" r="7" fill="#FFFFFF"/>
+                <circle cx="180" cy="95" r="14" fill="#FF9027"/>
+                <circle cx="310" cy="45" r="9" fill="#FFFFFF"/>
+                <circle cx="265" cy="175" r="8" fill="#FFFFFF"/>
+                <circle cx="385" cy="125" r="11" fill="#FF9027"/>
+            </svg>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold mb-3">
+                            <span class="w-2 h-2 rounded-full bg-edytic-orange"></span>
+                            <span id="heroBadgeText">Educación a Distancia y Entornos Virtuales • DGES</span>
+                        </div>
+                        <h1 id="heroTitle" class="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-bold tracking-tight leading-snug">
+                            Red de Acompañamiento en Entornos Virtuales de Aprendizaje
+                        </h1>
+                        <p id="heroProfileSubtitle" class="mt-2.5 text-sky-100 text-sm sm:text-base leading-relaxed font-medium">
+                            Orientaciones pedagógicas, diseño de aulas virtuales y uso crítico de la Inteligencia Artificial para potenciar los cursos en línea y semipresenciales.
+                        </p>
+                    </div>
+
+                    <!-- Selector de perfil + Botones INTRO / IA -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3.5">
+                        <div class="bg-white/15 backdrop-blur-md p-1.5 rounded-full border border-white/25 inline-flex items-center gap-1 self-start sm:self-auto" role="group" aria-label="Seleccionar perfil de navegación">
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-sky-100 px-3 hidden sm:inline">Perfil</span>
+                            <button id="btnPerfilDocente" type="button" onclick="setProfile('docente')"
+                                class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <span>Docente</span>
+                            </button>
+                            <button id="btnPerfilEstudiante" type="button" onclick="setProfile('estudiante')"
+                                class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                                <i class="fa-solid fa-user-graduate"></i>
+                                <span>Estudiante</span>
+                            </button>
+                        </div>
+
+                        <!-- [EDITABLE] Etiquetas de botones destacados -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="openIntroModal()"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-intro-pink to-intro-magenta hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-circle-play text-base"></i>
+                                <span>INTRO</span>
+                                <span class="text-[10px] font-sans font-bold bg-white/20 px-2 py-0.5 rounded-full">1 min</span>
+                            </button>
+
+                            <button type="button" onclick="openIAModal()"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white font-display font-bold text-xs sm:text-sm shadow-lg border border-white/25 transition transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-circle-nodes text-base"></i>
+                                <span>IA</span>
+                                <span class="text-[10px] font-sans font-bold bg-white/20 px-2 py-0.5 rounded-full">Eje transversal</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE 05: BARRA DE ESTADO DE PERFIL Y LECTURA EN VOZ ALTA
+        ================================================================== -->
+        <div class="bg-white/90 backdrop-blur-sm border-b border-edytic-blue/10 hc-card">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5 text-slate-600 font-medium">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-edytic-softOrange">
+                        <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange"></span>
+                    </span>
+                    <span>
+                        Navegando en red con perfil <strong id="activeProfileLabel" class="text-edytic-deep font-display">Docente</strong> ·
+                        <span id="statusBarNote">Seis nodos con orientaciones diferenciadas por perfil. Beta en revisión editorial.</span>
+                    </span>
+                </div>
+                <button type="button" onclick="toggleQuickSpeech()" id="btnQuickSpeech"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-edytic-softBlue hover:bg-edytic-blue/15 text-edytic-deep font-semibold text-xs transition">
+                    <i class="fa-solid fa-volume-high text-edytic-blue"></i>
+                    <span>Escuchar resumen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             CUERPO PRINCIPAL (2 COLUMNAS)
+             - Izquierda (8 cols): Mapa de Constelación SVG + Grilla de 6 Nodos
+             - Derecha   (4 cols): Asistente, Contexto, Glosario, Visitas, Valoración
+        ================================================================== -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- =========================================================
+                     BLOQUE 06: COLUMNA IZQUIERDA — CONSTELACIÓN SVG Y 6 NODOS
+                     - [EDITABLE] Podés cambiar los títulos del encabezado del
+                       mapa y las etiquetas cortas dentro de los círculos SVG.
+                     - El contenido completo de las 6 tarjetas y sus modales se
+                       edita en contenidos/nodos.js.
+                ========================================================== -->
+                <section id="sec-red-modulos" class="lg:col-span-8 space-y-6" aria-labelledby="heading-red">
+
+                    <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-edytic-blue/15 shadow-sm p-5 sm:p-6 hc-card">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <!-- [EDITABLE] Encabezado del Mapa -->
+                                <div class="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-wider text-edytic-orange">
+                                    <i class="fa-solid fa-diagram-project"></i> Mapa de la Red Pedagógica
+                                </div>
+                                <h2 id="heading-red" class="font-display text-lg sm:text-xl font-bold text-edytic-deep mt-0.5">
+                                    Recorrido de Nodos Interconectados
+                                </h2>
+                            </div>
+                            <span class="text-xs text-slate-500 font-medium">
+                                Seleccionar un nodo para explorar sus orientaciones o el puente con IA para recorrer las conexiones transversales.
+                            </span>
+                        </div>
+
+                        <!-- Mapa de Constelación SVG Interactivo -->
+                        <div class="constellation-scroll-wrapper relative rounded-2xl bg-gradient-to-b from-edytic-surface to-white border border-edytic-blue/10 p-2 sm:p-3 overflow-hidden">
+                            <svg id="constellationSvg" viewBox="0 0 760 385" class="w-full h-auto select-none" role="group" aria-label="Red pedagógica: seis nodos y puente transversal con IA">
+                                <defs>
+                                    <linearGradient id="coreGradient" x2="1" y2="1">
+                                        <stop stop-color="#005DA8"/>
+                                        <stop offset="1" stop-color="#003E6B"/>
+                                    </linearGradient>
+                                </defs>
+                                <ellipse cx="380" cy="177" rx="315" ry="115" transform="rotate(-16 380 177)" fill="none" stroke="#CC8747" stroke-width="1.6" stroke-dasharray="5 6" opacity=".7"/>
+                                <g id="constellationEdges" stroke="#005DA8" stroke-width="1.7" stroke-opacity=".25">
+                                    <line class="constellation-edge" data-pair="diseno-situaciones" x1="120" y1="91" x2="380" y2="45" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="diseno" x1="380" y1="177" x2="120" y2="91"/>
+                                    <line class="constellation-edge" data-pair="situaciones-rol_docente" x1="380" y1="45" x2="640" y2="91" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="situaciones" x1="380" y1="177" x2="380" y2="45"/>
+                                    <line class="constellation-edge" data-pair="rol_docente-evaluacion" x1="640" y1="91" x2="640" y2="258" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="rol_docente" x1="380" y1="177" x2="640" y2="91"/>
+                                    <line class="constellation-edge" data-pair="evaluacion-comunicacion" x1="640" y1="258" x2="380" y2="310" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="evaluacion" x1="380" y1="177" x2="640" y2="258"/>
+                                    <line class="constellation-edge" data-pair="comunicacion-ia_eva" x1="380" y1="310" x2="120" y2="258" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="comunicacion" x1="380" y1="177" x2="380" y2="310"/>
+                                    <line class="constellation-edge" data-pair="ia_eva-diseno" x1="120" y1="258" x2="120" y2="91" stroke-dasharray="4 5"/>
+                                    <line class="constellation-edge" data-node="ia_eva" x1="380" y1="177" x2="120" y2="258"/>
+                                </g>
+
+                                <!-- [EDITABLE] Texto central del mapa SVG -->
+                                <g>
+                                    <rect x="267" y="128" width="226" height="98" rx="22" fill="url(#coreGradient)"/>
+                                    <text x="380" y="156" text-anchor="middle" fill="white" font-size="15" font-weight="700">
+                                        <tspan x="380">Enseñanza y aprendizaje</tspan>
+                                        <tspan x="380" dy="19">en entornos virtuales</tspan>
+                                        <tspan x="380" dy="19">de aprendizaje</tspan>
+                                    </text>
+                                </g>
+
+                                <!-- Puente con IA -->
+                                <path d="M79 257 C165 313 490 275 662 147" fill="none" stroke="#CC8747" stroke-width="2" opacity=".75" stroke-dasharray="5 5"/>
+                                <g class="constellation-node" tabindex="0" role="button" aria-label="Abrir puente transversal con IA" onclick="openIAModal()">
+                                    <circle cx="548" cy="218" r="22" fill="#FF9027" stroke="white" stroke-width="3"/>
+                                    <g transform="translate(548 218) scale(.72)" fill="none" stroke="#003E6B" stroke-width="2.5" stroke-linecap="round">
+                                        <rect x="-11" y="-11" width="22" height="22" rx="5"/>
+                                        <path d="M-5 -16V-11M5 -16V-11M-5 11V16M5 11V16M-16 -5H-11M11 -5H16M-16 5H-11M11 5H16"/>
+                                        <circle r="4"/>
+                                    </g>
+                                    <text x="548" y="250" text-anchor="middle" fill="#854300" font-size="12" font-weight="700">Puente con IA</text>
+                                </g>
+
+                                <!-- [EDITABLE] Etiquetas cortas de los 6 nodos en el mapa SVG -->
+                                <g class="constellation-node" data-id="diseno" onclick="openModuleModal('diseno')" onmouseenter="highlightNode('diseno')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 1: Diseño de entorno">
+                                    <circle cx="120" cy="91" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(120 91)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="-12" y="-10" width="24" height="19" rx="2"/><path d="M-12 -4H12M-5 14H5M0 9V14"/>
+                                    </g>
+                                    <circle cx="143" cy="70" r="10" fill="#FF9027"/><text x="143" y="73.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">1</text>
+                                    <text x="120" y="138" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">Diseño de entorno</text>
+                                </g>
+
+                                <g class="constellation-node" data-id="situaciones" onclick="openModuleModal('situaciones')" onmouseenter="highlightNode('situaciones')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 2: Situaciones de aprendizaje">
+                                    <circle cx="380" cy="45" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(380 45)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M-12 -10H-2V-4H4V-10H12V12H-12Z M-6 4H6"/>
+                                    </g>
+                                    <circle cx="403" cy="24" r="10" fill="#FF9027"/><text x="403" y="27.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">2</text>
+                                    <text x="380" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">Situaciones de aprendizaje</text>
+                                </g>
+
+                                <g class="constellation-node" data-id="rol_docente" onclick="openModuleModal('rol_docente')" onmouseenter="highlightNode('rol_docente')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 3: Rol docente en línea">
+                                    <circle cx="640" cy="91" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(640 91)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="-13" y="-11" width="26" height="17" rx="2"/><path d="M-8 12H8M0 6V12"/><circle cx="0" cy="-3" r="3"/>
+                                    </g>
+                                    <circle cx="663" cy="70" r="10" fill="#FF9027"/><text x="663" y="73.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">3</text>
+                                    <text x="640" y="138" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">Rol docente en línea</text>
+                                </g>
+
+                                <g class="constellation-node" data-id="evaluacion" onclick="openModuleModal('evaluacion')" onmouseenter="highlightNode('evaluacion')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 4: Evaluación">
+                                    <circle cx="640" cy="258" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(640 258)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="-10" y="-12" width="20" height="25" rx="3"/><path d="M-4 -12V-15H4V-12M-5 1L-1 5L6 -3"/>
+                                    </g>
+                                    <circle cx="663" cy="237" r="10" fill="#FF9027"/><text x="663" y="240.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">4</text>
+                                    <text x="640" y="305" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">Evaluación</text>
+                                </g>
+
+                                <g class="constellation-node" data-id="comunicacion" onclick="openModuleModal('comunicacion')" onmouseenter="highlightNode('comunicacion')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 5: Comunicación">
+                                    <circle cx="380" cy="310" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(380 310)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M-13 -9H13V7H1L-7 13V7H-13Z M-7 -3H7M-7 2H3"/>
+                                    </g>
+                                    <circle cx="403" cy="289" r="10" fill="#FF9027"/><text x="403" y="292.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">5</text>
+                                    <text x="380" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">Comunicación</text>
+                                </g>
+
+                                <g class="constellation-node" data-id="ia_eva" onclick="openModuleModal('ia_eva')" onmouseenter="highlightNode('ia_eva')" onmouseleave="clearNodeHighlight()" tabindex="0" role="button" aria-label="Abrir nodo 6: IA en entornos virtuales">
+                                    <circle cx="120" cy="258" r="29" fill="white" stroke="#005DA8" stroke-width="2.6"/>
+                                    <g transform="translate(120 258)" fill="none" stroke="#005DA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="-11" y="-11" width="22" height="22" rx="5"/><path d="M-5 -16V-11M5 -16V-11M-5 11V16M5 11V16M-16 -5H-11M11 -5H16M-16 5H-11M11 5H16"/><circle r="4"/>
+                                    </g>
+                                    <circle cx="143" cy="237" r="10" fill="#FF9027"/><text x="143" y="240.5" text-anchor="middle" font-size="10" font-weight="700" fill="#003E6B">6</text>
+                                    <text x="120" y="305" text-anchor="middle" font-size="13" font-weight="600" fill="#003E6B">IA en entornos virtuales</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Grilla de los 6 nodos (generada automáticamente desde contenidos/nodos.js) -->
+                    <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </section>
+
+                <!-- =========================================================
+                     BLOQUE 07: COLUMNA DERECHA — RIEL LATERAL DE UTILIDADES
+                     CONTIENE:
+                       7A. ASISTENTE (conectado a Google Drive + IA o búsqueda local)
+                       7B. CONTEXTO (modalidades DGES desde contenidos/contexto.js)
+                       7C. TÉRMINOS Y CONCEPTOS (glosario desde contenidos/glosario.js)
+                       7D. VISITAS LOCALES
+                       7E. VALORA ESTE SITIO
+                ========================================================== -->
+                <aside class="lg:col-span-4 relative pl-6 sm:pl-7">
+                    <div class="absolute left-2.5 top-5 bottom-8 w-0.5 border-l-2 border-dashed border-edytic-blue/30 pointer-events-none" aria-hidden="true"></div>
+
+                    <div class="space-y-5">
+
+                        <!-- 7A: ASISTENTE (DRIVE + IA / LOCAL) -->
+                        <div id="sec-asistente" class="relative">
+                            <span class="absolute -left-[25px] top-6 w-4 h-4 rounded-full bg-edytic-orange ring-4 ring-edytic-softOrange border-2 border-white shadow-sm" aria-hidden="true"></span>
+
+                            <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-edytic-blue/20 shadow-sm overflow-hidden flex flex-col hc-card">
+                                <div class="bg-gradient-to-r from-edytic-deep to-edytic-blue px-4 py-3.5 text-white flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-edytic-orange text-white flex items-center justify-center shadow-sm">
+                                            <i class="fa-solid fa-robot text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h2 class="font-display font-bold text-sm tracking-wide uppercase">ASISTENTE</h2>
+                                            <p id="assistantSubtitle" class="text-[11px] text-sky-100">Consulta de textos de los nodos</p>
+                                        </div>
+                                    </div>
+                                    <span id="assistantModeBadge" class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-edytic-orange"></span> LOCAL
+                                    </span>
+                                </div>
+
+                                <!-- Selector de carpeta (se llena automáticamente desde contenidos/nodos.js) -->
+                                <div class="px-4 py-2.5 bg-edytic-surface border-b border-edytic-blue/10">
+                                    <label for="ragFolderSelect" class="block text-[11px] font-display font-bold text-edytic-deep uppercase tracking-wider mb-1">
+                                        <i class="fa-solid fa-folder-tree text-edytic-orange mr-1"></i> Carpeta de fuentes:
+                                    </label>
+                                    <select id="ragFolderSelect"
+                                        class="w-full text-xs sm:text-sm rounded-xl border border-edytic-blue/25 bg-white px-3 py-2 text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-edytic-orange">
+                                        <option value="todas">Todas las carpetas temáticas</option>
+                                    </select>
+                                </div>
+
+                                <!-- Mensajes del Asistente -->
+                                <div id="chatMessages" role="log" aria-live="polite" class="p-4 space-y-3 h-72 overflow-y-auto custom-scroll bg-edytic-surface/40 text-sm">
+                                    <div class="flex items-start gap-2.5">
+                                        <div class="w-7 h-7 rounded-full bg-edytic-blue text-white flex items-center justify-center shrink-0 text-xs mt-0.5">
+                                            <i class="fa-solid fa-circle-nodes"></i>
+                                        </div>
+                                        <div class="bg-white border border-edytic-blue/15 rounded-2xl rounded-tl-sm p-3 text-slate-700 shadow-sm text-xs sm:text-sm leading-relaxed">
+                                            <p id="assistantWelcomeText"><strong>Asistente de consulta EDyTIC - DGES.</strong> Busca pasajes en los textos editoriales disponibles.</p>
+                                            <p id="assistantPrivacyNote" class="mt-1.5 text-[11px] text-slate-500">Seleccionar una carpeta o una consulta rápida. No ingresar datos personales.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Consultas sugeridas (editables en contenidos/configuracion.js) -->
+                                <div id="assistantSuggestions" class="px-3.5 py-2 bg-white border-t border-edytic-blue/10 flex flex-wrap gap-1.5"></div>
+
+                                <!-- Entrada de consulta -->
+                                <form id="chatForm" class="p-3 bg-white border-t border-edytic-blue/15 flex items-center gap-2">
+                                    <input id="chatInput" aria-label="Consulta sobre los nodos" type="text" autocomplete="off"
+                                        placeholder="Consultar sobre los nodos..."
+                                        class="flex-1 text-xs sm:text-sm rounded-full border border-edytic-blue/25 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-edytic-orange">
+                                    <button id="chatSubmitBtn" type="submit"
+                                        class="w-10 h-10 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white flex items-center justify-center transition shadow-sm shrink-0"
+                                        aria-label="Enviar consulta">
+                                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 7B: CONTEXTO -->
+                        <!-- [EDITABLE] Etiqueta y bajada del acceso a Contexto -->
+                        <div class="relative">
+                            <span class="absolute -left-[24px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-edytic-blue ring-4 ring-edytic-softBlue border-2 border-white" aria-hidden="true"></span>
+                            <button type="button" onclick="openContextoModal()"
+                                class="w-full text-left bg-white/95 hover:bg-edytic-softBlue/60 rounded-2xl border border-edytic-blue/15 hover:border-edytic-blue p-4 shadow-sm transition group flex items-center justify-between gap-3 hc-card">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-edytic-softBlue text-edytic-blue flex items-center justify-center shrink-0 group-hover:bg-edytic-blue group-hover:text-white transition">
+                                        <i class="fa-solid fa-map-location-dot text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm tracking-wide uppercase">CONTEXTO</h3>
+                                        <p class="text-xs text-slate-600 mt-0.5">Modalidades DGES: AAL, Semipresencial y Uruguay Educa.</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-edytic-blue/50 group-hover:text-edytic-orange group-hover:translate-x-0.5 transition"></i>
+                            </button>
+                        </div>
+
+                        <!-- 7C: TÉRMINOS Y CONCEPTOS -->
+                        <!-- [EDITABLE] Etiqueta y bajada del acceso al Glosario -->
+                        <div class="relative">
+                            <span class="absolute -left-[24px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-edytic-orange ring-4 ring-edytic-softOrange border-2 border-white" aria-hidden="true"></span>
+                            <button type="button" onclick="openGlosarioModal()"
+                                class="w-full text-left bg-white/95 hover:bg-edytic-softOrange/60 rounded-2xl border border-edytic-blue/15 hover:border-edytic-orange p-4 shadow-sm transition group flex items-center justify-between gap-3 hc-card">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-edytic-softOrange text-edytic-orange flex items-center justify-center shrink-0 group-hover:bg-edytic-orange group-hover:text-white transition">
+                                        <i class="fa-solid fa-diagram-next text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm tracking-wide uppercase">TÉRMINOS Y CONCEPTOS</h3>
+                                        <p class="text-xs text-slate-600 mt-0.5">Red interactiva de conceptos clave de EVA e IA.</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-edytic-blue/50 group-hover:text-edytic-orange group-hover:translate-x-0.5 transition"></i>
+                            </button>
+                        </div>
+
+                        <!-- 7D: VISITAS LOCALES -->
+                        <div class="relative">
+                            <span class="absolute -left-[24px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-edytic-blue ring-4 ring-edytic-softBlue border-2 border-white" aria-hidden="true"></span>
+                            <div class="bg-white/95 rounded-2xl border border-edytic-blue/15 p-4 shadow-sm flex items-center justify-between gap-3 hc-card">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-edytic-softBlue text-edytic-blue flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-chart-line text-base"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-edytic-deep text-xs uppercase tracking-wider">VISITAS LOCALES</h3>
+                                        <p class="text-[11px] text-slate-500 font-medium">Visitas en este navegador</p>
+                                    </div>
+                                </div>
+                                <span id="visitCounterDisplay" class="font-display text-lg font-bold text-edytic-blue bg-edytic-softBlue px-3.5 py-1.5 rounded-xl border border-edytic-blue/15">
+                                    0
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 7E: VALORA ESTE SITIO -->
+                        <div class="relative">
+                            <span class="absolute -left-[24px] top-7 w-3.5 h-3.5 rounded-full bg-edytic-orange ring-4 ring-edytic-softOrange border-2 border-white" aria-hidden="true"></span>
+                            <div class="bg-white/95 rounded-2xl border border-edytic-blue/15 p-4 shadow-sm hc-card">
+                                <div class="flex items-center gap-2.5 mb-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-edytic-softOrange text-edytic-orange flex items-center justify-center">
+                                        <i class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-edytic-deep text-xs uppercase tracking-wider">VALORA ESTE SITIO</h3>
+                                        <p class="text-[11px] text-slate-500">Registro local de sugerencias (beta)</p>
+                                    </div>
+                                </div>
+
+                                <form id="feedbackForm" class="space-y-3">
+                                    <div class="flex items-center gap-1" role="group" aria-label="Calificación de 1 a 5 estrellas">
+                                        <button type="button" class="star-btn text-2xl text-slate-300 hover:text-edytic-orange transition focus:outline-none" aria-pressed="false" data-value="1" aria-label="1 estrella">★</button>
+                                        <button type="button" class="star-btn text-2xl text-slate-300 hover:text-edytic-orange transition focus:outline-none" aria-pressed="false" data-value="2" aria-label="2 estrellas">★</button>
+                                        <button type="button" class="star-btn text-2xl text-slate-300 hover:text-edytic-orange transition focus:outline-none" aria-pressed="false" data-value="3" aria-label="3 estrellas">★</button>
+                                        <button type="button" class="star-btn text-2xl text-slate-300 hover:text-edytic-orange transition focus:outline-none" aria-pressed="false" data-value="4" aria-label="4 estrellas">★</button>
+                                        <button type="button" class="star-btn text-2xl text-slate-300 hover:text-edytic-orange transition focus:outline-none" aria-pressed="false" data-value="5" aria-label="5 estrellas">★</button>
+                                        <span id="ratingText" class="text-xs text-slate-500 ml-2 font-semibold">Sin calificar</span>
+                                    </div>
+
+                                    <textarea id="feedbackComment" aria-label="Sugerencia de mejora; no incluir datos personales" rows="2"
+                                        placeholder="¿Qué nodo, recurso o mejora se podría sumar a esta red?"
+                                        class="w-full text-xs sm:text-sm rounded-xl border border-edytic-blue/25 p-2.5 focus:outline-none focus:ring-2 focus:ring-edytic-orange resize-none"></textarea>
+
+                                    <button type="submit"
+                                        class="w-full py-2.5 px-4 rounded-full bg-edytic-blue hover:bg-edytic-deep text-white font-display font-bold text-xs sm:text-sm transition shadow-sm">
+                                        Guardar valoración local
+                                    </button>
+
+                                    <div id="feedbackSuccess" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-800 flex items-center gap-2 font-medium">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+                                        <span>Valoración guardada en este navegador. No se ha enviado al equipo.</span>
+                                    </div>
+                                    <div id="feedbackError" class="hidden rounded-xl bg-edytic-softOrange border border-edytic-orange/40 p-2.5 text-xs text-edytic-deep flex items-center gap-2 font-medium">
+                                        <i class="fa-solid fa-circle-exclamation text-edytic-orange text-sm"></i>
+                                        <span>Seleccionar una calificación o escribir una sugerencia antes de guardar.</span>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- =================================================================
+             BLOQUE 08: PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+             - Textos y enlaces editables en contenidos/configuracion.js.
+        ================================================================== -->
+        <footer class="bg-edytic-deep text-sky-100 mt-12 border-t-4 border-edytic-orange relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 font-display text-xs font-bold text-white">ANEP - DGES</span>
+                            <span id="footerTitle" class="font-display font-bold text-white text-sm sm:text-base">Red de Acompañamiento EVA</span>
+                        </div>
+                        <p id="footerDesc" class="text-xs sm:text-sm text-sky-200 mt-2 max-w-md leading-relaxed">
+                            Espacio articulado por EDyTIC para acompañar a docentes y estudiantes en los entornos virtuales de aprendizaje y modalidades a distancia.
+                        </p>
+                    </div>
+
+                    <div id="footerLinks" class="flex flex-wrap items-center gap-2 sm:gap-3"></div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/80">
+                    <span id="footerCopyright">© 2026 ANEP - DGES • EDyTIC (Uruguay)</span>
+                    <span id="footerAttributes">Diseño de Red Pedagógica • Accesibilidad Integrada • Eje Transversal IA</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Botón flotante de Accesibilidad -->
+    <button type="button" onclick="openA11yPanel()"
+        class="fixed bottom-5 right-5 z-40 w-14 h-14 p-3.5 rounded-full bg-edytic-deep hover:bg-edytic-orange text-white shadow-xl border-2 border-white flex items-center justify-center transition transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-edytic-orange"
+        title="Perfiles de Accesibilidad" aria-label="Abrir panel flotante de accesibilidad">
+        <i class="fa-solid fa-universal-access text-xl"></i>
+    </button>
+
+    <!-- =====================================================================
+         VENTANAS EMERGENTES (MODALES) Y PANEL LATERAL DE ACCESIBILIDAD
+         - Sus contenidos se cargan desde los archivos de contenidos/
+    ====================================================================== -->
+
+    <!-- MODAL 1: PRESENTACIÓN INTRO (1 MINUTO) — contenidos/intro.js -->
+    <div id="introModal" data-modal-overlay onclick="if(event.target===this) closeIntroModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
+        <div class="w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border-2 border-intro-pink/50 bg-white hc-modal">
+            <div class="bg-gradient-to-r from-intro-pink via-intro-magenta to-[#B8236B] px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </span>
+                    <div>
+                        <span id="introModalEyebrow" class="text-[10px] font-display font-bold uppercase tracking-widest text-orange-100 block">Bienvenida a la Red • presentación interactiva de 1 minuto</span>
+                        <h2 id="introModalTitle" class="font-display text-lg sm:text-xl font-bold leading-tight">¿Por qué existe este espacio?</h2>
+                    </div>
+                </div>
+                <button type="button" onclick="closeIntroModal()"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition"
+                    aria-label="Cerrar ventana de introducción">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-gradient-to-b from-intro-soft to-white">
+                <div class="relative rounded-2xl overflow-hidden bg-edytic-deep aspect-video shadow-lg border border-intro-pink/30 flex flex-col justify-between p-5 sm:p-6 text-white">
+                    <div id="videoBackdrop" class="absolute inset-0 bg-gradient-to-br from-[#723A25] via-[#003E6B] to-[#005DA8] transition-all duration-700"></div>
+
+                    <div class="relative z-10 flex items-center justify-between text-xs text-orange-100">
+                        <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm font-display font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-edytic-orange"></span> ANEP - DGES • EDyTIC
+                        </span>
+                        <span id="videoChapterBadge" class="font-display font-bold bg-intro-pink/40 border border-orange-300/40 px-3 py-1 rounded-full">
+                            Capítulo 1 de 4
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 text-center my-auto px-2">
+                        <div id="videoVisualIcon" class="w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] mx-auto rounded-full bg-gradient-to-br from-intro-pink to-edytic-orange flex items-center justify-center text-2xl sm:text-3xl shadow-xl mb-3 border-2 border-white/40">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </div>
+                        <h3 id="videoSceneTitle" class="font-display text-lg sm:text-2xl font-bold tracking-tight text-white">
+                            Una Red para la Educación a Distancia
+                        </h3>
+                        <div class="mt-3 max-w-xl mx-auto bg-black/60 backdrop-blur-sm rounded-2xl px-4 py-2.5 border border-white/15 min-h-[58px] flex items-center justify-center">
+                            <p id="videoSubtitle" class="text-xs sm:text-sm text-orange-50 leading-relaxed font-medium"></p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 space-y-2">
+                        <div id="videoProgressContainer" class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" title="Hacer clic para mover el tiempo">
+                            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-intro-pink to-edytic-orange w-0 transition-all duration-200"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <button id="btnVideoPlayPause" type="button" onclick="toggleIntroVideo()"
+                                    class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-intro-pink hover:bg-intro-magenta text-white font-display font-bold transition">
+                                    <i id="videoPlayIcon" class="fa-solid fa-play"></i>
+                                    <span id="videoPlayLabel">Reproducir</span>
+                                </button>
+                                <button type="button" onclick="resetIntroVideo()"
+                                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+                                    aria-label="Reiniciar presentación">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                            </div>
+                            <span id="videoTimeDisplay" class="font-display text-orange-100 font-bold">00:00 / 01:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <p id="introModalFootNote" class="text-xs text-slate-600 font-medium">
+                        Esta presentación puede volver a abrirse en cualquier momento desde el botón INTRO.
+                    </p>
+                    <button type="button" onclick="closeIntroModal()"
+                        class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-intro-pink hover:bg-intro-magenta text-white font-display font-bold text-sm shadow-sm transition">
+                        <span id="introModalCloseLabel">Explorar la red</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETALLE DE CADA NODO TEMÁTICO — contenidos/nodos.js -->
+    <div id="moduleModal" data-modal-overlay onclick="if(event.target===this) closeModuleModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="modModalTitle">
+        <div class="w-full max-w-4xl max-h-[92vh] bg-white rounded-3xl shadow-2xl border border-edytic-blue/25 flex flex-col overflow-hidden hc-modal">
+            <div class="bg-gradient-to-r from-edytic-deep to-edytic-blue px-5 sm:px-6 py-4 text-white flex items-start justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3.5">
+                    <div id="modModalIcon" class="w-12 h-12 rounded-full bg-edytic-orange text-white flex items-center justify-center text-xl shrink-0 border-2 border-white/40 shadow-sm">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span id="modModalBadge" class="text-[11px] font-display font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Nodo 01</span>
+                            <span id="modModalProfileTag" class="text-[11px] font-bold bg-edytic-orange/90 text-white px-2.5 py-0.5 rounded-full">Perfil Docente</span>
+                        </div>
+                        <h2 id="modModalTitle" class="font-display text-lg sm:text-2xl font-bold leading-tight">Título del Módulo</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="readCurrentModalAloud()" title="Leer en voz alta"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+                        aria-label="Leer contenido del módulo en voz alta">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button type="button" onclick="closeModuleModal()"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+                        aria-label="Cerrar módulo">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-5 sm:px-6 py-2.5 bg-edytic-surface border-b border-edytic-blue/15 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <nav id="modalNodeBreadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs font-display font-semibold" aria-label="Ruta de nodos"></nav>
+
+                <button type="button" onclick="toggleProfileFromModal()"
+                    class="px-3.5 py-1.5 rounded-full bg-white border border-edytic-blue/25 hover:border-edytic-orange text-edytic-deep font-bold text-xs transition">
+                    <i class="fa-solid fa-repeat mr-1 text-edytic-orange"></i>
+                    <span id="btnSwitchProfileModalLabel">Ver como Estudiante</span>
+                </button>
+            </div>
+
+            <div id="moduleModalBody" class="p-5 sm:p-7 overflow-y-auto custom-scroll flex-1 space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: MAPA TRANSVERSAL DEL NODO IA — contenidos/configuracion.js + contenidos/nodos.js -->
+    <div id="iaModal" data-modal-overlay onclick="if(event.target===this) closeIAModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="iaModalTitle">
+        <div class="w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border-2 border-edytic-orange/40 flex flex-col overflow-hidden hc-modal">
+            <div class="bg-gradient-to-r from-edytic-orangeDark via-edytic-orange to-[#FF9B42] px-6 py-4 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div>
+                        <span id="iaModalEyebrow" class="text-[10px] font-display font-bold uppercase tracking-widest text-orange-50 block">Nodo Central Transversal</span>
+                        <h2 id="iaModalTitle" class="font-display text-lg sm:text-xl font-bold">Cómo la Inteligencia Artificial conecta los 6 nodos</h2>
+                    </div>
+                </div>
+                <button type="button" onclick="closeIAModal()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition" aria-label="Cerrar mapa IA">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scroll space-y-4">
+                <p id="iaModalIntro" class="text-sm text-slate-700 leading-relaxed font-medium"></p>
+                <div id="iaTransversalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-4 text-xs sm:text-sm text-edytic-deep flex items-start gap-3">
+                    <i class="fa-solid fa-shield-halved text-edytic-blue text-lg mt-0.5"></i>
+                    <div>
+                        <strong id="iaModalPrincipleTitle">Principio rector ANEP - DGES:</strong>
+                        <span id="iaModalPrincipleText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: CONTEXTO (MODALIDADES DGES) — contenidos/contexto.js -->
+    <div id="contextoModal" data-modal-overlay onclick="if(event.target===this) closeContextoModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="contextoModalTitle">
+        <div class="w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-edytic-blue/20 flex flex-col overflow-hidden hc-modal">
+            <div class="bg-edytic-deep px-6 py-4 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-map-location-dot text-xl text-edytic-orange"></i>
+                    <h2 id="contextoModalTitle" class="font-display text-lg sm:text-xl font-bold">Contexto: Modalidades a Distancia DGES</h2>
+                </div>
+                <button type="button" onclick="closeContextoModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Cerrar contexto">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scroll space-y-4 text-sm text-slate-700">
+                <p id="contextoIntro" class="leading-relaxed font-medium"></p>
+                <div id="contextoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: TÉRMINOS Y CONCEPTOS (GLOSARIO) — contenidos/glosario.js -->
+    <div id="glosarioModal" data-modal-overlay onclick="if(event.target===this) closeGlosarioModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="glosarioModalTitle">
+        <div class="w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-edytic-blue/25 flex flex-col overflow-hidden hc-modal">
+            <div class="bg-gradient-to-r from-edytic-blue to-edytic-deep px-6 py-4 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-diagram-next text-xl text-edytic-orange"></i>
+                    <h2 id="glosarioModalTitle" class="font-display text-lg sm:text-xl font-bold">Red de Términos y Conceptos</h2>
+                </div>
+                <button type="button" onclick="closeGlosarioModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Cerrar glosario">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 border-b border-edytic-blue/15 bg-edytic-surface shrink-0 space-y-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-edytic-blue/60"></i>
+                    <input id="glosarioSearch" type="text" placeholder="Buscar nodo conceptual (ej. EVA, AAL, DUA, Prompt, RAG, Rúbrica)..."
+                        class="w-full pl-11 pr-4 py-2.5 rounded-full border border-edytic-blue/25 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-edytic-orange">
+                </div>
+            </div>
+            <div id="glosarioList" class="p-5 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+    </div>
+
+    <!-- PANEL LATERAL DESLIZABLE DE ACCESIBILIDAD -->
+    <div id="a11yBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-sm" onclick="closeA11yPanel()"></div>
+    <aside id="a11yPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="a11yPanelTitle"
+        class="fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-white shadow-2xl border-l border-edytic-blue/20 transform translate-x-full transition-transform duration-300 flex flex-col hc-modal">
+        <div class="bg-edytic-deep text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-universal-access text-edytic-orange text-xl"></i>
+                <div>
+                    <h2 id="a11yPanelTitle" class="font-display font-bold text-base">Perfiles de Accesibilidad</h2>
+                    <p class="text-[11px] text-sky-200">Adaptar la red a cada forma de lectura</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeA11yPanel()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Cerrar accesibilidad">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
+            <div>
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-edytic-blue mb-2.5">Perfiles preconfigurados</h3>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="toggleA11yOption('highContrast')"
+                        class="w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-deep flex items-center justify-between gap-3 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-slate-900 text-yellow-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                            </span>
+                            <div>
+                                <span class="block font-display font-bold text-edytic-deep">Alto Contraste</span>
+                                <span class="block text-xs text-slate-500">Fondo negro, texto blanco/amarillo</span>
+                            </div>
+                        </div>
+                        <span id="badgeHighContrast" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                    </button>
+
+                    <button type="button" onclick="toggleA11yOption('readable')"
+                        class="w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-orange flex items-center justify-between gap-3 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-edytic-softOrange text-edytic-orange flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-book-open"></i>
+                            </span>
+                            <div>
+                                <span class="block font-display font-bold text-edytic-deep">Lectura Amigable</span>
+                                <span class="block text-xs text-slate-500">Dislexia / TDAH: tipografía Lexend e interlineado</span>
+                            </div>
+                        </div>
+                        <span id="badgeReadable" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-edytic-blue mb-2.5">Tamaño de texto</h3>
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" onclick="setTextScale('sm')" id="btnScaleSm"
+                        class="py-2.5 rounded-xl border border-edytic-blue/25 font-display font-bold text-xs transition">A-</button>
+                    <button type="button" onclick="setTextScale('normal')" id="btnScaleNormal"
+                        class="py-2.5 rounded-xl border border-edytic-blue/25 font-display font-bold text-sm transition">A</button>
+                    <button type="button" onclick="setTextScale('lg')" id="btnScaleLg"
+                        class="py-2.5 rounded-xl border border-edytic-blue/25 font-display font-bold text-base transition">A+</button>
+                    <button type="button" onclick="setTextScale('xl')" id="btnScaleXl"
+                        class="py-2.5 rounded-xl border border-edytic-blue/25 font-display font-bold text-lg transition">A++</button>
+                </div>
+            </div>
+
+            <div>
+                <button type="button" onclick="toggleA11yOption('reduceMotion')"
+                    class="w-full p-3.5 rounded-2xl border border-edytic-blue/15 hover:bg-edytic-surface flex items-center justify-between transition text-left">
+                    <span class="font-semibold text-edytic-deep flex items-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-pause-circle text-edytic-orange"></i> Reducir animaciones (pausa la red)
+                    </span>
+                    <span id="badgeReduceMotion" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 space-y-2.5">
+                <h3 class="font-display font-bold text-edytic-deep flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-volume-high text-edytic-blue"></i> Lectura en voz alta
+                </h3>
+                <p class="text-xs text-slate-600">Escuchar el contenido principal en español mediante el lector integrado.</p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="startSpeechReading()"
+                        class="flex-1 py-2 px-3 rounded-full bg-edytic-blue hover:bg-edytic-deep text-white font-display font-bold text-xs transition">
+                        <i class="fa-solid fa-play mr-1"></i> Leer
+                    </button>
+                    <button type="button" onclick="stopSpeechReading()"
+                        class="py-2 px-4 rounded-full bg-white border border-edytic-blue/25 hover:bg-edytic-softOrange text-edytic-deep font-display font-bold text-xs transition">
+                        <i class="fa-solid fa-stop mr-1"></i> Detener
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-edytic-blue/15 bg-edytic-surface">
+            <button type="button" onclick="resetA11y()"
+                class="w-full py-2.5 rounded-full bg-edytic-blue/10 hover:bg-edytic-blue/20 text-edytic-deep font-display font-bold text-xs sm:text-sm transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Restablecer valores
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         CARGA DE CAPAS (1. CONTENIDOS EDITABLES -> 2. LÓGICA DE APLICACIÓN)
+         Nota: Se usan <script src> clásicos para que el sitio funcione tanto
+         abriendo index.html localmente como desplegado en GitHub Pages.
+    ====================================================================== -->
+    <!-- CAPA DE CONTENIDOS EDITABLES (equipo editorial / administradores) -->
+    <script src="contenidos/configuracion.js"></script>
+    <script src="contenidos/nodos.js"></script>
+    <script src="contenidos/glosario.js"></script>
+    <script src="contenidos/contexto.js"></script>
+    <script src="contenidos/intro.js"></script>
+
+    <!-- CAPA DE LÓGICA DE APLICACIÓN -->
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/fondo-red.js"></script>
+    <script src="js/asistente-drive.js"></script>
+    <script src="js/interfaz.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

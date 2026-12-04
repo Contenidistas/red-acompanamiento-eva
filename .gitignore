@@ -1,0 +1,16 @@
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos locales de pruebas o credenciales (nunca subir claves API a Git)
+.env
+.env.local
+secrets.json
+*.log
