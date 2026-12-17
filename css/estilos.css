@@ -60,15 +60,15 @@ h1, h2, h3, h4, .font-node {
     transition: opacity 0.3s ease;
 }
 
-/* Contraste institucional reforzado (Beta 2) */
-.bg-edytic-orange.text-white,
-.bg-edytic-orange .text-white {
+/* Contraste institucional reforzado (Beta 2 — solo fuera de Alto Contraste) */
+body:not(.a11y-high-contrast) .bg-edytic-orange.text-white,
+body:not(.a11y-high-contrast) .bg-edytic-orange .text-white {
     color: #003E6B !important;
 }
-.text-edytic-orange {
+body:not(.a11y-high-contrast) .text-edytic-orange {
     color: #A34B00;
 }
-.bg-edytic-orange:hover {
+body:not(.a11y-high-contrast) .bg-edytic-orange:hover {
     color: #FFFFFF !important;
 }
 
@@ -118,18 +118,54 @@ h1, h2, h3, h4, .font-node {
     outline-color: #CC8747 !important;
 }
 
-/* Constelación SVG dinámica (órbita + estado visitado en paleta EDyTIC) */
+/* Constelación SVG (nodos fijos con efecto hover + satélite IA en órbita) */
 .constellation-node {
     cursor: pointer;
 }
 .constellation-node-inner {
-    transition: transform 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
     transform-box: fill-box;
     transform-origin: center;
 }
+.constellation-node .node-circle {
+    transition: fill 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease;
+}
+.constellation-node .node-icon {
+    transition: stroke 0.22s ease;
+}
+.constellation-node .node-label {
+    transition: fill 0.22s ease;
+}
 .constellation-node:hover .constellation-node-inner,
+.constellation-node.is-hovered .constellation-node-inner,
 .constellation-node:focus-visible .constellation-node-inner {
-    transform: scale(1.1);
+    transform: scale(1.13);
+    filter: drop-shadow(0 7px 14px rgba(0, 93, 168, 0.24));
+}
+.constellation-node:hover .node-circle,
+.constellation-node.is-hovered .node-circle {
+    fill: #FFF4EA;
+    stroke: #FF9027;
+    stroke-width: 3.4;
+}
+.constellation-node:hover .node-icon,
+.constellation-node.is-hovered .node-icon {
+    stroke: #A34B00;
+}
+.constellation-node:hover .node-label,
+.constellation-node.is-hovered .node-label {
+    fill: #005DA8;
+    font-weight: 700;
+}
+.constellation-node:hover .node-visited-halo,
+.constellation-node.is-hovered .node-visited-halo {
+    opacity: 0.72;
+}
+#iaSatelliteNode:hover .node-circle,
+#iaSatelliteNode:focus-visible .node-circle {
+    fill: #FF9027;
+    stroke: #003E6B;
+    stroke-width: 3.2;
 }
 .constellation-node:focus,
 .constellation-node:focus-visible {
@@ -257,7 +293,7 @@ body.reduce-motion *::after {
     }
 }
 
-/* Lectura Amigable (Dislexia / TDAH) */
+/* Lectura Amigable (tipografía legible, mayor espaciado y enlaces destacados) */
 body.a11y-readable,
 body.a11y-readable h1,
 body.a11y-readable h2,
@@ -269,10 +305,10 @@ body.a11y-readable .font-node {
     word-spacing: 0.14em !important;
     line-height: 1.85 !important;
 }
-body.a11y-readable {
+body.a11y-readable:not(.a11y-high-contrast) {
     background-color: #FAF8F5 !important;
 }
-body.a11y-readable a {
+body.a11y-readable:not(.a11y-high-contrast) a:not(:has(img)) {
     text-decoration: underline !important;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
@@ -280,8 +316,11 @@ body.a11y-readable a {
     padding: 0 3px;
     border-radius: 4px;
 }
+body.a11y-readable:not(.a11y-high-contrast) footer a:not(:has(img)) {
+    background-color: rgba(255, 255, 255, 0.14);
+}
 
-/* Alto Contraste */
+/* Alto Contraste (WCAG AAA: negro, blanco y amarillo sin conflictos de color) */
 body.a11y-high-contrast {
     background-color: #000000 !important;
     color: #FFFFFF !important;
@@ -289,40 +328,262 @@ body.a11y-high-contrast {
 body.a11y-high-contrast #networkBgCanvas {
     opacity: 0 !important;
 }
+body.a11y-high-contrast :focus-visible {
+    outline: 3px solid #FFFFFF !important;
+    outline-offset: 3px !important;
+}
+
+/* Superficies, tarjetas, encabezados, modales y bloques internos de lectura */
 body.a11y-high-contrast header,
 body.a11y-high-contrast footer,
 body.a11y-high-contrast section,
 body.a11y-high-contrast aside,
+body.a11y-high-contrast nav,
+body.a11y-high-contrast article,
 body.a11y-high-contrast .hc-card,
 body.a11y-high-contrast .hc-modal {
-    background: #0A0A0A !important;
+    background-color: #0A0A0A !important;
+    background-image: none !important;
     color: #FFFFFF !important;
     border-color: #FFFF00 !important;
     box-shadow: none !important;
+}
+body.a11y-high-contrast :where([class*="bg-"]:not([data-modal-overlay]):not(#a11yBackdrop):not(#visitedProgressBar):not(#videoProgressBar):not(button):not(a):not(input):not(select):not(textarea):not(.a11y-status-badge):not(.typing-dot)) {
+    background-color: #0A0A0A !important;
+    background-image: none !important;
+}
+body.a11y-high-contrast .constellation-scroll-wrapper,
+body.a11y-high-contrast #chatMessages,
+body.a11y-high-contrast #videoBackdrop,
+body.a11y-high-contrast .reading-details,
+body.a11y-high-contrast .reference-item {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border-color: #FFFF00 !important;
+}
+body.a11y-high-contrast .hc-modal > div:first-child,
+body.a11y-high-contrast #sec-asistente > div > div:first-child {
+    border-bottom: 2px solid #FFFF00 !important;
+}
+body.a11y-high-contrast :where([class*="border-"]) {
+    border-color: #FFFF00 !important;
+}
+body.a11y-high-contrast #visitedProgressBar,
+body.a11y-high-contrast #videoProgressBar,
+body.a11y-high-contrast .typing-dot {
+    background-color: #FFFF00 !important;
+    background-image: none !important;
+}
+/* Puntos indicadores y conectores pequeños */
+body.a11y-high-contrast span.rounded-full[class*="w-1.5"],
+body.a11y-high-contrast span.rounded-full[class*="w-2"],
+body.a11y-high-contrast span.rounded-full[class*="w-3.5"],
+body.a11y-high-contrast span.rounded-full[class*="w-4"],
+body.a11y-high-contrast span.rounded-full.w-3:not(.border-2),
+body.a11y-high-contrast span[class*="h-0.5"] {
+    background-color: #FFFF00 !important;
+}
+/* Insignias circulares de número e ícono */
+body.a11y-high-contrast #modulesGrid article .rounded-full[class*="w-8"],
+body.a11y-high-contrast #modulesGrid article .rounded-full[class*="w-9"],
+body.a11y-high-contrast #moduleModalBody span.w-6.h-6.rounded-full,
+body.a11y-high-contrast #chatMessages .w-7.h-7.rounded-full,
+body.a11y-high-contrast #modModalIcon,
+body.a11y-high-contrast #videoVisualIcon {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+    border: 1.5px solid #FFFF00 !important;
+}
+
+/* Jerarquía tipográfica e íconos en Alto Contraste */
+body.a11y-high-contrast div,
+body.a11y-high-contrast p,
+body.a11y-high-contrast span,
+body.a11y-high-contrast li,
+body.a11y-high-contrast label,
+body.a11y-high-contrast strong,
+body.a11y-high-contrast em,
+body.a11y-high-contrast small {
+    color: #FFFFFF !important;
 }
 body.a11y-high-contrast h1,
 body.a11y-high-contrast h2,
 body.a11y-high-contrast h3,
 body.a11y-high-contrast h4,
-body.a11y-high-contrast a,
+body.a11y-high-contrast summary,
+body.a11y-high-contrast code,
+body.a11y-high-contrast i,
 body.a11y-high-contrast .hc-accent {
     color: #FFFF00 !important;
 }
-body.a11y-high-contrast p,
-body.a11y-high-contrast span,
-body.a11y-high-contrast li,
-body.a11y-high-contrast label {
-    color: #FFFFFF !important;
+body.a11y-high-contrast code {
+    background-color: #000000 !important;
+    border: 1px solid #FFFF00 !important;
 }
-body.a11y-high-contrast button {
-    background-color: #111111 !important;
+body.a11y-high-contrast .reading-details summary,
+body.a11y-high-contrast .reference-item a {
     color: #FFFF00 !important;
+}
+
+/* Logotipo institucional legible sobre fondo blanco enmarcado */
+body.a11y-high-contrast header a:has(img) {
+    background-color: #FFFFFF !important;
+    padding: 4px 8px;
+    border-radius: 8px;
     border: 2px solid #FFFF00 !important;
 }
-body.a11y-high-contrast button:hover {
+
+/* Enlaces y estados hover/focus */
+body.a11y-high-contrast a:not(:has(img)) {
+    color: #FFFF00 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+body.a11y-high-contrast a:not(:has(img)) * {
+    color: #FFFF00 !important;
+}
+body.a11y-high-contrast #quickNavMenu a,
+body.a11y-high-contrast footer a {
+    background-color: #111111 !important;
+    border: 2px solid #FFFF00 !important;
+    text-decoration: none !important;
+}
+body.a11y-high-contrast a:not(:has(img)):hover,
+body.a11y-high-contrast a:not(:has(img)):focus-visible {
     background-color: #FFFF00 !important;
     color: #000000 !important;
 }
+body.a11y-high-contrast a:not(:has(img)):hover *,
+body.a11y-high-contrast a:not(:has(img)):focus-visible * {
+    color: #000000 !important;
+}
+body.a11y-high-contrast a:not(:has(img)):hover span.rounded-full,
+body.a11y-high-contrast a:not(:has(img)):focus-visible span.rounded-full {
+    background-color: #000000 !important;
+}
+
+/* Botones y todos sus textos/íconos hijos (normal, activo, hover y foco) */
+body.a11y-high-contrast button {
+    background-color: #111111 !important;
+    background-image: none !important;
+    color: #FFFF00 !important;
+    border: 2px solid #FFFF00 !important;
+    box-shadow: none !important;
+}
+body.a11y-high-contrast button *,
+body.a11y-high-contrast button i {
+    color: #FFFF00 !important;
+}
+body.a11y-high-contrast button p,
+body.a11y-high-contrast button .a11y-btn-desc {
+    color: #FFFFFF !important;
+}
+body.a11y-high-contrast button .a11y-icon-circle,
+body.a11y-high-contrast button > div > div[class*="rounded-2xl"] {
+    background-color: #000000 !important;
+    border: 1.5px solid #FFFF00 !important;
+}
+body.a11y-high-contrast #modalNodeBreadcrumb button,
+body.a11y-high-contrast #iaTransversalGrid button,
+body.a11y-high-contrast #chatMessages button {
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+/* Hover y foco de botones: fondo amarillo + texto/íconos en negro puro */
+body.a11y-high-contrast button:hover,
+body.a11y-high-contrast button:focus-visible {
+    background-color: #FFFF00 !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #FFFFFF !important;
+}
+body.a11y-high-contrast button:hover *,
+body.a11y-high-contrast button:focus-visible *,
+body.a11y-high-contrast button:hover p,
+body.a11y-high-contrast button:focus-visible p,
+body.a11y-high-contrast button:hover span,
+body.a11y-high-contrast button:focus-visible span,
+body.a11y-high-contrast button:hover .a11y-btn-desc,
+body.a11y-high-contrast button:focus-visible .a11y-btn-desc,
+body.a11y-high-contrast button:hover h3,
+body.a11y-high-contrast button:focus-visible h3,
+body.a11y-high-contrast button:hover i,
+body.a11y-high-contrast button:focus-visible i {
+    color: #000000 !important;
+}
+body.a11y-high-contrast button:hover [class*="bg-"]:not(.a11y-status-badge),
+body.a11y-high-contrast button:focus-visible [class*="bg-"]:not(.a11y-status-badge) {
+    background-color: transparent !important;
+    border-color: #000000 !important;
+}
+body.a11y-high-contrast button:hover span.rounded-full[class*="w-2"],
+body.a11y-high-contrast button:focus-visible span.rounded-full[class*="w-2"] {
+    background-color: #000000 !important;
+}
+
+/* Botones seleccionados/activos (perfil, pestañas, tamaño de texto, pausa) */
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn),
+body.a11y-high-contrast button[aria-selected="true"] {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+    border-color: #FFFFFF !important;
+}
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn) *,
+body.a11y-high-contrast button[aria-selected="true"] * {
+    color: #000000 !important;
+}
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn):hover,
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn):focus-visible,
+body.a11y-high-contrast button[aria-selected="true"]:hover,
+body.a11y-high-contrast button[aria-selected="true"]:focus-visible {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #FFFF00 !important;
+}
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn):hover *,
+body.a11y-high-contrast button[aria-pressed="true"]:not(.star-btn):not(.a11y-toggle-btn):focus-visible *,
+body.a11y-high-contrast button[aria-selected="true"]:hover *,
+body.a11y-high-contrast button[aria-selected="true"]:focus-visible * {
+    color: #000000 !important;
+}
+
+/* Etiquetas ON/OFF del panel de accesibilidad en Alto Contraste */
+body.a11y-high-contrast .a11y-status-badge.a11y-status-off {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #FFFFFF !important;
+}
+body.a11y-high-contrast .a11y-status-badge.a11y-status-on {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+    border: 1.5px solid #FFFF00 !important;
+}
+body.a11y-high-contrast button:hover .a11y-status-badge,
+body.a11y-high-contrast button:focus-visible .a11y-status-badge {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+    border: 1.5px solid #000000 !important;
+}
+
+/* Estrellas de valoración en Alto Contraste */
+body.a11y-high-contrast button.star-btn {
+    color: #FFFFFF !important;
+    opacity: 0.55;
+}
+body.a11y-high-contrast button.star-btn.text-edytic-orange {
+    color: #FFFF00 !important;
+    opacity: 1;
+}
+body.a11y-high-contrast button.star-btn:hover,
+body.a11y-high-contrast button.star-btn:focus-visible {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+    opacity: 1;
+}
+
+/* Campos de formulario en Alto Contraste */
 body.a11y-high-contrast input,
 body.a11y-high-contrast select,
 body.a11y-high-contrast textarea {
@@ -330,27 +591,71 @@ body.a11y-high-contrast textarea {
     color: #FFFF00 !important;
     border: 2px solid #FFFF00 !important;
 }
-body.a11y-high-contrast svg text {
+body.a11y-high-contrast input::placeholder,
+body.a11y-high-contrast textarea::placeholder {
+    color: #E2E8F0 !important;
+    opacity: 1 !important;
+}
+body.a11y-high-contrast select option {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+}
+
+/* Mapa SVG de constelación en Alto Contraste */
+body.a11y-high-contrast #constellationSvg #orbitGlowEllipse {
+    opacity: 0 !important;
+}
+body.a11y-high-contrast #constellationSvg .constellation-edge,
+body.a11y-high-contrast #constellationSvg ellipse,
+body.a11y-high-contrast #constellationSvg #iaDynamicArc {
+    stroke: #FFFF00 !important;
+}
+body.a11y-high-contrast #constellationSvg .node-circle,
+body.a11y-high-contrast #constellationSvg #constellationCoreRect {
+    fill: #000000 !important;
+    stroke: #FFFF00 !important;
+}
+body.a11y-high-contrast #constellationSvg .constellation-node.is-visited .node-circle {
+    fill: #1A1A00 !important;
+    stroke: #FFFFFF !important;
+    stroke-width: 3.5 !important;
+}
+body.a11y-high-contrast #constellationSvg .node-icon,
+body.a11y-high-contrast #constellationSvg #iaSatelliteNode g[stroke] {
+    stroke: #FFFF00 !important;
+}
+body.a11y-high-contrast #constellationSvg .node-num-bg,
+body.a11y-high-contrast #constellationSvg .node-visited-check circle {
     fill: #FFFF00 !important;
     stroke: #000000 !important;
 }
-body.a11y-high-contrast .reading-details,
-body.a11y-high-contrast .reference-item {
-    background: #000000;
-    color: #FFFFFF;
-    border-color: #FFFF00;
+body.a11y-high-contrast #constellationSvg .node-num-text {
+    fill: #000000 !important;
+    stroke: none !important;
 }
-body.a11y-high-contrast .reading-details summary,
-body.a11y-high-contrast .reference-item a {
-    color: #FFFF00 !important;
+body.a11y-high-contrast #constellationSvg .node-visited-check path {
+    stroke: #000000 !important;
 }
-body.a11y-high-contrast #constellationSvg circle,
-body.a11y-high-contrast #constellationSvg rect {
-    fill: #000000;
-    stroke: #FFFF00;
+body.a11y-high-contrast #constellationSvg #constellationCoreText {
+    fill: #FFFF00 !important;
+    stroke: none !important;
 }
-body.a11y-high-contrast #constellationSvg g[stroke] {
-    stroke: #FFFF00;
+body.a11y-high-contrast #constellationSvg .node-label,
+body.a11y-high-contrast #constellationSvg #iaSatelliteNode text {
+    fill: #FFFF00 !important;
+    stroke: #000000 !important;
+    stroke-width: 4 !important;
+}
+body.a11y-high-contrast #constellationSvg .constellation-node:hover .node-circle,
+body.a11y-high-contrast #constellationSvg .constellation-node:focus-visible .node-circle {
+    fill: #FFFF00 !important;
+    stroke: #FFFFFF !important;
+}
+body.a11y-high-contrast #constellationSvg .constellation-node:hover .node-icon,
+body.a11y-high-contrast #constellationSvg .constellation-node:focus-visible .node-icon,
+body.a11y-high-contrast #constellationSvg #iaSatelliteNode:hover g[stroke],
+body.a11y-high-contrast #constellationSvg #iaSatelliteNode:focus-visible g[stroke] {
+    stroke: #000000 !important;
 }
 
 /* Adaptación en pantallas pequeñas (celulares) */

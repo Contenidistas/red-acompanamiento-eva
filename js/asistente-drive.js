@@ -26,19 +26,67 @@
         return cfg.modo !== 'local' && typeof cfg.appsScriptUrl === 'string' && cfg.appsScriptUrl.trim().startsWith('http');
     }
 
+    function stripInlineMarks(str) {
+        return String(str ?? '')
+            .replace(/\*\*(.+?)\*\*/g, '$1')
+            .replace(/\*(?!\s)([^*]+?)(?<!\s)\*/g, '$1');
+    }
+
+    function flattenPuntos(puntos) {
+        return (puntos || []).flatMap(p => {
+            if (typeof p === 'string') return [stripInlineMarks(p)];
+            return [
+                stripInlineMarks(p.texto),
+                ...(p.subpuntos || []).map(stripInlineMarks)
+            ];
+        });
+    }
+
     function buildEditorialCorpus() {
         editorialCorpus = (window.EVA_NODOS || []).flatMap(m => {
             const p = m.profundizacion || {};
             const status = m.estado || 'Borrador';
+            const propuestasItems = p.propuestasCompletas
+                ? [
+                    {
+                        titulo: p.propuestasCompletas.titulo || 'Propuestas de diseño',
+                        extracto: [
+                            p.propuestasCompletas.subtitulo,
+                            ...(p.propuestasCompletas.introParrafos || []),
+                            p.propuestasCompletas.sugerenciaTexto
+                        ].filter(Boolean).map(stripInlineMarks).join(' '),
+                        depth: 'deep',
+                        tab: 'ejemplos'
+                    },
+                    ...(p.propuestasCompletas.claves || []).map(c => ({
+                        titulo: c.titulo,
+                        extracto: (c.bloques || []).flatMap(b => {
+                            if (b.tipo === 'p') return [b.texto];
+                            if (b.tipo === 'lista') return b.items || [];
+                            if (b.tipo === 'subgrupo') return [b.titulo, ...(b.items || [])];
+                            return [];
+                        }).map(stripInlineMarks).join(' '),
+                        depth: 'deep',
+                        tab: 'ejemplos'
+                    }))
+                ]
+                : (p.ejemplosDGES || []).map((x, i) => ({
+                    titulo: `Propuesta de diseño ${i + 1}`,
+                    extracto: stripInlineMarks(x),
+                    depth: 'deep',
+                    tab: 'ejemplos'
+                }));
+
             const items = [
                 {
                     titulo: 'Síntesis docente',
                     extracto: [
+                        m.limpia?.docente?.subtitulo,
                         m.limpia?.docente?.intro,
-                        ...(m.limpia?.docente?.puntos || []),
+                        ...flattenPuntos(m.limpia?.docente?.puntos),
                         m.limpia?.docente?.tip,
                         m.limpia?.docente?.access
-                    ].filter(Boolean).join(' '),
+                    ].filter(Boolean).map(stripInlineMarks).join(' '),
                     depth: 'clean',
                     tab: 'teoria',
                     perfilPreferido: 'docente'
@@ -46,29 +94,25 @@
                 {
                     titulo: 'Síntesis estudiante',
                     extracto: [
+                        m.limpia?.estudiante?.subtitulo,
                         m.limpia?.estudiante?.intro,
-                        ...(m.limpia?.estudiante?.puntos || []),
+                        ...flattenPuntos(m.limpia?.estudiante?.puntos),
                         m.limpia?.estudiante?.tip
-                    ].filter(Boolean).join(' '),
+                    ].filter(Boolean).map(stripInlineMarks).join(' '),
                     depth: 'clean',
                     tab: 'teoria',
                     perfilPreferido: 'estudiante'
                 },
                 ...(p.teoriaParrafos || (p.teoria ? [p.teoria] : [])).map((x, i) => ({
                     titulo: `Fundamentos ${i + 1}`,
-                    extracto: x,
+                    extracto: stripInlineMarks(x),
                     depth: 'deep',
                     tab: 'teoria'
                 })),
-                ...(p.ejemplosDGES || []).map((x, i) => ({
-                    titulo: `Propuesta de diseño ${i + 1}`,
-                    extracto: x,
-                    depth: 'deep',
-                    tab: 'ejemplos'
-                })),
+                ...propuestasItems,
                 ...(p.iaSecciones || (p.rolIA ? [{ title: 'Puente con IA', text: p.rolIA }] : [])).map(x => ({
                     titulo: x.title,
-                    extracto: x.text,
+                    extracto: stripInlineMarks(x.text),
                     depth: 'deep',
                     tab: 'ia'
                 }))
@@ -100,8 +144,8 @@
         }
         if (badge) {
             badge.innerHTML = driveOn
-                ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> DRIVE + IA'
-                : '<span class="w-1.5 h-1.5 rounded-full bg-edytic-orange"></span> LOCAL';
+                ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Drive + IA'
+                : '<span class="w-1.5 h-1.5 rounded-full bg-edytic-orange"></span> Local';
         }
         if (welcome) {
             welcome.innerHTML = `<strong>Asistente de consulta EDyTIC - DGES.</strong> ${escapeHtml(
@@ -286,7 +330,7 @@
             : 'Pasajes encontrados en carpetas de Google Drive';
 
         let html = `
-            <div class="inline-flex items-center gap-1.5 text-[10px] font-display font-bold uppercase tracking-wider bg-edytic-softBlue text-edytic-blue px-2.5 py-0.5 rounded-full">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-display font-bold bg-edytic-softBlue text-edytic-blue px-2.5 py-0.5 rounded-full">
                 <i class="fa-brands fa-google-drive"></i> ${escapeHtml(modeLabel)}
             </div>
             <div class="space-y-1.5 text-slate-700">${formatMarkdownSafe(data.answer)}</div>
@@ -295,7 +339,7 @@
         if (Array.isArray(data.sources) && data.sources.length > 0) {
             html += `
                 <div class="pt-2 border-t border-edytic-blue/15 space-y-1.5">
-                    <p class="text-[11px] font-display font-bold text-edytic-deep uppercase tracking-wider">Fuentes consultadas en Drive:</p>
+                    <p class="text-[11px] font-display font-bold text-edytic-deep">Fuentes consultadas en Drive:</p>
                     <div class="space-y-1.5">
                         ${data.sources.map(src => `
                             <div class="p-2 rounded-xl bg-edytic-surface border border-edytic-blue/15 text-xs flex items-start justify-between gap-2">
@@ -382,7 +426,7 @@
             driveFilesCache[nodeId] = files;
             renderDriveFilesList(listEl, files);
         } catch {
-            listEl.innerHTML = '<p class="text-xs text-slate-500">No se pudo cargar el listado en vivo desde Drive. Podés consultar directamente desde el Asistente.</p>';
+            listEl.innerHTML = '<p class="text-xs text-slate-500">No se pudo cargar el listado en vivo desde Drive. Podés consultar directamente desde el asistente.</p>';
         }
     }
 

@@ -31,6 +31,12 @@ function escapeHtml(str) {
     }[m]));
 }
 
+function formatRichText(str) {
+    return escapeHtml(str)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(?!\s)([^*]+?)(?<!\s)\*/g, '<em>$1</em>');
+}
+
 /* ----------------------------------------------------------------------------
    1. APLICACIÓN DE TEXTOS CONFIGURABLES DESDE contenidos/configuracion.js
 ----------------------------------------------------------------------------- */
@@ -182,11 +188,11 @@ function renderModulesGrid() {
                         </div>
                         <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
                             ${visited ? `
-                                <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-edytic-blue text-white">
+                                <span class="inline-flex items-center gap-1 text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-edytic-blue text-white">
                                     <i class="fa-solid fa-check text-[9px]"></i> Visitado
                                 </span>
                             ` : ''}
-                            <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                            <span class="text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full ${
                                 mod.estado === 'Borrador'
                                     ? 'bg-slate-100 text-slate-600'
                                     : 'bg-edytic-softOrange text-edytic-orangeDark'
@@ -276,8 +282,8 @@ function renderModuleModalContent() {
     document.getElementById('modModalIcon').innerHTML = `<i class="${escapeHtml(mod.icono)}"></i>`;
     document.getElementById('modModalBadge').textContent = `Nodo ${mod.numero} · ${mod.estado || 'Borrador'}`;
     document.getElementById('modModalTitle').textContent = mod.titulo;
-    document.getElementById('modModalProfileTag').textContent = window.currentProfile === 'docente' ? 'Perfil Docente' : 'Perfil Estudiante';
-    document.getElementById('btnSwitchProfileModalLabel').textContent = window.currentProfile === 'docente' ? 'Ver como Estudiante' : 'Ver como Docente';
+    document.getElementById('modModalProfileTag').textContent = window.currentProfile === 'docente' ? 'Perfil docente' : 'Perfil estudiante';
+    document.getElementById('btnSwitchProfileModalLabel').textContent = window.currentProfile === 'docente' ? 'Ver como estudiante' : 'Ver como docente';
 
     const isDeep = window.activeModuleDepth === 'deep';
     const isIA = isDeep && window.activeDeepTab === 'ia';
@@ -309,41 +315,65 @@ function renderModuleModalContent() {
 
     if (!isDeep) {
         const content = mod.limpia[window.currentProfile];
+        const renderPunto = (p, idx) => {
+            if (typeof p === 'string') {
+                return `
+                    <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-edytic-surface border border-edytic-blue/10 text-sm text-slate-700 font-medium leading-relaxed">
+                        <span class="w-6 h-6 rounded-full bg-edytic-blue text-white font-display text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span>${formatRichText(p)}</span>
+                    </li>
+                `;
+            }
+            return `
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-edytic-surface border border-edytic-blue/10 text-sm text-slate-700 font-medium leading-relaxed">
+                    <span class="w-6 h-6 rounded-full bg-edytic-blue text-white font-display text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <div class="space-y-2 min-w-0">
+                        <p>${formatRichText(p.texto)}</p>
+                        ${Array.isArray(p.subpuntos) && p.subpuntos.length ? `
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                                ${p.subpuntos.map(sp => `<li>${formatRichText(sp)}</li>`).join('')}
+                            </ul>
+                        ` : ''}
+                    </div>
+                </li>
+            `;
+        };
+
         body.innerHTML = `
-            <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-4 sm:p-5">
-                <div class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-wider text-edytic-blue mb-2">
+            <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-4 sm:p-5 space-y-1.5">
+                <div class="inline-flex items-center gap-2 text-xs font-display font-bold text-edytic-blue">
                     <span class="w-2 h-2 rounded-full bg-edytic-orange"></span>
-                    Síntesis • ${window.currentProfile === 'docente' ? 'Enfoque Docente' : 'Enfoque Estudiante'}
+                    Síntesis · ${window.currentProfile === 'docente' ? 'Enfoque docente' : 'Enfoque estudiante'}
                 </div>
-                <p class="text-edytic-deep text-sm sm:text-base font-semibold leading-relaxed">
-                    ${escapeHtml(content.intro)}
+                ${content.subtitulo ? `
+                    <h3 class="font-display font-bold text-edytic-deep text-base sm:text-lg leading-snug">
+                        ${escapeHtml(content.subtitulo)}
+                    </h3>
+                ` : ''}
+                <p class="text-edytic-deep text-sm sm:text-base font-medium leading-relaxed">
+                    ${formatRichText(content.intro)}
                 </p>
             </div>
 
             <div>
                 <h3 class="font-display font-bold text-edytic-deep text-sm sm:text-base mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-nodes text-edytic-orange"></i> Claves esenciales de este nodo
+                    <i class="fa-solid fa-circle-nodes text-edytic-orange"></i> ${escapeHtml(content.tituloClaves || 'Claves esenciales de este nodo')}
                 </h3>
                 <ul class="space-y-2.5">
-                    ${(content.puntos || []).map((p, idx) => `
-                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-edytic-surface border border-edytic-blue/10 text-sm text-slate-700 font-medium">
-                            <span class="w-6 h-6 rounded-full bg-edytic-blue text-white font-display text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-                            <span>${escapeHtml(p)}</span>
-                        </li>
-                    `).join('')}
+                    ${(content.puntos || []).map(renderPunto).join('')}
                 </ul>
             </div>
 
             <div class="rounded-2xl bg-edytic-softOrange border border-edytic-orange/35 p-4 flex items-start gap-3">
                 <i class="fa-solid fa-lightbulb text-edytic-orange text-lg mt-0.5 shrink-0"></i>
-                <div class="text-sm text-edytic-deep font-medium">
-                    <strong>Sugerencia práctica:</strong> ${escapeHtml(content.tip)}
+                <div class="text-sm text-edytic-deep font-medium leading-relaxed">
+                    <strong>Sugerencia práctica:</strong> ${formatRichText(content.tip)}
                 </div>
             </div>
 
             ${content.access ? `
                 <div class="p-4 rounded-2xl bg-edytic-softBlue border border-edytic-blue/15 text-sm text-edytic-deep">
-                    <strong>Accesibilidad y DUA:</strong> ${escapeHtml(content.access)}
+                    <strong>Accesibilidad y DUA:</strong> ${formatRichText(content.access)}
                 </div>
             ` : ''}
 
@@ -375,29 +405,89 @@ function renderModuleModalContent() {
         tabPanelHtml = `
             <div class="p-5 rounded-2xl bg-edytic-surface border border-edytic-blue/15 space-y-3">
                 <h3 class="font-display font-bold text-edytic-deep text-base flex items-center gap-2">
-                    <i class="fa-solid fa-book text-edytic-blue"></i> Marco Teórico y Fundamentos
+                    <i class="fa-solid fa-book text-edytic-blue"></i> Marco teórico y fundamentos
                 </h3>
-                ${parrafos.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
+                ${parrafos.map(p => `<p class="reading-paragraph">${formatRichText(p)}</p>`).join('')}
             </div>
         `;
     } else if (window.activeDeepTab === 'ejemplos') {
-        tabPanelHtml = `
-            <div class="space-y-3">
-                <h3 class="font-display font-bold text-edytic-deep text-base flex items-center gap-2">
-                    <i class="fa-solid fa-school text-edytic-blue"></i> Propuestas de diseño y aplicación
-                </h3>
-                ${(prof.ejemplosDGES || []).map((ej, idx) => `
-                    <div class="p-4 rounded-2xl bg-edytic-softBlue/70 border border-edytic-blue/20 flex items-start gap-3">
-                        <span class="w-6 h-6 rounded-full bg-edytic-blue text-white font-display text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-                        <p class="text-sm text-slate-800 leading-relaxed font-medium">${escapeHtml(ej)}</p>
+        if (prof.propuestasCompletas) {
+            const pc = prof.propuestasCompletas;
+            const renderBloque = (b) => {
+                if (b.tipo === 'lista') {
+                    return `
+                        <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed mt-2">
+                            ${(b.items || []).map(it => `<li>${formatRichText(it)}</li>`).join('')}
+                        </ul>
+                    `;
+                }
+                if (b.tipo === 'subgrupo') {
+                    return `
+                        <div class="mt-3 p-3.5 rounded-xl bg-edytic-surface border border-edytic-blue/10 space-y-1.5">
+                            <p class="text-sm font-semibold text-edytic-deep"><em>${escapeHtml(b.titulo)}</em></p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 leading-relaxed">
+                                ${(b.items || []).map(it => `<li>${formatRichText(it)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                return `<p class="reading-paragraph mt-2">${formatRichText(b.texto)}</p>`;
+            };
+
+            tabPanelHtml = `
+                <div class="space-y-4">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-edytic-softBlue/70 border border-edytic-blue/20 space-y-2">
+                        <h3 class="font-display font-bold text-edytic-deep text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-school text-edytic-blue shrink-0"></i>
+                            <span>${escapeHtml(pc.titulo)}</span>
+                        </h3>
+                        ${pc.subtitulo ? `<p class="text-sm font-display font-bold text-edytic-blue">${escapeHtml(pc.subtitulo)}</p>` : ''}
+                        ${(pc.introParrafos || []).map(p => `<p class="reading-paragraph">${formatRichText(p)}</p>`).join('')}
                     </div>
-                `).join('')}
-            </div>
-        `;
+
+                    <div class="space-y-2.5">
+                        <h4 class="font-display font-bold text-edytic-deep text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-nodes text-edytic-orange"></i> ${escapeHtml(pc.tituloClaves || 'Claves de diseño')}
+                        </h4>
+                        ${(pc.claves || []).map((clave, idx) => `
+                            <details class="reading-details" ${idx === 0 ? 'open' : ''}>
+                                <summary>${idx + 1}. ${escapeHtml(clave.titulo)}</summary>
+                                <div class="pt-1 space-y-2">
+                                    ${(clave.bloques || []).map(renderBloque).join('')}
+                                </div>
+                            </details>
+                        `).join('')}
+                    </div>
+
+                    ${pc.sugerenciaTexto ? `
+                        <div class="rounded-2xl bg-edytic-softOrange border border-edytic-orange/35 p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-edytic-orange text-lg mt-0.5 shrink-0"></i>
+                            <div class="text-sm text-edytic-deep font-medium leading-relaxed">
+                                <strong>${escapeHtml(pc.sugerenciaTitulo || 'Sugerencia práctica')}:</strong> ${formatRichText(pc.sugerenciaTexto)}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        } else {
+            tabPanelHtml = `
+                <div class="space-y-3">
+                    <h3 class="font-display font-bold text-edytic-deep text-base flex items-center gap-2">
+                        <i class="fa-solid fa-school text-edytic-blue"></i> Propuestas de diseño y aplicación
+                    </h3>
+                    ${(prof.ejemplosDGES || []).map((ej, idx) => `
+                        <div class="p-4 rounded-2xl bg-edytic-softBlue/70 border border-edytic-blue/20 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-edytic-blue text-white font-display text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <p class="text-sm text-slate-800 leading-relaxed font-medium">${formatRichText(ej)}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
     } else if (window.activeDeepTab === 'ia') {
         tabPanelHtml = `
             <div class="p-5 rounded-2xl bg-edytic-softOrange border border-edytic-orange/40 space-y-3">
-                <div class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-edytic-orangeDark bg-white px-3 py-1 rounded-full shadow-sm">
+                <div class="inline-flex items-center gap-1.5 text-xs font-display font-bold text-edytic-orangeDark bg-white px-3 py-1 rounded-full shadow-sm">
                     <i class="fa-solid fa-circle-nodes text-edytic-orange"></i> Puente transversal con IA
                 </div>
                 <h3 class="font-display font-bold text-edytic-deep text-base">Cómo la IA atraviesa "${escapeHtml(mod.titulo)}"</h3>
@@ -405,10 +495,10 @@ function renderModuleModalContent() {
                     ? prof.iaSecciones.map((item, i) => `
                         <details class="reading-details" ${i === 0 ? 'open' : ''}>
                             <summary>${i + 1}. ${escapeHtml(item.title)}</summary>
-                            <p class="reading-paragraph">${escapeHtml(item.text)}</p>
+                            <p class="reading-paragraph">${formatRichText(item.text)}</p>
                         </details>
                     `).join('')
-                    : `<p class="reading-paragraph">${escapeHtml(prof.rolIA || '')}</p>`
+                    : `<p class="reading-paragraph">${formatRichText(prof.rolIA || '')}</p>`
                 }
             </div>
         `;
@@ -423,7 +513,7 @@ function renderModuleModalContent() {
                     </h3>
                     <button type="button" onclick="consultFolderInAssistant('${escapeHtml(mod.id)}')"
                         class="px-4 py-2 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white font-display text-xs font-bold transition shadow-sm">
-                        <i class="fa-solid fa-robot mr-1"></i> Consultar al Asistente
+                        <i class="fa-solid fa-robot mr-1"></i> Consultar al asistente
                     </button>
                 </div>
 
@@ -450,10 +540,10 @@ function renderModuleModalContent() {
                     ${prof.referencias
                         ? prof.referencias.map(ref => `
                             <article class="reference-item">
-                                <p>${escapeHtml(ref.titulo)}</p>
+                                <p>${formatRichText(ref.titulo)}</p>
                                 ${ref.url
                                     ? `<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer" class="text-edytic-blue underline font-semibold">Consultar referencia <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
-                                    : `<span class="text-xs text-slate-500">Sin enlace aportado</span>`
+                                    : ''
                                 }
                             </article>
                         `).join('')
@@ -500,7 +590,7 @@ function renderModuleModalContent() {
             </button>
             <button type="button" onclick="consultFolderInAssistant('${escapeHtml(mod.id)}')"
                 class="text-xs sm:text-sm font-display font-bold text-edytic-orangeDark hover:underline flex items-center gap-1.5 py-1">
-                <i class="fa-solid fa-robot"></i> Preguntar al Asistente sobre este nodo
+                <i class="fa-solid fa-robot"></i> Preguntar al asistente sobre este nodo
             </button>
         </div>
     `;
@@ -787,7 +877,7 @@ function renderGlosario(filterText) {
                     <span>${escapeHtml(item.termino)}</span>
                 </h3>
             </div>
-            <span class="inline-block mb-2 text-[10px] font-display font-bold uppercase tracking-wider bg-edytic-softBlue text-edytic-blue px-2.5 py-0.5 rounded-full">${escapeHtml(item.categoria)}</span>
+            <span class="inline-block mb-2 text-[11px] font-display font-bold bg-edytic-softBlue text-edytic-blue px-2.5 py-0.5 rounded-full">${escapeHtml(item.categoria)}</span>
             <p class="text-xs text-slate-600 leading-relaxed font-medium">${escapeHtml(item.definicion)}</p>
         </div>
     `).join('');

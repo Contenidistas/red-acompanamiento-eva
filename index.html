@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- [EDITABLE] Título inicial de la pestaña (también configurable en contenidos/configuracion.js) -->
-    <title>Red de Acompañamiento EVA | EDyTIC - DGES | Beta 2</title>
+    <title>Red de acompañamiento EVA | EDyTIC - DGES | Beta 2</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -120,7 +120,7 @@
                             class="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[40px] px-3 sm:px-4 py-2 rounded-full bg-edytic-blue hover:bg-edytic-deep text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition focus:outline-none focus:ring-2 focus:ring-edytic-orange"
                             aria-expanded="false" aria-controls="quickNavMenu">
                             <i class="fa-solid fa-bars"></i>
-                            <span>MENÚ</span>
+                            <span>Menú</span>
                         </button>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
                     <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2.5 text-sm">
                         <a href="#sec-red-modulos" class="nav-link-item flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softBlue active:bg-edytic-softBlue text-edytic-deep font-semibold transition">
-                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Red de Módulos
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Red de módulos
                         </a>
                         <a href="#sec-asistente" class="nav-link-item flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softBlue active:bg-edytic-softBlue text-edytic-deep font-semibold transition">
                             <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange shrink-0"></span> Asistente de consulta
@@ -140,7 +140,7 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Contexto DGES
                         </button>
                         <button type="button" onclick="openGlosarioModal(); closeQuickMenu();" class="flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softBlue active:bg-edytic-softBlue text-edytic-deep font-semibold transition text-left">
-                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Términos y Conceptos
+                            <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Términos y conceptos
                         </button>
                         <button type="button" onclick="openIAModal(); closeQuickMenu();" class="flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softOrange active:bg-edytic-softOrange text-edytic-orangeDark font-bold transition text-left">
                             <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange shrink-0"></span> Puente transversal con IA
@@ -179,20 +179,20 @@
                     <div class="max-w-2xl">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-[11px] sm:text-xs font-semibold mb-2.5 sm:mb-3">
                             <span class="w-2 h-2 rounded-full bg-edytic-orange shrink-0"></span>
-                            <span id="heroBadgeText">Educación a Distancia y Entornos Virtuales • DGES</span>
+                            <span id="heroBadgeText">Educación a distancia y entornos virtuales · DGES</span>
                         </div>
                         <h1 id="heroTitle" class="font-display text-xl sm:text-3xl lg:text-[2.1rem] font-bold tracking-tight leading-snug">
-                            Red de Acompañamiento en Entornos Virtuales de Aprendizaje
+                            Red de acompañamiento en entornos virtuales de aprendizaje
                         </h1>
                         <p id="heroProfileSubtitle" class="mt-2 sm:mt-2.5 text-sky-100 text-[13px] sm:text-base leading-relaxed font-medium">
-                            Orientaciones pedagógicas, diseño de aulas virtuales y uso crítico de la Inteligencia Artificial para potenciar los cursos en línea y semipresenciales.
+                            Orientaciones pedagógicas, diseño de aulas virtuales y uso crítico de la inteligencia artificial para potenciar los cursos en línea y semipresenciales.
                         </p>
                     </div>
 
-                    <!-- Selector de perfil + Botones INTRO / IA -->
+                    <!-- Selector de perfil + Botones Intro / IA -->
                     <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 sm:gap-3.5">
                         <div class="bg-white/15 backdrop-blur-md p-1.5 rounded-full border border-white/25 grid grid-cols-2 sm:inline-flex items-center gap-1 w-full sm:w-auto" role="group" aria-label="Seleccionar perfil de navegación">
-                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-sky-100 px-3 hidden sm:inline">Perfil</span>
+                            <span class="text-xs font-display font-bold text-sky-100 px-3 hidden sm:inline">Perfil</span>
                             <button id="btnPerfilDocente" type="button" onclick="setProfile('docente')"
                                 class="flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition">
                                 <i class="fa-solid fa-chalkboard-user"></i>
@@ -210,7 +210,7 @@
                             <button type="button" onclick="openIntroModal()"
                                 class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-intro-pink to-intro-magenta hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5">
                                 <i class="fa-solid fa-circle-play text-base shrink-0"></i>
-                                <span>INTRO</span>
+                                <span>Intro</span>
                                 <span class="text-[10px] font-sans font-bold bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">1 min</span>
                             </button>
 
@@ -218,7 +218,7 @@
                                 class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white font-display font-bold text-xs sm:text-sm shadow-lg border border-white/25 transition transform hover:-translate-y-0.5">
                                 <i class="fa-solid fa-circle-nodes text-base shrink-0"></i>
                                 <span>IA</span>
-                                <span class="text-[10px] font-sans font-bold bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap hidden min-[370px]:inline">Transversal</span>
+                                <span class="text-[10px] font-sans font-bold bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap hidden min-[370px]:inline">transversal</span>
                             </button>
                         </div>
                     </div>
@@ -268,18 +268,18 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3">
                             <div>
                                 <!-- [EDITABLE] Encabezado del Mapa -->
-                                <div class="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-wider text-edytic-orange">
-                                    <i class="fa-solid fa-diagram-project"></i> Mapa de la Red Pedagógica
+                                <div class="inline-flex items-center gap-2 text-xs font-display font-bold text-edytic-orange">
+                                    <i class="fa-solid fa-diagram-project"></i> Mapa de la red pedagógica
                                 </div>
                                 <h2 id="heading-red" class="font-display text-base sm:text-xl font-bold text-edytic-deep mt-0.5">
-                                    Recorrido de Nodos Interconectados
+                                    Recorrido de nodos interconectados
                                 </h2>
                                 <p class="text-[11px] text-slate-500 mt-0.5 sm:hidden">Tocá cualquier nodo para abrir su síntesis y recursos.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button id="btnToggleOrbit" type="button" onclick="toggleConstellationOrbit()" aria-pressed="false"
                                     class="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-full bg-edytic-softBlue hover:bg-edytic-blue/15 text-edytic-deep font-display font-bold text-[11px] transition border border-edytic-blue/15">
-                                    <i class="fa-solid fa-pause text-edytic-blue"></i><span>Pausar red</span>
+                                    <i class="fa-solid fa-pause text-edytic-blue"></i><span>Pausar IA</span>
                                 </button>
                                 <button id="btnResetVisited" type="button" onclick="resetVisitedNodes()"
                                     class="hidden inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-full bg-edytic-softOrange hover:bg-edytic-orange/25 text-edytic-orangeDark font-display font-bold text-[11px] transition border border-edytic-orange/30"
@@ -291,7 +291,7 @@
 
                         <!-- Mapa de Constelación SVG Dinámico (órbita + estado visitado) -->
                         <div class="constellation-scroll-wrapper relative rounded-2xl bg-gradient-to-b from-edytic-surface to-white border border-edytic-blue/10 p-2 sm:p-3 overflow-hidden">
-                            <svg id="constellationSvg" viewBox="0 0 760 400" class="w-full h-auto select-none" role="group" aria-label="Red pedagógica dinámica: seis nodos en órbita y puente transversal con IA">
+                            <svg id="constellationSvg" viewBox="0 0 760 400" class="w-full h-auto select-none" role="group" aria-label="Red pedagógica: seis nodos fijos y puente transversal con IA en órbita">
                                 <defs>
                                     <linearGradient id="coreGradient" x2="1" y2="1">
                                         <stop stop-color="#005DA8"/>
@@ -308,9 +308,9 @@
                                 <ellipse id="orbitOuterEllipse" cx="380" cy="192" rx="278" ry="126" transform="rotate(-5.7 380 192)" fill="none" stroke="#005DA8" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.28"/>
                                 <ellipse id="orbitInnerEllipse" cx="380" cy="192" rx="168" ry="80" transform="rotate(-10.3 380 192)" fill="none" stroke="#CC8747" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.48"/>
 
-                                <!-- Pulsos luminosos recorriendo la órbita -->
-                                <circle id="orbitPulseA" cx="380" cy="66" r="4.2" fill="#FF9027" opacity="0.85" pointer-events="none"/>
-                                <circle id="orbitPulseB" cx="380" cy="318" r="3.6" fill="#005DA8" opacity="0.75" pointer-events="none"/>
+                                <!-- Pulsos luminosos (ocultos para que solo se mueva el nodo de IA) -->
+                                <circle id="orbitPulseA" cx="380" cy="66" r="4.2" fill="#FF9027" opacity="0" pointer-events="none"/>
+                                <circle id="orbitPulseB" cx="380" cy="318" r="3.6" fill="#005DA8" opacity="0" pointer-events="none"/>
 
                                 <!-- Aristas dinámicas (actualizadas en vivo por js/constelacion.js) -->
                                 <g id="constellationEdges" stroke="#005DA8" stroke-width="1.7" stroke-opacity=".25">
@@ -486,18 +486,18 @@
                                             <i class="fa-solid fa-robot text-sm"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <h2 class="font-display font-bold text-sm tracking-wide uppercase">ASISTENTE</h2>
+                                            <h2 class="font-display font-bold text-sm">Asistente</h2>
                                             <p id="assistantSubtitle" class="text-[11px] text-sky-100 truncate">Consulta de textos de los nodos</p>
                                         </div>
                                     </div>
-                                    <span id="assistantModeBadge" class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full shrink-0">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-edytic-orange"></span> LOCAL
+                                    <span id="assistantModeBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full shrink-0">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-edytic-orange"></span> Local
                                     </span>
                                 </div>
 
                                 <!-- Selector de carpeta (se llena automáticamente desde contenidos/nodos.js) -->
                                 <div class="px-3.5 sm:px-4 py-2.5 bg-edytic-surface border-b border-edytic-blue/10">
-                                    <label for="ragFolderSelect" class="block text-[11px] font-display font-bold text-edytic-deep uppercase tracking-wider mb-1">
+                                    <label for="ragFolderSelect" class="block text-xs font-display font-bold text-edytic-deep mb-1">
                                         <i class="fa-solid fa-folder-tree text-edytic-orange mr-1"></i> Carpeta de fuentes:
                                     </label>
                                     <select id="ragFolderSelect"
@@ -547,7 +547,7 @@
                                         <i class="fa-solid fa-map-location-dot text-lg"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-edytic-deep text-sm tracking-wide uppercase">CONTEXTO</h3>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm">Contexto</h3>
                                         <p class="text-xs text-slate-600 mt-0.5">Modalidades DGES: AAL, Semipresencial y Uruguay Educa.</p>
                                     </div>
                                 </div>
@@ -566,7 +566,7 @@
                                         <i class="fa-solid fa-diagram-next text-lg"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-edytic-deep text-sm tracking-wide uppercase">TÉRMINOS Y CONCEPTOS</h3>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm">Términos y conceptos</h3>
                                         <p class="text-xs text-slate-600 mt-0.5">Red interactiva de conceptos clave de EVA e IA.</p>
                                     </div>
                                 </div>
@@ -583,7 +583,7 @@
                                         <i class="fa-solid fa-chart-line text-base"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-edytic-deep text-xs uppercase tracking-wider">VISITAS LOCALES</h3>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm">Visitas locales</h3>
                                         <p class="text-[11px] text-slate-500 font-medium">Visitas en este navegador</p>
                                     </div>
                                 </div>
@@ -602,7 +602,7 @@
                                         <i class="fa-solid fa-star text-sm"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-edytic-deep text-xs uppercase tracking-wider">VALORA ESTE SITIO</h3>
+                                        <h3 class="font-display font-bold text-edytic-deep text-sm">Valora este sitio</h3>
                                         <p class="text-[11px] text-slate-500">Registro local de sugerencias (beta)</p>
                                     </div>
                                 </div>
@@ -653,7 +653,7 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
                             <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 font-display text-xs font-bold text-white">ANEP - DGES</span>
-                            <span id="footerTitle" class="font-display font-bold text-white text-sm sm:text-base">Red de Acompañamiento EVA</span>
+                            <span id="footerTitle" class="font-display font-bold text-white text-sm sm:text-base">Red de acompañamiento EVA</span>
                         </div>
                         <p id="footerDesc" class="text-xs sm:text-sm text-sky-200 mt-2 max-w-md leading-relaxed">
                             Espacio articulado por EDyTIC para acompañar a docentes y estudiantes en los entornos virtuales de aprendizaje y modalidades a distancia.
@@ -664,8 +664,8 @@
                 </div>
 
                 <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/80 text-center sm:text-left">
-                    <span id="footerCopyright">© 2026 ANEP - DGES • EDyTIC (Uruguay)</span>
-                    <span id="footerAttributes">Diseño de Red Pedagógica • Accesibilidad Integrada • Eje Transversal IA</span>
+                    <span id="footerCopyright">© 2026 ANEP - DGES · EDyTIC (Uruguay)</span>
+                    <span id="footerAttributes">Diseño de red pedagógica · Accesibilidad integrada · Eje transversal IA</span>
                 </div>
             </div>
         </footer>
@@ -679,11 +679,11 @@
                 <span class="w-8 h-8 rounded-full bg-edytic-orange text-edytic-deep flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-robot text-sm"></i>
                 </span>
-                <span id="assistantIntroEyebrow" class="font-display font-bold text-xs uppercase tracking-wider">Asistente de la Red EVA</span>
+                <span id="assistantIntroEyebrow" class="font-display font-bold text-xs">Asistente de la red EVA</span>
             </div>
             <button type="button" onclick="closeAssistantIntroCard()"
                 class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition shrink-0"
-                aria-label="Cerrar presentación del Asistente">
+                aria-label="Cerrar presentación del asistente">
                 <i class="fa-solid fa-xmark text-sm"></i>
             </button>
         </div>
@@ -691,7 +691,7 @@
             <div>
                 <h3 id="assistantIntroTitle" class="font-display font-bold text-edytic-deep text-sm">¿Necesitás orientación rápida?</h3>
                 <p id="assistantIntroDesc" class="text-xs text-slate-600 mt-1 leading-relaxed font-medium">
-                    El Asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.
+                    El asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.
                 </p>
             </div>
             <div class="flex items-center justify-end gap-2">
@@ -702,16 +702,16 @@
                 <button type="button" onclick="focusAssistantFromIntro()"
                     class="px-4 py-2 rounded-full bg-edytic-orange hover:bg-edytic-orangeDark text-white font-display font-bold text-xs shadow-sm transition inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-comments"></i>
-                    <span id="assistantIntroActionBtn">Ir al Asistente</span>
+                    <span id="assistantIntroActionBtn">Ir al asistente</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Botón flotante de Accesibilidad -->
+    <!-- Botón flotante de accesibilidad -->
     <button id="btnFloatingA11y" type="button" onclick="openA11yPanel()"
         class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 w-12 h-12 sm:w-14 sm:h-14 p-3 sm:p-3.5 rounded-full bg-edytic-deep hover:bg-edytic-orange text-white shadow-xl border-2 border-white flex items-center justify-center transition transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-edytic-orange"
-        title="Perfiles de Accesibilidad" aria-label="Abrir panel flotante de accesibilidad">
+        title="Perfiles de accesibilidad" aria-label="Abrir panel flotante de accesibilidad">
         <i class="fa-solid fa-universal-access text-lg sm:text-xl"></i>
     </button>
 
@@ -731,7 +731,7 @@
                         <i class="fa-solid fa-circle-play"></i>
                     </span>
                     <div class="min-w-0">
-                        <span id="introModalEyebrow" class="text-[10px] font-display font-bold uppercase tracking-wider sm:tracking-widest text-orange-100 block leading-snug">Bienvenida a la Red • presentación interactiva de 1 minuto</span>
+                        <span id="introModalEyebrow" class="text-[11px] font-display font-bold text-orange-100 block leading-snug">Bienvenida a la red · presentación interactiva de 1 minuto</span>
                         <h2 id="introModalTitle" class="font-display text-base sm:text-xl font-bold leading-tight">¿Por qué existe este espacio?</h2>
                     </div>
                 </div>
@@ -760,7 +760,7 @@
                             <i class="fa-solid fa-circle-nodes"></i>
                         </div>
                         <h3 id="videoSceneTitle" class="font-display text-base sm:text-2xl font-bold tracking-tight text-white leading-snug">
-                            Una Red para la Educación a Distancia
+                            Una red para la educación a distancia
                         </h3>
                         <div class="mt-2.5 sm:mt-3 max-w-xl mx-auto bg-black/60 backdrop-blur-sm rounded-xl sm:rounded-2xl px-3.5 sm:px-4 py-2.5 border border-white/15 min-h-[60px] flex items-center justify-center">
                             <p id="videoSubtitle" class="text-xs sm:text-sm text-orange-50 leading-relaxed font-medium"></p>
@@ -791,7 +791,7 @@
 
                 <div class="mt-3.5 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p id="introModalFootNote" class="text-[11px] sm:text-xs text-slate-600 font-medium text-center sm:text-left">
-                        Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón INTRO.
+                        Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón Intro.
                     </p>
                     <div class="grid grid-cols-2 sm:flex items-center justify-end gap-2 w-full sm:w-auto">
                         <button type="button" onclick="goToAssistantFromIntro()"
@@ -820,10 +820,10 @@
                     </div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                            <span id="modModalBadge" class="text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Nodo 01</span>
-                            <span id="modModalProfileTag" class="text-[10px] sm:text-[11px] font-bold bg-edytic-orange/90 text-white px-2.5 py-0.5 rounded-full">Perfil Docente</span>
+                            <span id="modModalBadge" class="text-[11px] font-display font-bold bg-white/15 px-2.5 py-0.5 rounded-full">Nodo 01</span>
+                            <span id="modModalProfileTag" class="text-[11px] font-bold bg-edytic-orange/90 text-white px-2.5 py-0.5 rounded-full">Perfil docente</span>
                         </div>
-                        <h2 id="modModalTitle" class="font-display text-base sm:text-2xl font-bold leading-tight">Título del Módulo</h2>
+                        <h2 id="modModalTitle" class="font-display text-base sm:text-2xl font-bold leading-tight">Título del módulo</h2>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -846,7 +846,7 @@
                 <button type="button" onclick="toggleProfileFromModal()"
                     class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white border border-edytic-blue/25 hover:border-edytic-orange text-edytic-deep font-bold text-xs transition shrink-0">
                     <i class="fa-solid fa-repeat mr-1 text-edytic-orange"></i>
-                    <span id="btnSwitchProfileModalLabel">Ver como Estudiante</span>
+                    <span id="btnSwitchProfileModalLabel">Ver como estudiante</span>
                 </button>
             </div>
 
@@ -865,8 +865,8 @@
                         <i class="fa-solid fa-circle-nodes"></i>
                     </div>
                     <div class="min-w-0">
-                        <span id="iaModalEyebrow" class="text-[10px] font-display font-bold uppercase tracking-widest text-orange-50 block">Nodo Central Transversal</span>
-                        <h2 id="iaModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Cómo la Inteligencia Artificial conecta los 6 nodos</h2>
+                        <span id="iaModalEyebrow" class="text-[11px] font-display font-bold text-orange-50 block">Nodo central transversal</span>
+                        <h2 id="iaModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Cómo la inteligencia artificial conecta los 6 nodos</h2>
                     </div>
                 </div>
                 <button type="button" onclick="closeIAModal()" class="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition shrink-0" aria-label="Cerrar mapa IA">
@@ -895,7 +895,7 @@
             <div class="bg-edytic-deep px-4 sm:px-6 py-3.5 sm:py-4 text-white flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <i class="fa-solid fa-map-location-dot text-lg sm:text-xl text-edytic-orange shrink-0"></i>
-                    <h2 id="contextoModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Contexto: Modalidades a Distancia DGES</h2>
+                    <h2 id="contextoModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Contexto: modalidades a distancia DGES</h2>
                 </div>
                 <button type="button" onclick="closeContextoModal()" class="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition shrink-0" aria-label="Cerrar contexto">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -916,7 +916,7 @@
             <div class="bg-gradient-to-r from-edytic-blue to-edytic-deep px-4 sm:px-6 py-3.5 sm:py-4 text-white flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <i class="fa-solid fa-diagram-next text-lg sm:text-xl text-edytic-orange shrink-0"></i>
-                    <h2 id="glosarioModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Red de Términos y Conceptos</h2>
+                    <h2 id="glosarioModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Red de términos y conceptos</h2>
                 </div>
                 <button type="button" onclick="closeGlosarioModal()" class="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition shrink-0" aria-label="Cerrar glosario">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -941,7 +941,7 @@
             <div class="flex items-center gap-2.5">
                 <i class="fa-solid fa-universal-access text-edytic-orange text-xl"></i>
                 <div>
-                    <h2 id="a11yPanelTitle" class="font-display font-bold text-base">Perfiles de Accesibilidad</h2>
+                    <h2 id="a11yPanelTitle" class="font-display font-bold text-base">Perfiles de accesibilidad</h2>
                     <p class="text-[11px] text-sky-200">Adaptar la red a cada forma de lectura</p>
                 </div>
             </div>
@@ -952,40 +952,40 @@
 
         <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
             <div>
-                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-edytic-blue mb-2.5">Perfiles preconfigurados</h3>
+                <h3 class="font-display text-xs font-bold text-edytic-blue mb-2.5">Modos de contraste y lectura</h3>
                 <div class="space-y-2.5">
-                    <button type="button" onclick="toggleA11yOption('highContrast')"
-                        class="w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-deep flex items-center justify-between gap-3 transition text-left">
+                    <button id="btnToggleHighContrast" type="button" onclick="toggleA11yOption('highContrast')" aria-pressed="false"
+                        class="a11y-toggle-btn w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-deep flex items-center justify-between gap-3 transition text-left">
                         <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-full bg-slate-900 text-yellow-300 flex items-center justify-center shrink-0">
+                            <span class="a11y-icon-circle w-9 h-9 rounded-full bg-slate-900 text-yellow-300 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-circle-half-stroke"></i>
                             </span>
                             <div>
-                                <span class="block font-display font-bold text-edytic-deep">Alto Contraste</span>
-                                <span class="block text-xs text-slate-500">Fondo negro, texto blanco/amarillo</span>
+                                <span class="block font-display font-bold text-edytic-deep">Alto contraste</span>
+                                <span class="a11y-btn-desc block text-xs text-slate-500">Fondo negro con texto blanco y amarillo</span>
                             </div>
                         </div>
-                        <span id="badgeHighContrast" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                        <span id="badgeHighContrast" class="a11y-status-badge a11y-status-off text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
                     </button>
 
-                    <button type="button" onclick="toggleA11yOption('readable')"
-                        class="w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-orange flex items-center justify-between gap-3 transition text-left">
+                    <button id="btnToggleReadable" type="button" onclick="toggleA11yOption('readable')" aria-pressed="false"
+                        class="a11y-toggle-btn w-full p-3.5 rounded-2xl border-2 border-edytic-blue/15 hover:border-edytic-orange flex items-center justify-between gap-3 transition text-left">
                         <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-full bg-edytic-softOrange text-edytic-orange flex items-center justify-center shrink-0">
+                            <span class="a11y-icon-circle w-9 h-9 rounded-full bg-edytic-softOrange text-edytic-orange flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-book-open"></i>
                             </span>
                             <div>
-                                <span class="block font-display font-bold text-edytic-deep">Lectura Amigable</span>
-                                <span class="block text-xs text-slate-500">Dislexia / TDAH: tipografía Lexend e interlineado</span>
+                                <span class="block font-display font-bold text-edytic-deep">Lectura facilitada</span>
+                                <span class="a11y-btn-desc block text-xs text-slate-500">Tipografía legible (Lexend), mayor espaciado y enlaces destacados</span>
                             </div>
                         </div>
-                        <span id="badgeReadable" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                        <span id="badgeReadable" class="a11y-status-badge a11y-status-off text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
                     </button>
                 </div>
             </div>
 
             <div>
-                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-edytic-blue mb-2.5">Tamaño de texto</h3>
+                <h3 class="font-display text-xs font-bold text-edytic-blue mb-2.5">Tamaño de texto</h3>
                 <div class="grid grid-cols-4 gap-2">
                     <button type="button" onclick="setTextScale('sm')" id="btnScaleSm"
                         class="py-2.5 rounded-xl border border-edytic-blue/25 font-display font-bold text-xs transition">A-</button>
@@ -999,12 +999,12 @@
             </div>
 
             <div>
-                <button type="button" onclick="toggleA11yOption('reduceMotion')"
-                    class="w-full p-3.5 rounded-2xl border border-edytic-blue/15 hover:bg-edytic-surface flex items-center justify-between transition text-left">
+                <button id="btnToggleReduceMotion" type="button" onclick="toggleA11yOption('reduceMotion')" aria-pressed="false"
+                    class="a11y-toggle-btn w-full p-3.5 rounded-2xl border border-edytic-blue/15 hover:bg-edytic-surface flex items-center justify-between transition text-left">
                     <span class="font-semibold text-edytic-deep flex items-center gap-2 text-xs sm:text-sm">
-                        <i class="fa-solid fa-pause-circle text-edytic-orange"></i> Reducir animaciones (pausa la red)
+                        <i class="fa-solid fa-pause-circle text-edytic-orange"></i> Reducir animaciones (pausa la órbita de IA)
                     </span>
-                    <span id="badgeReduceMotion" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
+                    <span id="badgeReduceMotion" class="a11y-status-badge a11y-status-off text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">OFF</span>
                 </button>
             </div>
 

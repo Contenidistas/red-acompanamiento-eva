@@ -2,44 +2,46 @@
    ARCHIVO: js/constelacion.js
    ============================================================================
    PROPÓSITO:
-     Controla el mapa dinámico de la Red Pedagógica (#constellationSvg):
-       1. Órbita fluida y continua de los 6 nodos temáticos + satélite IA
-          alrededor del núcleo central, actualizando en tiempo real todas
-          las conexiones de red y pulsos luminosos.
-       2. Desaceleración suave (pausa automática) al pasar el cursor o enfocar
-          un nodo por teclado, para facilitar la selección sin esfuerzo.
+     Controla el mapa dinámico de la Red pedagógica (#constellationSvg):
+       1. Los 6 nodos temáticos permanecen fijos en una disposición equilibrada
+          alrededor del núcleo central, con resaltado interactivo al pasar el
+          cursor o enfocar por teclado.
+       2. Solo el satélite "Puente con IA" orbita suavemente alrededor del
+          núcleo central, actualizando su arco dinámico.
        3. Registro persistente de nodos visitados (localStorage) coloreados
           dentro de la paleta institucional EDyTIC (naranja suave, ocre y azul).
-       4. Control manual de pausa/reanudación y respeto automático al modo
-          de accesibilidad "Reducir animaciones".
+       4. Control manual de pausa/reanudación de la órbita de IA y respeto
+          automático al modo de accesibilidad "Reducir animaciones".
    ============================================================================ */
 
 (function () {
     const STORAGE_KEY = 'eva_dges_visited_nodes';
     const NODE_ORDER = ['diseno', 'situaciones', 'rol_docente', 'evaluacion', 'comunicacion', 'ia_eva'];
 
+    // Posición fija equilibrada (Diseño arriba-izq, Situaciones arriba-centro, etc.)
+    const FIXED_BASE_ANGLE = (-Math.PI * 5) / 6;
+
     // Geometrías adaptativas de la constelación (escritorio horizontal vs. celular vertical)
     const DESKTOP_LAYOUT = {
         viewBox: '0 0 760 400',
         cx: 380,
         cy: 192,
-        orbitRx: 278,
+        orbitRx: 274,
         orbitRy: 126,
-        orbitTilt: -0.10,
-        orbitTiltDeg: -5.7,
+        orbitTilt: 0,
+        orbitTiltDeg: 0,
         glowRx: 310,
         glowRy: 145,
         iaRx: 168,
-        iaRy: 80,
-        iaTilt: -0.18,
-        iaTiltDeg: -10.3,
-        iaArcOffset: 28,
+        iaRy: 78,
+        iaTilt: -0.14,
+        iaTiltDeg: -8,
+        iaArcOffset: 24,
         iaCircleR: 22,
         iaLabelY: 34,
         coreRect: { x: 274, y: 146, width: 212, height: 92, rx: 22 },
         coreText: { x: 380, y: 172, fontSize: 14.5, dy: 19, lines: ['Enseñanza y aprendizaje', 'en entornos virtuales', 'de aprendizaje'] },
-        speed: 0.00014,
-        wobbleAmp: 3.5,
+        iaSpeed: 0.00024,
         labelFontSize: 12.5
     };
 
@@ -47,23 +49,22 @@
         viewBox: '0 0 390 480',
         cx: 195,
         cy: 232,
-        orbitRx: 132,
-        orbitRy: 166,
-        orbitTilt: -0.05,
-        orbitTiltDeg: -2.9,
+        orbitRx: 130,
+        orbitRy: 164,
+        orbitTilt: 0,
+        orbitTiltDeg: 0,
         glowRx: 168,
         glowRy: 196,
         iaRx: 88,
         iaRy: 92,
-        iaTilt: -0.10,
-        iaTiltDeg: -5.7,
+        iaTilt: -0.08,
+        iaTiltDeg: -4.6,
         iaArcOffset: 16,
         iaCircleR: 19,
         iaLabelY: 31,
         coreRect: { x: 133, y: 202, width: 124, height: 60, rx: 16 },
         coreText: { x: 195, y: 220, fontSize: 10.8, dy: 14, lines: ['Enseñanza y', 'aprendizaje en', 'entornos virtuales'] },
-        speed: 0.00010,
-        wobbleAmp: 2.2,
+        iaSpeed: 0.00018,
         labelFontSize: 11.8
     };
 
@@ -77,19 +78,16 @@
         ia_eva: ['IA en entornos', 'virtuales']
     };
 
-    let isMobileLayout = false;
     let activeLayout = DESKTOP_LAYOUT;
 
-    // Estado de la animación orbital
-    let baseAngle = -Math.PI * 0.78; // Posición inicial equilibrada (Diseño arriba-izq)
+    // Estado de la animación (solo para el satélite de IA)
     let iaAngle = 0.55;
-    let pulsePhase = 0;
-    let currentSpeed = DESKTOP_LAYOUT.speed;
+    let currentIaSpeed = DESKTOP_LAYOUT.iaSpeed;
     let lastTimestamp = null;
 
     let userPaused = false;
     let hoveredNodeId = null;
-    let pointerInsideSvg = false;
+    let iaNodeHovered = false;
     let visitedSet = loadVisitedNodes();
 
     // Referencias cacheadas al DOM SVG
@@ -178,7 +176,6 @@
     function applyResponsiveSvgLayout() {
         if (!svgEl) return;
         const mobileNow = window.matchMedia('(max-width: 639px)').matches;
-        isMobileLayout = mobileNow;
         activeLayout = mobileNow ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
         const L = activeLayout;
 
@@ -252,19 +249,22 @@
             }
         });
 
-        updatePositions();
+        // Ocultar pulsos sobre la órbita exterior para que solo se mueva el nodo de IA
+        if (orbitPulseA) orbitPulseA.style.opacity = '0';
+        if (orbitPulseB) orbitPulseB.style.opacity = '0';
+
+        positionFixedNodes();
+        updateIaPosition();
     }
 
-    function updatePositions() {
+    function positionFixedNodes() {
         const count = NODE_ORDER.length;
         const L = activeLayout;
 
-        // 1. Posicionar los 6 nodos en órbita elíptica con ligera flotación orgánica
         for (let i = 0; i < count; i++) {
             const id = NODE_ORDER[i];
-            const theta = baseAngle + (i * (Math.PI * 2)) / count;
-            const wobble = Math.sin(pulsePhase * 1.4 + i * 1.1) * L.wobbleAmp;
-            const pt = computeEllipsePoint(theta, L.orbitRx + wobble, L.orbitRy + wobble * 0.6, L.orbitTilt);
+            const theta = FIXED_BASE_ANGLE + (i * (Math.PI * 2)) / count;
+            const pt = computeEllipsePoint(theta, L.orbitRx, L.orbitRy, L.orbitTilt);
             nodeCoords[id] = pt;
 
             const g = nodeGroups[id];
@@ -281,7 +281,6 @@
             }
         }
 
-        // 2. Actualizar aristas perimetrales entre nodos contiguos
         for (const edgeObj of ringEdges) {
             const p1 = nodeCoords[edgeObj.a];
             const p2 = nodeCoords[edgeObj.b];
@@ -292,14 +291,15 @@
                 edgeObj.el.setAttribute('y2', p2.y.toFixed(2));
             }
         }
+    }
 
-        // 3. Posicionar el satélite "Puente con IA" en una contra-órbita interior sutil
+    function updateIaPosition() {
+        const L = activeLayout;
         const iaPt = computeEllipsePoint(iaAngle, L.iaRx, L.iaRy, L.iaTilt);
         if (iaNodeGroup) {
             iaNodeGroup.setAttribute('transform', `translate(${iaPt.x.toFixed(2)} ${iaPt.y.toFixed(2)})`);
         }
 
-        // Arco dinámico que conecta el nodo 6 (IA en EVA) con el satélite "Puente con IA" y el núcleo
         if (iaArcPath && nodeCoords.ia_eva) {
             const src = nodeCoords.ia_eva;
             const ctrlX = (src.x + iaPt.x) / 2;
@@ -308,22 +308,6 @@
                 'd',
                 `M ${src.x.toFixed(1)} ${src.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${iaPt.x.toFixed(1)} ${iaPt.y.toFixed(1)}`
             );
-        }
-
-        // 4. Pulsos luminosos viajando por la órbita (pausados en modo reduce-motion)
-        if (orbitPulseA && orbitPulseB) {
-            const showPulses = !isMotionReduced();
-            orbitPulseA.style.opacity = showPulses ? '0.85' : '0';
-            orbitPulseB.style.opacity = showPulses ? '0.75' : '0';
-
-            if (showPulses) {
-                const pA = computeEllipsePoint(pulsePhase * 0.9, L.orbitRx, L.orbitRy, L.orbitTilt);
-                const pB = computeEllipsePoint(pulsePhase * 0.9 + Math.PI, L.orbitRx, L.orbitRy, L.orbitTilt);
-                orbitPulseA.setAttribute('cx', pA.x.toFixed(2));
-                orbitPulseA.setAttribute('cy', pA.y.toFixed(2));
-                orbitPulseB.setAttribute('cx', pB.x.toFixed(2));
-                orbitPulseB.setAttribute('cy', pB.y.toFixed(2));
-            }
         }
     }
 
@@ -340,6 +324,14 @@
             g.setAttribute('aria-label', visited ? `${labelBase} (visitado)` : labelBase);
         });
         applyEdgeStyles();
+    }
+
+    function applyNodeHoverVisuals() {
+        NODE_ORDER.forEach(id => {
+            const g = nodeGroups[id];
+            if (!g) return;
+            g.classList.toggle('is-hovered', hoveredNodeId === id);
+        });
     }
 
     function applyEdgeStyles() {
@@ -410,8 +402,8 @@
         const paused = userPaused || isMotionReduced();
         btn.setAttribute('aria-pressed', String(paused));
         btn.innerHTML = paused
-            ? '<i class="fa-solid fa-play text-edytic-orange"></i><span>Reanudar red</span>'
-            : '<i class="fa-solid fa-pause text-edytic-blue"></i><span>Pausar red</span>';
+            ? '<i class="fa-solid fa-play text-edytic-orange"></i><span>Reanudar IA</span>'
+            : '<i class="fa-solid fa-pause text-edytic-blue"></i><span>Pausar IA</span>';
     }
 
     function toggleConstellationOrbit() {
@@ -426,17 +418,19 @@
 
     function syncConstellationMotion() {
         updateOrbitToggleUI();
-        updatePositions();
+        updateIaPosition();
     }
 
     function highlightNode(nodeId) {
         if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
         hoveredNodeId = nodeId;
+        applyNodeHoverVisuals();
         applyEdgeStyles();
     }
 
     function clearNodeHighlight() {
         hoveredNodeId = null;
+        applyNodeHoverVisuals();
         applyEdgeStyles();
     }
 
@@ -445,22 +439,16 @@
         const dt = Math.min(50, timestamp - lastTimestamp);
         lastTimestamp = timestamp;
 
-        const targetSpeed = activeLayout.speed;
-        const shouldMove = !userPaused && !isMotionReduced() && !hoveredNodeId && !pointerInsideSvg;
-        const goalSpeed = shouldMove ? targetSpeed : 0;
+        const targetSpeed = activeLayout.iaSpeed;
+        const shouldMoveIa = !userPaused && !isMotionReduced() && !iaNodeHovered;
+        const goalSpeed = shouldMoveIa ? targetSpeed : 0;
 
-        // Interpolación exponencial suave para frenar y arrancar sin saltos bruscos
-        currentSpeed += (goalSpeed - currentSpeed) * 0.08;
+        // Interpolación exponencial suave para frenar y arrancar el satélite de IA sin saltos
+        currentIaSpeed += (goalSpeed - currentIaSpeed) * 0.1;
 
-        if (currentSpeed > 0.000001) {
-            baseAngle += currentSpeed * dt;
-            iaAngle -= currentSpeed * 1.35 * dt; // Contra-órbita sutil del puente IA
-            pulsePhase += currentSpeed * 4.5 * dt;
-            updatePositions();
-        } else if (!isMotionReduced() && !userPaused) {
-            // Mantener los pulsos sutiles incluso al inspeccionar con el cursor
-            pulsePhase += targetSpeed * 2.2 * dt;
-            updatePositions();
+        if (currentIaSpeed > 0.000001) {
+            iaAngle -= currentIaSpeed * dt;
+            updateIaPosition();
         }
 
         requestAnimationFrame(animate);
@@ -498,17 +486,24 @@
         orbitPulseA = document.getElementById('orbitPulseA');
         orbitPulseB = document.getElementById('orbitPulseB');
 
-        // Pausar suavemente al entrar el puntero (solo mouse/stylus, sin trabar en táctil) o enfocar por teclado
-        svg.addEventListener('pointerenter', (e) => {
-            if (e.pointerType !== 'touch') pointerInsideSvg = true;
-        });
+        // Pausar suavemente solo cuando el cursor o el foco están sobre el nodo móvil de IA
+        if (iaNodeGroup) {
+            iaNodeGroup.addEventListener('pointerenter', (e) => {
+                if (e.pointerType !== 'touch') iaNodeHovered = true;
+            });
+            iaNodeGroup.addEventListener('pointerleave', () => {
+                iaNodeHovered = false;
+            });
+            iaNodeGroup.addEventListener('focusin', () => { iaNodeHovered = true; });
+            iaNodeGroup.addEventListener('focusout', () => { iaNodeHovered = false; });
+        }
+
         svg.addEventListener('pointerleave', () => {
-            pointerInsideSvg = false;
+            iaNodeHovered = false;
             hoveredNodeId = null;
+            applyNodeHoverVisuals();
             applyEdgeStyles();
         });
-        svg.addEventListener('focusin', () => { pointerInsideSvg = true; });
-        svg.addEventListener('focusout', () => { pointerInsideSvg = false; });
 
         const mq = window.matchMedia('(max-width: 639px)');
         const onViewportChange = () => applyResponsiveSvgLayout();

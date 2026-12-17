@@ -98,18 +98,19 @@ function applyA11yState() {
     if (state.textScale === 'lg') html.classList.add('text-scale-lg');
     if (state.textScale === 'xl') html.classList.add('text-scale-xl');
 
-    updateA11yBadge('badgeHighContrast', state.highContrast);
-    updateA11yBadge('badgeReadable', state.readable);
-    updateA11yBadge('badgeReduceMotion', state.reduceMotion);
+    updateA11yBadge('badgeHighContrast', state.highContrast, 'btnToggleHighContrast');
+    updateA11yBadge('badgeReadable', state.readable, 'btnToggleReadable');
+    updateA11yBadge('badgeReduceMotion', state.reduceMotion, 'btnToggleReduceMotion');
 
+    const scaleSizes = { sm: 'text-xs', normal: 'text-sm', lg: 'text-base', xl: 'text-lg' };
     ['sm', 'normal', 'lg', 'xl'].forEach(sc => {
         const el = document.getElementById(`btnScale${sc.charAt(0).toUpperCase() + sc.slice(1)}`);
         if (el) {
             const active = state.textScale === sc;
             el.setAttribute('aria-pressed', String(active));
             el.className = active
-                ? 'py-2.5 rounded-xl border-2 border-edytic-orange bg-edytic-softOrange text-edytic-deep font-display font-bold transition'
-                : 'py-2.5 rounded-xl border border-edytic-blue/25 text-slate-600 font-display font-bold transition';
+                ? `py-2.5 rounded-xl border-2 border-edytic-orange bg-edytic-softOrange text-edytic-deep font-display font-bold ${scaleSizes[sc]} transition`
+                : `py-2.5 rounded-xl border border-edytic-blue/25 text-slate-600 font-display font-bold ${scaleSizes[sc]} transition`;
         }
     });
 
@@ -118,13 +119,18 @@ function applyA11yState() {
     }
 }
 
-function updateA11yBadge(id, isOn) {
+function updateA11yBadge(id, isOn, toggleBtnId = null) {
     const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = isOn ? 'ON' : 'OFF';
-    el.className = isOn
-        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-edytic-orange text-white'
-        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+    if (el) {
+        el.textContent = isOn ? 'ON' : 'OFF';
+        el.className = isOn
+            ? 'a11y-status-badge a11y-status-on text-[11px] font-bold px-2.5 py-1 rounded-full bg-edytic-orange text-white'
+            : 'a11y-status-badge a11y-status-off text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+    }
+    if (toggleBtnId) {
+        const btn = document.getElementById(toggleBtnId);
+        if (btn) btn.setAttribute('aria-pressed', String(!!isOn));
+    }
 }
 
 function startSpeechReading(customText = null) {

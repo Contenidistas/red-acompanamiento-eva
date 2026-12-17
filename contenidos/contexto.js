@@ -12,7 +12,7 @@
    ============================================================================ */
 
 window.EVA_CONTEXTO = {
-    titulo: 'Contexto: Modalidades a Distancia DGES',
+    titulo: 'Contexto: modalidades a distancia DGES',
     introduccion: 'La Dirección General de Educación Secundaria (ANEP - DGES), a través de EDyTIC, articula una red de propuestas flexibles y semipresenciales para acompañar trayectorias educativas en todo el país.',
 
     // Estilos disponibles para cada tarjeta: 'azul', 'naranja', 'suaveAzul', 'suaveNaranja'
@@ -23,18 +23,18 @@ window.EVA_CONTEXTO = {
             estilo: 'azul'
         },
         {
-            titulo: 'Modalidad Semipresencial (SEMI+)',
+            titulo: 'Modalidad semipresencial (SEMI+)',
             descripcion: 'Articula trabajo autónomo guiado en entornos virtuales (CREA / Moodle) con instancias presenciales o virtuales de orientación, consulta y acreditación.',
             estilo: 'naranja'
         },
         {
-            titulo: 'Plan 2009 / Cursos en Línea',
+            titulo: 'Plan 2009 / Cursos en línea',
             descripcion: 'Dispositivos orientados a jóvenes y adultos que necesitan flexibilidad horaria o territorial, con foco en el diseño tecnopedagógico claro y el acompañamiento cercano.',
             estilo: 'suaveAzul'
         },
         {
             titulo: 'Portal Uruguay Educa (UE)',
-            descripcion: 'Red abierta de Recursos Educativos Abiertos (REA), secuencias didácticas y contenidos curados para enriquecer las aulas virtuales de todos los niveles.',
+            descripcion: 'Red abierta de recursos educativos abiertos (REA), secuencias didácticas y contenidos curados para enriquecer las aulas virtuales de todos los niveles.',
             estilo: 'suaveNaranja'
         }
     ]

@@ -19,7 +19,7 @@ window.EVA_CONFIG = {
     ------------------------------------------------------------------------- */
     sitio: {
         // Título que aparece en la pestaña del navegador
-        tituloPestana: 'Red de Acompañamiento EVA | EDyTIC - DGES | Beta 2',
+        tituloPestana: 'Red de acompañamiento EVA | EDyTIC - DGES | Beta 2',
 
         // Sigla y bajada institucional (arriba a la izquierda)
         siglaInstitucional: 'ANEP - DGES',
@@ -27,16 +27,16 @@ window.EVA_CONFIG = {
 
         // Ruta del logotipo (para cambiar el logo, reemplazá el archivo en assets/img/)
         logoRuta: 'assets/img/logo-edytic.jpg',
-        logoTextoAlternativo: 'EDyTIC - Educación a Distancia y Entornos Virtuales',
+        logoTextoAlternativo: 'EDyTIC - Educación a distancia y entornos virtuales',
 
         // Etiqueta superior, título principal y nota de estado en portada
-        etiquetaPortada: 'Educación a Distancia y Entornos Virtuales • DGES',
-        tituloPrincipal: 'Red de Acompañamiento en Entornos Virtuales de Aprendizaje',
+        etiquetaPortada: 'Educación a distancia y entornos virtuales · DGES',
+        tituloPrincipal: 'Red de acompañamiento en entornos virtuales de aprendizaje',
         notaBarraEstado: 'Seis nodos con orientaciones diferenciadas por perfil. Beta en revisión editorial.',
 
         // Bajada dinámica según el perfil seleccionado
-        subtituloDocente: 'Orientaciones pedagógicas, diseño de aulas virtuales y uso crítico de la Inteligencia Artificial para potenciar los cursos en línea y semipresenciales.',
-        subtituloEstudiante: 'Claves prácticas para organizar el estudio, aprovechar las aulas virtuales de DGES y utilizar la Inteligencia Artificial con autonomía y criterio.'
+        subtituloDocente: 'Orientaciones pedagógicas, diseño de aulas virtuales y uso crítico de la inteligencia artificial para potenciar los cursos en línea y semipresenciales.',
+        subtituloEstudiante: 'Claves prácticas para organizar el estudio, aprovechar las aulas virtuales de DGES y utilizar la inteligencia artificial con autonomía y criterio.'
     },
 
     /* ------------------------------------------------------------------------
@@ -95,9 +95,9 @@ window.EVA_CONFIG = {
        [EDITABLE 3] VENTANA EMERGENTE DEL PUENTE TRANSVERSAL DE IA
     ------------------------------------------------------------------------- */
     modalIA: {
-        etiquetaSuperior: 'Nodo Central Transversal',
-        titulo: 'Cómo la Inteligencia Artificial conecta los 6 nodos',
-        introduccion: 'En la red de EDyTIC, la Inteligencia Artificial es el nodo articulador que cruza cada dimensión de la educación a distancia: desde diseñar entornos accesibles hasta repensar la evaluación auténtica y la comunicación educativa.',
+        etiquetaSuperior: 'Nodo central transversal',
+        titulo: 'Cómo la inteligencia artificial conecta los 6 nodos',
+        introduccion: 'En la red de EDyTIC, la inteligencia artificial es el nodo articulador que cruza cada dimensión de la educación a distancia: desde diseñar entornos accesibles hasta repensar la evaluación auténtica y la comunicación educativa.',
         principioRectorTitulo: 'Principio rector ANEP - DGES:',
         principioRectorTexto: 'La IA potencia la mediación pedagógica y la autonomía estudiantil, preservando siempre la agencia humana, la ética y la protección de datos.'
     },
@@ -106,10 +106,10 @@ window.EVA_CONFIG = {
        [EDITABLE 4] PIE DE PÁGINA (FOOTER) Y ENLACES INSTITUCIONALES
     ------------------------------------------------------------------------- */
     footer: {
-        titulo: 'Red de Acompañamiento EVA',
+        titulo: 'Red de acompañamiento EVA',
         descripcion: 'Espacio articulado por EDyTIC para acompañar a docentes y estudiantes en los entornos virtuales de aprendizaje y modalidades a distancia.',
-        copyright: '© 2026 ANEP - DGES • EDyTIC (Uruguay)',
-        atributos: 'Diseño de Red Pedagógica • Accesibilidad Integrada • Eje Transversal IA',
+        copyright: '© 2026 ANEP - DGES · EDyTIC (Uruguay)',
+        atributos: 'Diseño de red pedagógica · Accesibilidad integrada · Eje transversal IA',
 
         // Podés cambiar textos, URLs o agregar/quitar botones aquí
         enlaces: [

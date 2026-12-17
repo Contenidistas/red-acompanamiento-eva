@@ -16,18 +16,18 @@ window.EVA_INTRO = {
     reproducirAlAbrir: true,           // true = comienza a reproducirse automáticamente al abrirse
     presentarAsistenteAlCerrar: true,  // true = presenta la tarjeta cerrable del Asistente al cerrar la intro
 
-    etiquetaSuperior: 'Bienvenida a la Red • presentación interactiva de 1 minuto',
+    etiquetaSuperior: 'Bienvenida a la red · presentación interactiva de 1 minuto',
     tituloModal: '¿Por qué existe este espacio?',
     subtituloInicial: 'Seleccionar Reproducir para conocer en 1 minuto cómo esta red acompaña a docentes y estudiantes en los entornos virtuales de DGES.',
-    notaPie: 'Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón INTRO.',
+    notaPie: 'Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón Intro.',
     textoBotonCierre: 'Explorar la red',
 
     // [EDITABLE] Tarjeta automática y cerrable de presentación del Asistente
     presentacionAsistente: {
-        etiqueta: 'Asistente de la Red EVA',
+        etiqueta: 'Asistente de la red EVA',
         titulo: '¿Necesitás orientación rápida?',
-        descripcion: 'El Asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.',
-        botonConsultar: 'Ir al Asistente',
+        descripcion: 'El asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.',
+        botonConsultar: 'Ir al asistente',
         botonCerrar: 'Cerrar'
     },
 
@@ -38,8 +38,8 @@ window.EVA_INTRO = {
             badge: 'Capítulo 1 de 4',
             icon: 'fa-solid fa-circle-nodes',
             bg: 'from-[#723A25] via-[#003E6B] to-[#005DA8]',
-            title: 'Una Red para la Educación a Distancia',
-            subtitle: '00:00 - Este espacio de EDyTIC y ANEP-DGES nace para conectar saberes, recursos y acompañamiento en los entornos virtuales de aprendizaje.'
+            title: 'Una red para la educación a distancia',
+            subtitle: '00:00 - Este espacio de EDyTIC y ANEP - DGES nace para conectar saberes, recursos y acompañamiento en los entornos virtuales de aprendizaje.'
         },
         {
             start: 15,
@@ -47,7 +47,7 @@ window.EVA_INTRO = {
             badge: 'Capítulo 2 de 4',
             icon: 'fa-solid fa-users-between-lines',
             bg: 'from-[#003E6B] via-[#005DA8] to-[#7A1B4D]',
-            title: 'Elegir el perfil: Docente o Estudiante',
+            title: 'Elegir el perfil: docente o estudiante',
             subtitle: '00:15 - Seleccionar el perfil en la barra superior. Los 6 nodos temáticos adaptan sus orientaciones a los desafíos en AAL, Semipresencial o cursos en línea.'
         },
         {
@@ -56,7 +56,7 @@ window.EVA_INTRO = {
             badge: 'Capítulo 3 de 4',
             icon: 'fa-solid fa-diagram-project',
             bg: 'from-[#7A1B4D] via-[#003E6B] to-[#B5540B]',
-            title: 'Síntesis, profundización y Nodo IA',
+            title: 'Síntesis, profundización y nodo IA',
             subtitle: '00:30 - Cada tema ofrece una síntesis limpia y una profundización con teoría, propuestas de diseño, el puente transversal con IA y bibliografía.'
         },
         {
@@ -65,7 +65,7 @@ window.EVA_INTRO = {
             badge: 'Capítulo 4 de 4',
             icon: 'fa-solid fa-robot',
             bg: 'from-[#003E6B] via-[#8F1D58] to-[#005DA8]',
-            title: 'Asistente bibliográfico y Accesibilidad',
+            title: 'Asistente bibliográfico y accesibilidad',
             subtitle: '00:45 - Se incluye un asistente preparado para consultar carpetas en Google Drive y perfiles de accesibilidad para navegar a medida.'
         }
     ]
