@@ -19,14 +19,14 @@ window.EVA_INTRO = {
     etiquetaSuperior: 'Bienvenida a la red · presentación interactiva de 1 minuto',
     tituloModal: '¿Por qué existe este espacio?',
     subtituloInicial: 'Seleccionar Reproducir para conocer en 1 minuto cómo esta red acompaña a docentes y estudiantes en los entornos virtuales de DGES.',
-    notaPie: 'Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde el botón Intro.',
+    notaPie: 'Los recursos de este sitio son procesados, seleccionados y actualizados por el equipo de Contenidistas de EDyTIC tras un análisis pedagógico, disciplinar y técnico. Esta presentación puede cerrarse en cualquier momento y volver a abrirse desde Intro.',
     textoBotonCierre: 'Explorar la red',
 
     // [EDITABLE] Tarjeta automática y cerrable de presentación del Asistente
     presentacionAsistente: {
         etiqueta: 'Asistente de la red EVA',
         titulo: '¿Necesitás orientación rápida?',
-        descripcion: 'El asistente responde consultas sobre los 6 nodos y se prepara para consultar la biblioteca en Google Drive. Podés cerrar este aviso en cualquier momento.',
+        descripcion: 'El asistente responde consultas sobre los 6 nodos y materiales procesados, seleccionados y actualizados por el equipo de Contenidistas de EDyTIC (incluyendo la biblioteca en Google Drive). Podés cerrar este aviso en cualquier momento.',
         botonConsultar: 'Ir al asistente',
         botonCerrar: 'Cerrar'
     },
@@ -65,8 +65,8 @@ window.EVA_INTRO = {
             badge: 'Capítulo 4 de 4',
             icon: 'fa-solid fa-robot',
             bg: 'from-[#003E6B] via-[#8F1D58] to-[#005DA8]',
-            title: 'Asistente bibliográfico y accesibilidad',
-            subtitle: '00:45 - Se incluye un asistente preparado para consultar carpetas en Google Drive y perfiles de accesibilidad para navegar a medida.'
+            title: 'Asistente, curaduría EDyTIC y accesibilidad',
+            subtitle: '00:45 · El asistente consulta materiales procesados, seleccionados y actualizados por el equipo de Contenidistas de EDyTIC (incluyendo la biblioteca en Google Drive), junto con perfiles de accesibilidad para navegar a medida.'
         }
     ]
 };
