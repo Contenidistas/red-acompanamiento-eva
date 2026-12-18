@@ -129,7 +129,7 @@
             <!-- [EDITABLE] Menú desplegable de navegación rápida -->
             <nav id="quickNavMenu" class="hidden bg-white border-t border-edytic-blue/15 shadow-lg hc-card" aria-label="Navegación principal">
                 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2.5 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2.5 text-sm">
                         <a href="#sec-red-modulos" class="nav-link-item flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softBlue active:bg-edytic-softBlue text-edytic-deep font-semibold transition">
                             <span class="w-2.5 h-2.5 rounded-full bg-edytic-blue shrink-0"></span> Red de módulos
                         </a>
@@ -147,6 +147,9 @@
                         </button>
                         <button type="button" onclick="openIntroModal(); closeQuickMenu();" class="flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-intro-soft active:bg-intro-soft text-intro-magenta font-bold transition text-left">
                             <span class="w-2.5 h-2.5 rounded-full bg-intro-pink shrink-0"></span> Introducción (1 min)
+                        </button>
+                        <button type="button" onclick="openFuncionamientoModal(); closeQuickMenu();" class="flex items-center gap-2.5 px-3 py-3 sm:p-2.5 rounded-xl hover:bg-edytic-softBlue active:bg-edytic-softBlue text-edytic-blue font-bold transition text-left">
+                            <i class="fa-solid fa-circle-info text-edytic-orange text-sm shrink-0"></i> Cómo funciona este sitio
                         </button>
                     </div>
                 </div>
@@ -227,10 +230,10 @@
         </section>
 
         <!-- =================================================================
-             BLOQUE 05: BARRA DE ESTADO DE PERFIL Y LECTURA EN VOZ ALTA
+             BLOQUE 05: BARRA DE ESTADO DE PERFIL, TRANSPARENCIA Y VOZ ALTA
         ================================================================== -->
         <div class="bg-white/90 backdrop-blur-sm border-b border-edytic-blue/10 hc-card">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <div class="flex items-center gap-2 sm:gap-2.5 text-slate-600 font-medium min-w-0">
                     <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-edytic-softOrange shrink-0">
                         <span class="w-2.5 h-2.5 rounded-full bg-edytic-orange"></span>
@@ -239,11 +242,18 @@
                         <span class="hidden sm:inline">Navegando en red con </span>Perfil <strong id="activeProfileLabel" class="text-edytic-deep font-display">Docente</strong><span class="hidden md:inline"> · <span id="statusBarNote">Seis nodos con orientaciones diferenciadas por perfil. Beta en revisión editorial.</span></span>
                     </span>
                 </div>
-                <button type="button" onclick="toggleQuickSpeech()" id="btnQuickSpeech"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1.5 rounded-full bg-edytic-softBlue hover:bg-edytic-blue/15 text-edytic-deep font-semibold text-xs transition shrink-0 whitespace-nowrap">
-                    <i class="fa-solid fa-volume-high text-edytic-blue"></i>
-                    <span>Escuchar<span class="hidden sm:inline"> resumen</span></span>
-                </button>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+                    <button type="button" onclick="openFuncionamientoModal()" id="btnOpenFuncionamientoBar"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-edytic-softOrange text-edytic-deep border border-edytic-blue/20 hover:border-edytic-orange/50 font-semibold text-xs transition shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-circle-info text-edytic-orange"></i>
+                        <span>Cómo funciona<span class="hidden lg:inline"> este sitio</span></span>
+                    </button>
+                    <button type="button" onclick="toggleQuickSpeech()" id="btnQuickSpeech"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-edytic-softBlue hover:bg-edytic-blue/15 text-edytic-deep font-semibold text-xs transition shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-volume-high text-edytic-blue"></i>
+                        <span>Escuchar<span class="hidden sm:inline"> resumen</span></span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -457,8 +467,34 @@
                         </div>
                     </div>
 
+                    <!-- Selector de vista de tarjetas: Minimalista (por defecto) / Extendido -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-1">
+                        <div>
+                            <h3 class="font-display text-sm sm:text-base font-bold text-edytic-deep flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-edytic-orange shrink-0" aria-hidden="true"></span>
+                                <span>Los 6 nodos de la red</span>
+                            </h3>
+                            <p id="cardsModeHint" class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">
+                                Vista simplificada · tocá un nodo para explorar
+                            </p>
+                        </div>
+                        <div class="inline-flex items-center p-1 rounded-full bg-white/95 border border-edytic-blue/15 shadow-sm self-start sm:self-auto hc-card"
+                            role="group" aria-label="Modo de visualización de tarjetas de nodos">
+                            <button id="btnCardsMinimal" type="button" onclick="setCardsViewMode('minimal')" aria-pressed="true"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white">
+                                <i class="fa-solid fa-compress text-[11px]"></i>
+                                <span>Minimalista</span>
+                            </button>
+                            <button id="btnCardsExtended" type="button" onclick="setCardsViewMode('extended')" aria-pressed="false"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70">
+                                <i class="fa-solid fa-layer-group text-[11px]"></i>
+                                <span>Extendido</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Grilla de los 6 nodos (generada automáticamente desde contenidos/nodos.js) -->
-                    <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+                    <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5"></div>
                 </section>
 
                 <!-- =========================================================
@@ -663,9 +699,16 @@
                     <div id="footerLinks" class="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto"></div>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/80 text-center sm:text-left">
+                <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-sky-200/80 text-center sm:text-left">
                     <span id="footerCopyright">© 2026 ANEP - DGES · EDyTIC (Uruguay)</span>
-                    <span id="footerAttributes">Diseño de red pedagógica · Accesibilidad integrada · Eje transversal IA</span>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+                        <span id="footerAttributes">Diseño de red pedagógica · Accesibilidad integrada · Eje transversal IA</span>
+                        <button type="button" onclick="openFuncionamientoModal()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-edytic-orange text-white font-display font-bold text-[11px] border border-white/25 transition">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Cómo funciona este sitio</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </footer>
@@ -933,6 +976,48 @@
         </div>
     </div>
 
+    <!-- MODAL 6: CÓMO FUNCIONA ESTE SITIO (TRANSPARENCIA) — contenidos/funcionamiento.js -->
+    <div id="funcionamientoModal" data-modal-overlay onclick="if(event.target===this) closeFuncionamientoModal();"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="funcionamientoModalTitle">
+        <div class="w-full max-w-3xl max-h-[92dvh] sm:max-h-[90vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-edytic-blue/25 flex flex-col overflow-hidden hc-modal">
+            <div class="bg-gradient-to-r from-edytic-deep via-edytic-blue to-[#0069B4] px-4 sm:px-6 py-3.5 sm:py-4 text-white flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-edytic-orange text-white flex items-center justify-center text-base sm:text-lg shrink-0 border-2 border-white/30">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span id="funcionamientoModalEyebrow" class="text-[11px] font-display font-bold text-sky-100 block">Transparencia pública · EDyTIC - DGES</span>
+                        <h2 id="funcionamientoModalTitle" class="font-display text-base sm:text-xl font-bold leading-snug">Cómo funciona este sitio</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" onclick="readFuncionamientoAloud()" title="Leer en voz alta"
+                        class="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+                        aria-label="Leer explicación en voz alta">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button type="button" onclick="closeFuncionamientoModal()"
+                        class="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition shrink-0"
+                        aria-label="Cerrar explicación de funcionamiento">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="funcionamientoModalBody" class="p-4 sm:p-6 overflow-y-auto overscroll-contain custom-scroll space-y-4">
+                <p id="funcionamientoIntro" class="text-[13px] sm:text-sm text-slate-700 leading-relaxed font-medium"></p>
+                <div id="funcionamientoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                <div class="rounded-2xl bg-edytic-softBlue border border-edytic-blue/20 p-3.5 sm:p-4 text-xs sm:text-sm text-edytic-deep flex items-start gap-3">
+                    <i class="fa-solid fa-handshake-angle text-edytic-orange text-lg mt-0.5 shrink-0"></i>
+                    <div>
+                        <strong id="funcionamientoNoteTitle">Compromiso de transparencia institucional:</strong>
+                        <span id="funcionamientoNoteText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- PANEL LATERAL DESLIZABLE DE ACCESIBILIDAD -->
     <div id="a11yBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-sm" onclick="closeA11yPanel()"></div>
     <aside id="a11yPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="a11yPanelTitle"
@@ -1044,6 +1129,7 @@
     <script src="contenidos/nodos.js"></script>
     <script src="contenidos/glosario.js"></script>
     <script src="contenidos/contexto.js"></script>
+    <script src="contenidos/funcionamiento.js"></script>
     <script src="contenidos/intro.js"></script>
 
     <!-- CAPA DE LÓGICA DE APLICACIÓN -->

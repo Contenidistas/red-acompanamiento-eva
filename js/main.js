@@ -10,8 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     applySiteConfig();
     applyA11yState();
     setProfile(window.currentProfile, false);
+    setCardsViewMode(window.cardsViewMode, false);
     initVisitCounter();
     renderContextoModal();
+    renderFuncionamientoModal();
     renderGlosario('');
     renderIATransversalModal();
     initFeedbackStars();

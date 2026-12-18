@@ -395,6 +395,14 @@ body.a11y-high-contrast #videoVisualIcon {
     color: #FFFF00 !important;
     border: 1.5px solid #FFFF00 !important;
 }
+body.a11y-high-contrast #modulesGrid article .node-mini-visited-check {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+}
+body.a11y-high-contrast #modulesGrid article .node-mini-visited-check i {
+    color: #000000 !important;
+}
 
 /* Jerarquía tipográfica e íconos en Alto Contraste */
 body.a11y-high-contrast div,

@@ -12,6 +12,13 @@
    ============================================================================ */
 
 window.currentProfile = localStorage.getItem('eva_dges_profile') || 'docente';
+window.cardsViewMode = (function () {
+    try {
+        return localStorage.getItem('eva_dges_cards_mode') === 'extended' ? 'extended' : 'minimal';
+    } catch {
+        return 'minimal';
+    }
+})();
 window.activeModuleId = null;
 window.activeModuleDepth = 'clean'; // 'clean' | 'deep'
 window.activeDeepTab = 'teoria';    // 'teoria' | 'ejemplos' | 'ia' | 'bibliografia'
@@ -154,15 +161,91 @@ function toggleProfileFromModal() {
     setProfile(window.currentProfile === 'docente' ? 'estudiante' : 'docente');
 }
 
+function setCardsViewMode(mode, save = true) {
+    window.cardsViewMode = mode === 'extended' ? 'extended' : 'minimal';
+    if (save) {
+        try {
+            localStorage.setItem('eva_dges_cards_mode', window.cardsViewMode);
+        } catch {
+            // Ignorar si el almacenamiento está bloqueado
+        }
+    }
+
+    const btnMin = document.getElementById('btnCardsMinimal');
+    const btnExt = document.getElementById('btnCardsExtended');
+    const hint = document.getElementById('cardsModeHint');
+    const isExtended = window.cardsViewMode === 'extended';
+
+    if (btnMin && btnExt) {
+        btnMin.setAttribute('aria-pressed', String(!isExtended));
+        btnExt.setAttribute('aria-pressed', String(isExtended));
+
+        btnMin.className = !isExtended
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white'
+            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70';
+
+        btnExt.className = isExtended
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white'
+            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70';
+    }
+
+    if (hint) {
+        hint.textContent = isExtended
+            ? 'Todas las etiquetas, resúmenes y conexiones visibles'
+            : 'Vista simplificada · tocá un nodo para explorar';
+    }
+
+    renderModulesGrid();
+}
+
 function renderModulesGrid() {
     const grid = document.getElementById('modulesGrid');
     const modules = window.EVA_NODOS || [];
     if (!grid) return;
 
+    const isExtended = window.cardsViewMode === 'extended';
+    grid.className = isExtended
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5'
+        : 'grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5';
+
     grid.innerHTML = modules.map(mod => {
         const resumen = window.currentProfile === 'docente' ? mod.resumenDocente : mod.resumenEstudiante;
         const conexionesTxt = (mod.conexiones || []).join(' · ');
         const visited = typeof window.isNodeVisited === 'function' && window.isNodeVisited(mod.id);
+
+        if (!isExtended) {
+            return `
+                <article
+                    onmouseenter="highlightNode('${escapeHtml(mod.id)}')" onmouseleave="clearNodeHighlight()"
+                    class="group relative ${visited ? 'bg-gradient-to-br from-white to-edytic-softOrange/45 border-edytic-orange/55' : 'bg-white/95 border-edytic-blue/15'} backdrop-blur-sm rounded-2xl border hover:border-edytic-orange p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 overflow-hidden hc-card">
+
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <div class="relative w-9 h-9 rounded-full ${visited ? 'bg-edytic-orange text-edytic-deep' : 'bg-edytic-blue group-hover:bg-edytic-orange text-white'} font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-sm transition shrink-0">
+                            ${escapeHtml(mod.numero)}
+                            ${visited ? `
+                                <span class="sr-only"> (visitado)</span>
+                                <span class="node-mini-visited-check absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-edytic-blue text-white text-[8px] flex items-center justify-center ring-2 ring-white" aria-hidden="true">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="w-8 h-8 rounded-full ${visited ? 'bg-edytic-softOrange text-edytic-orangeDark' : 'bg-edytic-softBlue group-hover:bg-edytic-softOrange text-edytic-blue group-hover:text-edytic-orange'} flex items-center justify-center text-xs sm:text-sm transition shrink-0">
+                            <i class="${escapeHtml(mod.icono)}"></i>
+                        </div>
+                        <h3 class="font-display text-sm sm:text-[15px] font-bold text-edytic-deep group-hover:text-edytic-blue transition leading-snug min-w-0">
+                            ${escapeHtml(mod.titulo)}
+                        </h3>
+                    </div>
+
+                    <button type="button" onclick="openModuleModal('${escapeHtml(mod.id)}', 'clean')"
+                        aria-label="Abrir nodo ${escapeHtml(mod.numero)}: ${escapeHtml(mod.titulo)}"
+                        class="after:content-[''] after:absolute after:inset-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ${visited ? 'bg-edytic-softOrange text-edytic-orangeDark group-hover:bg-edytic-orange group-hover:text-white' : 'bg-edytic-softBlue/80 text-edytic-blue group-hover:bg-edytic-blue group-hover:text-white'} font-display font-bold text-xs transition shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-edytic-orange">
+                        <span>Abrir</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </article>
+            `;
+        }
 
         return `
             <article
@@ -705,6 +788,11 @@ function openIAModal() { toggleModal('iaModal', true); }
 function closeIAModal() { toggleModal('iaModal', false); }
 function openContextoModal() { toggleModal('contextoModal', true); }
 function closeContextoModal() { toggleModal('contextoModal', false); }
+function openFuncionamientoModal() { toggleModal('funcionamientoModal', true); }
+function closeFuncionamientoModal() {
+    toggleModal('funcionamientoModal', false);
+    if (typeof stopSpeechReading === 'function') stopSpeechReading();
+}
 function openGlosarioModal() {
     toggleModal('glosarioModal', true);
     if (!isCoarsePointer()) {
@@ -847,6 +935,46 @@ function renderContextoModal() {
     }).join('');
 }
 
+function renderFuncionamientoModal() {
+    const data = window.EVA_FUNCIONAMIENTO;
+    if (!data) return;
+
+    setText('funcionamientoModalEyebrow', data.etiquetaSuperior);
+    setText('funcionamientoModalTitle', data.titulo);
+    setText('funcionamientoIntro', data.introduccion);
+    setText('funcionamientoNoteTitle', data.notaCierreTitulo);
+    setText('funcionamientoNoteText', data.notaCierreTexto);
+
+    const styleMap = {
+        azul: { card: 'bg-edytic-softBlue/80 border-edytic-blue/20', iconBg: 'bg-edytic-blue text-white' },
+        naranja: { card: 'bg-edytic-softOrange/90 border-edytic-orange/30', iconBg: 'bg-edytic-orange text-white' },
+        suaveAzul: { card: 'bg-edytic-surface border-edytic-blue/15', iconBg: 'bg-edytic-softBlue text-edytic-blue' },
+        suaveNaranja: { card: 'bg-edytic-surface border-edytic-orange/25', iconBg: 'bg-edytic-softOrange text-edytic-orangeDark' }
+    };
+
+    const grid = document.getElementById('funcionamientoGrid');
+    if (!grid) return;
+
+    grid.innerHTML = (data.secciones || []).map(item => {
+        const st = styleMap[item.estilo] || styleMap.azul;
+        return `
+            <div class="p-4 rounded-2xl border ${st.card} flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl ${st.iconBg} border border-transparent flex items-center justify-center shrink-0 mt-0.5 text-sm shadow-sm">
+                    <i class="${escapeHtml(item.icono || 'fa-solid fa-circle-info')}"></i>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="font-display font-bold text-edytic-deep text-sm leading-snug mb-1">
+                        ${escapeHtml(item.titulo)}
+                    </h3>
+                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
+                        ${escapeHtml(item.descripcion)}
+                    </p>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
 function initGlosarioSearch() {
     document.getElementById('glosarioSearch')?.addEventListener('input', (e) => {
         renderGlosario(e.target.value);
@@ -978,6 +1106,7 @@ window.escapeHtml = escapeHtml;
 window.applySiteConfig = applySiteConfig;
 window.setProfile = setProfile;
 window.toggleProfileFromModal = toggleProfileFromModal;
+window.setCardsViewMode = setCardsViewMode;
 window.renderModulesGrid = renderModulesGrid;
 window.openModuleModal = openModuleModal;
 window.closeModuleModal = closeModuleModal;
@@ -999,6 +1128,9 @@ window.closeIAModal = closeIAModal;
 window.renderContextoModal = renderContextoModal;
 window.openContextoModal = openContextoModal;
 window.closeContextoModal = closeContextoModal;
+window.renderFuncionamientoModal = renderFuncionamientoModal;
+window.openFuncionamientoModal = openFuncionamientoModal;
+window.closeFuncionamientoModal = closeFuncionamientoModal;
 window.openGlosarioModal = openGlosarioModal;
 window.closeGlosarioModal = closeGlosarioModal;
 window.initGlosarioSearch = initGlosarioSearch;

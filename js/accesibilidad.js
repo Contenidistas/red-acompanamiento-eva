@@ -181,6 +181,16 @@ function readCurrentModalAloud() {
     }
 }
 
+function readFuncionamientoAloud() {
+    if (isSpeaking) {
+        stopSpeechReading();
+    } else {
+        const title = document.getElementById('funcionamientoModalTitle')?.innerText || '';
+        const bodyText = document.getElementById('funcionamientoModalBody')?.innerText || '';
+        startSpeechReading(`${title}. ${bodyText}`);
+    }
+}
+
 function updateQuickSpeechBtn() {
     const btn = document.getElementById('btnQuickSpeech');
     if (!btn) return;
@@ -212,6 +222,7 @@ function initKeyboardAndFocusManagement() {
             if (typeof closeModuleModal === 'function') closeModuleModal();
             if (typeof closeIAModal === 'function') closeIAModal();
             if (typeof closeContextoModal === 'function') closeContextoModal();
+            if (typeof closeFuncionamientoModal === 'function') closeFuncionamientoModal();
             if (typeof closeGlosarioModal === 'function') closeGlosarioModal();
             closeA11yPanel();
             if (typeof closeQuickMenu === 'function') closeQuickMenu();
@@ -278,4 +289,5 @@ window.startSpeechReading = startSpeechReading;
 window.stopSpeechReading = stopSpeechReading;
 window.toggleQuickSpeech = toggleQuickSpeech;
 window.readCurrentModalAloud = readCurrentModalAloud;
+window.readFuncionamientoAloud = readFuncionamientoAloud;
 window.initKeyboardAndFocusManagement = initKeyboardAndFocusManagement;
