@@ -12,13 +12,15 @@
    ============================================================================ */
 
 window.currentProfile = localStorage.getItem('eva_dges_profile') || 'docente';
-window.cardsViewMode = (function () {
+window.siteViewMode = (function () {
     try {
-        return localStorage.getItem('eva_dges_cards_mode') === 'extended' ? 'extended' : 'minimal';
+        const saved = localStorage.getItem('eva_dges_view_mode') || localStorage.getItem('eva_dges_cards_mode');
+        return saved === 'extended' ? 'extended' : 'minimal';
     } catch {
         return 'minimal';
     }
 })();
+window.cardsViewMode = window.siteViewMode;
 window.activeModuleId = null;
 window.activeModuleDepth = 'clean'; // 'clean' | 'deep'
 window.activeDeepTab = 'teoria';    // 'teoria' | 'ejemplos' | 'ia' | 'bibliografia'
@@ -53,11 +55,25 @@ function applySiteConfig() {
 
     if (cfg.sitio) {
         document.title = cfg.sitio.tituloPestana;
-        setText('headerSigla', cfg.sitio.siglaInstitucional);
-        setText('headerSubtitulo', cfg.sitio.subtituloInstitucional);
         setText('heroBadgeText', cfg.sitio.etiquetaPortada);
         setText('heroTitle', cfg.sitio.tituloPrincipal);
         setText('statusBarNote', cfg.sitio.notaBarraEstado);
+
+        const anepColor = document.getElementById('headerAnepLogoColor');
+        if (anepColor && cfg.sitio.logoAnepRuta) {
+            anepColor.src = cfg.sitio.logoAnepRuta;
+            anepColor.alt = cfg.sitio.logoAnepTextoAlternativo || 'ANEP - Educación Secundaria';
+        }
+        const anepWhite = document.getElementById('headerAnepLogoWhite');
+        if (anepWhite && cfg.sitio.logoAnepBlancoRuta) {
+            anepWhite.src = cfg.sitio.logoAnepBlancoRuta;
+            anepWhite.alt = cfg.sitio.logoAnepTextoAlternativo || 'ANEP - Educación Secundaria';
+        }
+        const footerAnep = document.getElementById('footerAnepLogo');
+        if (footerAnep && cfg.sitio.logoAnepBlancoRuta) {
+            footerAnep.src = cfg.sitio.logoAnepBlancoRuta;
+            footerAnep.alt = cfg.sitio.logoAnepTextoAlternativo || 'ANEP - Educación Secundaria';
+        }
 
         const logo = document.getElementById('headerLogoImg');
         if (logo && cfg.sitio.logoRuta) {
@@ -161,41 +177,51 @@ function toggleProfileFromModal() {
     setProfile(window.currentProfile === 'docente' ? 'estudiante' : 'docente');
 }
 
-function setCardsViewMode(mode, save = true) {
-    window.cardsViewMode = mode === 'extended' ? 'extended' : 'minimal';
+function setSiteViewMode(mode, save = true) {
+    window.siteViewMode = mode === 'extended' ? 'extended' : 'minimal';
+    window.cardsViewMode = window.siteViewMode;
+
     if (save) {
         try {
-            localStorage.setItem('eva_dges_cards_mode', window.cardsViewMode);
+            localStorage.setItem('eva_dges_view_mode', window.siteViewMode);
+            localStorage.setItem('eva_dges_cards_mode', window.siteViewMode);
         } catch {
             // Ignorar si el almacenamiento está bloqueado
         }
     }
 
-    const btnMin = document.getElementById('btnCardsMinimal');
-    const btnExt = document.getElementById('btnCardsExtended');
+    const isExtended = window.siteViewMode === 'extended';
+    document.body.classList.toggle('site-mode-extended', isExtended);
+    document.body.classList.toggle('site-mode-minimal', !isExtended);
+
+    const btnMin = document.getElementById('btnSiteMinimal');
+    const btnExt = document.getElementById('btnSiteExtended');
     const hint = document.getElementById('cardsModeHint');
-    const isExtended = window.cardsViewMode === 'extended';
 
     if (btnMin && btnExt) {
         btnMin.setAttribute('aria-pressed', String(!isExtended));
         btnExt.setAttribute('aria-pressed', String(isExtended));
 
         btnMin.className = !isExtended
-            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white'
-            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70';
+            ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white whitespace-nowrap'
+            : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70 whitespace-nowrap';
 
         btnExt.className = isExtended
-            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white'
-            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70';
+            ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-display font-bold transition shadow-sm bg-edytic-blue text-white whitespace-nowrap'
+            : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-display font-bold transition text-slate-600 hover:text-edytic-deep hover:bg-edytic-softBlue/70 whitespace-nowrap';
     }
 
     if (hint) {
         hint.textContent = isExtended
-            ? 'Todas las etiquetas, resúmenes y conexiones visibles'
-            : 'Vista simplificada · tocá un nodo para explorar';
+            ? 'Vista extendida · resúmenes, etiquetas y conexiones visibles'
+            : 'Vista minimalista · tocá un nodo para explorar';
     }
 
     renderModulesGrid();
+}
+
+function setCardsViewMode(mode, save = true) {
+    setSiteViewMode(mode, save);
 }
 
 function renderModulesGrid() {
@@ -1106,6 +1132,7 @@ window.escapeHtml = escapeHtml;
 window.applySiteConfig = applySiteConfig;
 window.setProfile = setProfile;
 window.toggleProfileFromModal = toggleProfileFromModal;
+window.setSiteViewMode = setSiteViewMode;
 window.setCardsViewMode = setCardsViewMode;
 window.renderModulesGrid = renderModulesGrid;
 window.openModuleModal = openModuleModal;

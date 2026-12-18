@@ -15,7 +15,8 @@ Esta guía está pensada para el equipo editorial de **EDyTIC - DGES**. Toda la 
 | Modalidades DGES (AAL, SEMI+, Plan 2009, Uruguay Educa) | `contenidos/contexto.js` | `modalidades:` |
 | Explicación "Cómo funciona este sitio" (transparencia y privacidad) | `contenidos/funcionamiento.js` | `secciones:` |
 | Guion de la presentación "INTRO (1 min)" | `contenidos/intro.js` | `capitulos:` |
-| Logotipo institucional | `assets/img/logo-edytic.jpg` | Reemplazar la imagen manteniendo el mismo nombre |
+| Logotipo institucional ANEP Educación Secundaria | `assets/img/logo-anep-secundaria.svg` y `logo-anep-secundaria-blanco.svg` | Reemplazar manteniendo los nombres (respetar Manual ANEP 2026) |
+| Logotipo institucional EDyTIC | `assets/img/logo-edytic.jpg` | Reemplazar la imagen manteniendo el mismo nombre |
 | Etiquetas cortas del menú superior o los nombres dentro del mapa SVG | `index.html` | Buscar `[EDITABLE]` con `Ctrl + F` |
 
 ---

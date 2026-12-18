@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applySiteConfig();
     applyA11yState();
     setProfile(window.currentProfile, false);
-    setCardsViewMode(window.cardsViewMode, false);
+    setSiteViewMode(window.siteViewMode, false);
     initVisitCounter();
     renderContextoModal();
     renderFuncionamientoModal();

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 102" role="img" aria-label="ANEP Educación Secundaria">
+  <title>ANEP - Educación Secundaria</title>
+  <!-- Versión monocromática blanca sobre fondos oscuros (>30% densidad, Manual ANEP 2026) -->
+  <g fill="#FFFFFF" transform="translate(0, 1)">
+    <!-- A -->
+    <path fill-rule="evenodd" d="M 5,100 A 5,5 0 0 1 0,95 L 0,38 A 38,38 0 0 1 76,38 L 76,95 A 5,5 0 0 1 71,100 L 60,100 A 5,5 0 0 1 55,95 L 55,75 L 21,75 L 21,95 A 5,5 0 0 1 16,100 Z M 21,56 L 55,56 L 55,38 A 17,17 0 0 0 21,38 Z"/>
+    <!-- N -->
+    <path d="M 100,0 L 112,0 Q 116,0 118,5 L 150,60 L 150,5 A 5,5 0 0 1 155,0 L 166,0 A 5,5 0 0 1 171,5 L 171,95 A 5,5 0 0 1 166,100 L 154,100 Q 150,100 148,95 L 116,40 L 116,95 A 5,5 0 0 1 111,100 L 100,100 A 5,5 0 0 1 95,95 L 95,5 A 5,5 0 0 1 100,0 Z"/>
+    <!-- E -->
+    <path d="M 196,0 L 256,0 A 5,5 0 0 1 261,5 L 261,15 A 5,5 0 0 1 256,20 L 212,20 L 212,40.5 L 248,40.5 A 5,5 0 0 1 253,45.5 L 253,54.5 A 5,5 0 0 1 248,59.5 L 212,59.5 L 212,80 L 256,80 A 5,5 0 0 1 261,85 L 261,95 A 5,5 0 0 1 256,100 L 196,100 A 5,5 0 0 1 191,95 L 191,5 A 5,5 0 0 1 196,0 Z"/>
+    <!-- P -->
+    <path fill-rule="evenodd" d="M 284,0 L 317,0 A 37,37 0 0 1 317,74 L 300,74 L 300,95 A 5,5 0 0 1 295,100 L 284,100 A 5,5 0 0 1 279,95 L 279,5 A 5,5 0 0 1 284,0 Z M 300,20 L 300,54 L 317,54 A 17,17 0 0 0 317,20 Z"/>
+  </g>
+  <!-- Subsistema: EDUCACIÓN SECUNDARIA (Blanco 100% #FFFFFF) -->
+  <g fill="#FFFFFF" font-family="'Source Sans 3', 'Source Sans Pro', Arial, Helvetica, sans-serif">
+    <text x="376" y="67" font-size="27.5" font-weight="400" letter-spacing="0.4">EDUCACIÓN</text>
+    <text x="376" y="99" font-size="27.5" font-weight="700" letter-spacing="0.4">SECUNDARIA</text>
+  </g>
+</svg>

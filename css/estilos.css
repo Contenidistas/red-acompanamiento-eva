@@ -41,11 +41,65 @@ h1, h2, h3, h4, .font-node {
     font-family: 'Comfortaa', sans-serif;
 }
 
-/* Logotipo institucional */
+/* Logotipos institucionales (Manual de Identidad Visual ANEP 2026 + EDyTIC) */
+.anep-logo-wrap {
+    /* Área de reserva mínima >= 1/3 del asta de P (Manual ANEP pág. 7) */
+    padding: 6px 10px 6px 2px;
+}
+.anep-logo-img {
+    /* Mínimo 30px de altura en pantalla con descripción (Manual ANEP pág. 12) */
+    height: 36px;
+    width: auto;
+    display: block;
+}
+.anep-logo-white {
+    display: none;
+}
+.anep-logo-footer-wrap {
+    padding: 4px 6px 4px 0;
+}
+.anep-logo-footer-img {
+    height: 32px;
+    width: auto;
+    display: block;
+}
+
 .institutional-logo {
-    width: clamp(110px, 19vw, 235px);
+    width: clamp(110px, 17vw, 215px);
     height: auto;
     display: block;
+}
+
+/* ============================================================================
+   MODO GLOBAL DE VISUALIZACIÓN DEL SITIO: MINIMALISTA / EXTENDIDO
+   ============================================================================ */
+body.site-mode-minimal .extended-only,
+body.site-mode-minimal .extended-only-flex,
+body.site-mode-minimal .extended-only-inline,
+body.site-mode-minimal .extended-only-lg {
+    display: none !important;
+}
+body.site-mode-extended .minimal-only {
+    display: none !important;
+}
+body.site-mode-minimal #networkBgCanvas {
+    opacity: 0 !important;
+}
+body.site-mode-minimal #heroDecorSvg {
+    opacity: 0.05;
+}
+body.site-mode-minimal #heroContentWrap {
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+}
+body.site-mode-minimal #utilitySidebar {
+    padding-left: 0 !important;
+}
+body.site-mode-minimal #chatMessages {
+    height: 14rem;
+}
+body.site-mode-minimal #footerContentWrap {
+    padding-top: 1.35rem;
 }
 
 /* Lienzo (Canvas) de red animada en el fondo */
@@ -434,8 +488,16 @@ body.a11y-high-contrast .reference-item a {
     color: #FFFF00 !important;
 }
 
-/* Logotipo institucional legible sobre fondo blanco enmarcado */
-body.a11y-high-contrast header a:has(img) {
+/* Logotipos institucionales en Alto Contraste:
+   - ANEP usa su versión oficial blanca sobre fondo oscuro (Manual ANEP págs. 9 y 15)
+   - EDyTIC (JPG fondo blanco) conserva marco legible */
+body.a11y-high-contrast .anep-logo-color {
+    display: none !important;
+}
+body.a11y-high-contrast .anep-logo-white {
+    display: block !important;
+}
+body.a11y-high-contrast header a.edytic-logo-link {
     background-color: #FFFFFF !important;
     padding: 4px 8px;
     border-radius: 8px;
@@ -678,10 +740,16 @@ body.a11y-high-contrast #constellationSvg #iaSatelliteNode:focus-visible g[strok
     .constellation-scroll-wrapper {
         overflow: hidden;
     }
+    .anep-logo-wrap {
+        padding: 4px 4px 4px 0;
+    }
+    .anep-logo-img {
+        height: 30px;
+    }
     .institutional-logo {
         width: auto;
-        height: 32px;
-        max-width: 118px;
+        height: 28px;
+        max-width: 102px;
         object-fit: contain;
     }
     .reading-paragraph {

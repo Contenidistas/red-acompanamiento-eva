@@ -21,11 +21,12 @@ window.EVA_CONFIG = {
         // Título que aparece en la pestaña del navegador
         tituloPestana: 'Red de acompañamiento EVA | EDyTIC - DGES | Beta 2',
 
-        // Sigla y bajada institucional (arriba a la izquierda)
-        siglaInstitucional: 'ANEP - DGES',
-        subtituloInstitucional: 'Dirección General de Educación Secundaria',
+        // Logotipos institucionales (Manual de Identidad Visual ANEP 2026 + EDyTIC)
+        logoAnepRuta: 'assets/img/logo-anep-secundaria.svg',
+        logoAnepBlancoRuta: 'assets/img/logo-anep-secundaria-blanco.svg',
+        logoAnepTextoAlternativo: 'ANEP - Educación Secundaria',
 
-        // Ruta del logotipo (para cambiar el logo, reemplazá el archivo en assets/img/)
+        // Ruta del logotipo EDyTIC (para cambiar el logo, reemplazá el archivo en assets/img/)
         logoRuta: 'assets/img/logo-edytic.jpg',
         logoTextoAlternativo: 'EDyTIC - Educación a distancia y entornos virtuales',
 

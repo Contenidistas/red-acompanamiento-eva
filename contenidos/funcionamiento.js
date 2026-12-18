@@ -32,7 +32,7 @@ window.EVA_FUNCIONAMIENTO = {
         {
             icono: 'fa-solid fa-sliders',
             titulo: 'Vista Minimalista y vista Extendida',
-            descripcion: 'Para reducir la sobrecarga visual, las tarjetas de los nodos se muestran por defecto en modo Minimalista (solo número, ícono y título). En cualquier momento podés pasar al modo Extendido para ver los resúmenes, las conexiones entre temas, la marca de visitado y el estado editorial de cada nodo.',
+            descripcion: 'En la barra superior podés elegir el modo de vista para todo el sitio. Por defecto se muestra en modo Minimalista (interfaz despejada, tarjetas compactas y foco en lo esencial) para reducir la sobrecarga visual. En cualquier momento podés cambiar al modo Extendido para ver resúmenes, etiquetas, conexiones entre temas, visitas locales y valoración.',
             estilo: 'naranja'
         },
         {
@@ -44,13 +44,13 @@ window.EVA_FUNCIONAMIENTO = {
         {
             icono: 'fa-solid fa-shield-halved',
             titulo: 'Privacidad y datos en tu dispositivo',
-            descripcion: 'El sitio no pide registro, no crea cuentas ni rastrea tu navegación con fines comerciales. Las preferencias que elegís —perfil, vista de tarjetas, opciones de accesibilidad, nodos visitados, contador local y valoraciones— se guardan únicamente en tu propio navegador y no se envían a terceros. Por precaución, evitá escribir datos personales en el chat o en las sugerencias.',
+            descripcion: 'El sitio no pide registro, no crea cuentas ni rastrea tu navegación con fines comerciales. Las preferencias que elegís (perfil, modo de vista, opciones de accesibilidad, nodos visitados, contador local y valoraciones) se guardan únicamente en tu propio navegador y no se envían a terceros. Por precaución, evitá escribir datos personales en el chat o en las sugerencias.',
             estilo: 'suaveNaranja'
         },
         {
             icono: 'fa-solid fa-pen-to-square',
-            titulo: 'Curaduría editorial transparente',
-            descripcion: 'Las etiquetas como "Curaduría en revisión", "Borrador" o "Publicado" muestran en qué etapa de elaboración y revisión se encuentra cada nodo. Los contenidos se mantienen separados del diseño para que el equipo de EDyTIC pueda revisarlos, ampliarlos y actualizarlos de manera continua.',
+            titulo: 'Curaduría editorial y selección de recursos',
+            descripcion: 'Los recursos, textos y orientaciones de este sitio son procesados, seleccionados y actualizados por el equipo de Contenidistas de EDyTIC. La inclusión de los mismos es resultado de un análisis pedagógico, disciplinar, técnico y de pertinencia para las modalidades de Educación Secundaria (ANEP - DGES). Las etiquetas como "Curaduría en revisión", "Borrador" o "Publicado" indican en qué etapa de revisión se encuentra cada nodo.',
             estilo: 'azul'
         },
         {
